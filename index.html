@@ -67,24 +67,17 @@
                     </a>
 
                     <!-- Mobile Bookmark Button -->
-                    <div class="flex items-center gap-2 md:hidden">
-                        <button onclick="openWriteModal()" aria-label="Write New Article" class="p-2.5 rounded-full bg-terracotta text-cream hover:bg-terracotta-dark transition-colors shadow-sm" title="Write New Article">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 5v14"/><path d="M5 12h14"/>
-                            </svg>
-                        </button>
-                        <button onclick="toggleBookmarkDrawer()" aria-label="Open Saved Articles" class="relative p-2.5 rounded-full bg-cream-dark hover:bg-cream-border text-forest transition-colors">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
-                            </svg>
-                            <span id="mobile-bookmark-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-terracotta text-cream text-[11px] font-semibold flex items-center justify-center shadow-sm">0</span>
-                        </button>
-                    </div>
+                    <button onclick="toggleBookmarkDrawer()" aria-label="Open Saved Articles" class="md:hidden relative p-2.5 rounded-full bg-cream-dark hover:bg-cream-border text-forest transition-colors">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+                        </svg>
+                        <span id="mobile-bookmark-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-terracotta text-cream text-[11px] font-semibold flex items-center justify-center shadow-sm">0</span>
+                    </button>
                 </div>
 
-                <!-- Search, Write & Desktop Bookmarks -->
-                <div class="flex items-center gap-2.5 w-full md:w-auto">
-                    <div class="relative flex-1 md:w-60 lg:w-72">
+                <!-- Search & Desktop Bookmarks -->
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <div class="relative flex-1 md:w-64 lg:w-72">
                         <svg class="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                         </svg>
@@ -101,13 +94,6 @@
                             </svg>
                         </button>
                     </div>
-
-                    <button onclick="openWriteModal()" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-terracotta hover:bg-terracotta-dark text-cream text-sm font-medium transition-colors shadow-sm" title="Add New Article">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 5v14"/><path d="M5 12h14"/>
-                        </svg>
-                        <span>Write</span>
-                    </button>
 
                     <button onclick="toggleBookmarkDrawer()" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream-dark hover:bg-cream-border border border-cream-border text-forest text-sm font-medium transition-colors">
                         <svg class="w-4 h-4 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -452,14 +438,6 @@
                         </svg>
                     </button>
 
-                    <!-- Delete Custom Article Button (Visible when unlocked & viewing custom article) -->
-                    <button id="reader-delete-btn" onclick="deleteCurrentCustomArticle()" aria-label="Delete Custom Article" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-medium transition-colors" title="Delete Custom Article">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
-                        </svg>
-                        <span class="hidden sm:inline">Delete</span>
-                    </button>
-
                     <!-- Share / Copy Link Button -->
                     <button onclick="shareCurrentArticle()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-cream-border bg-cream-dark hover:bg-cream-border text-forest text-xs font-medium transition-colors">
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -527,251 +505,6 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- PASSWORD GATE MODAL FOR EDITOR ACCESS                                 -->
-    <!-- ===================================================================== -->
-    <div id="password-modal" role="dialog" aria-modal="true" aria-labelledby="password-modal-title" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-cream w-full max-w-md rounded-3xl shadow-2xl border border-cream-border overflow-hidden">
-            <div class="p-6 sm:p-8">
-                <div class="flex items-center justify-between mb-5">
-                    <div class="w-11 h-11 rounded-full bg-forest text-cream flex items-center justify-center">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                        </svg>
-                    </div>
-                    <button onclick="closePasswordModal()" aria-label="Close Password Dialog" class="p-2 rounded-full hover:bg-cream-dark text-ink-muted hover:text-ink transition-colors">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-                        </svg>
-                    </button>
-                </div>
-
-                <span class="text-[11px] font-semibold uppercase tracking-widest text-terracotta block mb-1">Editorial Desk</span>
-                <h2 id="password-modal-title" class="font-serif text-2xl font-bold text-forest mb-2">Contributor Access</h2>
-                <p class="text-sm text-ink-muted leading-relaxed mb-6">
-                    Enter the editorial passphrase to compose and publish new gardening articles, photos, and field videos.
-                </p>
-
-                <form onsubmit="verifyEditorPassword(event)" class="space-y-4">
-                    <div>
-                        <label for="editor-password-input" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-2">Editor Password</label>
-                        <div class="relative">
-                            <input 
-                                type="password" 
-                                id="editor-password-input" 
-                                placeholder="Enter passphrase..."
-                                autocomplete="off"
-                                class="w-full pl-4 pr-12 py-3 rounded-xl bg-cream-dark border border-cream-border text-ink text-sm focus:outline-none focus:border-forest focus:bg-white transition-all"
-                            >
-                            <!-- Show / Hide Password Eye Toggle -->
-                            <button 
-                                type="button" 
-                                id="toggle-password-visibility-btn"
-                                onclick="togglePasswordVisibility()" 
-                                aria-label="Show password"
-                                title="Show / Hide Password"
-                                class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-ink-muted hover:text-forest hover:bg-cream-border/50 transition-colors"
-                            >
-                                <svg id="eye-icon-show" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
-                                </svg>
-                                <svg id="eye-icon-hide" class="hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/>
-                                </svg>
-                            </button>
-                        </div>
-                        <p id="password-error-msg" class="hidden text-xs text-red-700 font-medium mt-2">
-                            Incorrect password. Hint: try <code class="px-1.5 py-0.5 rounded bg-cream-dark font-mono text-forest">garden2026</code>
-                        </p>
-                    </div>
-
-                    <div class="flex items-center justify-between text-xs text-ink-muted bg-cream-dark/70 px-3.5 py-2.5 rounded-xl border border-cream-border">
-                        <span>Demo Passphrase:</span>
-                        <code class="font-mono font-semibold text-forest">garden2026</code>
-                    </div>
-
-                    <div class="pt-2 flex items-center gap-3">
-                        <button type="button" onclick="closePasswordModal()" class="flex-1 py-3 px-4 rounded-xl border border-cream-border text-sm font-medium text-ink-muted hover:bg-cream-dark transition-colors">
-                            Cancel
-                        </button>
-                        <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-forest hover:bg-forest-light text-cream text-sm font-medium transition-colors shadow-sm">
-                            Unlock Composer
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- PUBLISH NEW ARTICLE COMPOSER MODAL                                    -->
-    <!-- ===================================================================== -->
-    <div id="composer-modal" role="dialog" aria-modal="true" aria-labelledby="composer-modal-title" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-center justify-center p-0 sm:p-4 md:p-6">
-        <div class="bg-cream w-full h-full sm:h-[92vh] sm:max-w-4xl sm:rounded-3xl shadow-2xl border border-cream-border flex flex-col overflow-hidden">
-            
-            <!-- Composer Sticky Header -->
-            <div class="px-5 sm:px-8 py-4 bg-cream-dark/80 border-b border-cream-border flex items-center justify-between gap-3 shrink-0">
-                <div class="flex items-center gap-3">
-                    <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
-                    <div>
-                        <h2 id="composer-modal-title" class="font-serif text-xl sm:text-2xl font-bold text-forest leading-none">Publish New Field Note</h2>
-                        <span class="text-[11px] text-ink-muted">Editorial Composer &bull; Unlocked Session</span>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="lockEditorSession()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-cream-border bg-cream hover:bg-cream-border text-xs font-medium text-ink-muted hover:text-forest transition-colors" title="Lock Editorial Desk">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                        </svg>
-                        <span class="hidden sm:inline">Lock</span>
-                    </button>
-                    <button type="button" onclick="closeComposerModal()" aria-label="Close Composer" class="p-2 rounded-full hover:bg-cream-border text-ink-muted hover:text-ink transition-colors">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Scrollable Form Body -->
-            <form id="new-article-form" onsubmit="publishNewArticle(event)" class="flex-1 overflow-y-auto px-5 sm:px-8 py-6 sm:py-8 space-y-8">
-                
-                <!-- Section 1: Core Article Metadata -->
-                <div class="space-y-5">
-                    <h3 class="font-serif text-lg font-bold text-forest border-b border-cream-border pb-2">1. Headline &amp; Classification</h3>
-                    
-                    <div>
-                        <label for="new-art-title" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">Article Title *</label>
-                        <input type="text" id="new-art-title" required placeholder="e.g., Propagating Heritage Figs from Hardwood Winter Cuttings" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-border font-serif text-lg text-forest focus:outline-none focus:border-forest">
-                    </div>
-
-                    <div>
-                        <label for="new-art-excerpt" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">Subtitle / Summary *</label>
-                        <textarea id="new-art-excerpt" rows="2" required placeholder="A brief two-sentence summary that appears on the journal feed card..." class="w-full px-4 py-3 rounded-xl bg-white border border-cream-border text-sm text-ink focus:outline-none focus:border-forest"></textarea>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div>
-                            <label for="new-art-category" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">Category *</label>
-                            <select id="new-art-category" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-border text-sm text-ink focus:outline-none focus:border-forest">
-                                <option value="Indoor Plants">Indoor Plants</option>
-                                <option value="Seasonal Guides">Seasonal Guides</option>
-                                <option value="Soil & Compost">Soil &amp; Compost</option>
-                                <option value="Edible Gardens">Edible Gardens</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label for="new-art-author" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">Author Name *</label>
-                            <input type="text" id="new-art-author" required value="Eleanor Vance" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-border text-sm text-ink focus:outline-none focus:border-forest">
-                        </div>
-
-                        <div>
-                            <label for="new-art-readtime" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">Read Time</label>
-                            <input type="text" id="new-art-readtime" value="6 Min Read" placeholder="e.g., 6 Min Read" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-border text-sm text-ink focus:outline-none focus:border-forest">
-                        </div>
-
-                        <div>
-                            <label for="new-art-tags" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">Tags (comma separated)</label>
-                            <input type="text" id="new-art-tags" placeholder="propagation, figs, winter" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-border text-sm text-ink focus:outline-none focus:border-forest">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Section 2: Cover Image Selection -->
-                <div class="space-y-4">
-                    <h3 class="font-serif text-lg font-bold text-forest border-b border-cream-border pb-2">2. Cover Artwork or Photograph</h3>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div>
-                            <label for="new-art-cover-file" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">Upload Cover Photo</label>
-                            <input type="file" id="new-art-cover-file" accept="image/*" onchange="handleCoverFileUpload(event)" class="w-full text-xs text-ink-muted file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-forest file:text-cream hover:file:bg-forest-light cursor-pointer">
-                        </div>
-
-                        <div>
-                            <label for="new-art-cover-url" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">Or Paste Image URL</label>
-                            <input type="url" id="new-art-cover-url" oninput="handleCoverUrlInput(this.value)" placeholder="https://example.com/garden.jpg" class="w-full px-3.5 py-2 rounded-xl bg-white border border-cream-border text-sm text-ink focus:outline-none focus:border-forest">
-                        </div>
-
-                        <div>
-                            <label for="new-art-artwork-type" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">Or Botanical Illustration</label>
-                            <select id="new-art-artwork-type" onchange="clearCustomCoverPreview()" class="w-full px-3.5 py-2 rounded-xl bg-white border border-cream-border text-sm text-ink focus:outline-none focus:border-forest">
-                                <option value="fern">Indoor Fern Fronds</option>
-                                <option value="soil">Mycorrhizal Soil</option>
-                                <option value="herbs">Terracotta Herb Spiral</option>
-                                <option value="pruning">Orchard Pruning</option>
-                                <option value="leaves">Autumn Leaf Mold</option>
-                                <option value="greens">Winter Salad Greens</option>
-                                <option value="bulbs">Spring Bulbs</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Live Cover Image Preview -->
-                    <div id="cover-preview-box" class="hidden relative rounded-2xl overflow-hidden border border-cream-border bg-cream-dark max-h-52">
-                        <img id="cover-preview-img" src="" alt="Cover preview" class="w-full h-52 object-cover">
-                        <button type="button" onclick="removeCustomCover()" class="absolute top-3 right-3 px-3 py-1 rounded-full bg-ink/80 text-cream text-xs font-medium hover:bg-ink">
-                            Remove Image
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Section 3: Article Body (Sentences, Paragraphs, Images & Videos) -->
-                <div class="space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cream-border pb-2">
-                        <div>
-                            <h3 class="font-serif text-lg font-bold text-forest">3. Article Sentences, Images &amp; Videos</h3>
-                            <p class="text-xs text-ink-muted">Build your story block by block with paragraphs, subheadings, photos, and videos.</p>
-                        </div>
-
-                        <!-- Quick Insert Toolbar -->
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            <button type="button" onclick="addComposerBlock('p')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-dark hover:bg-forest hover:text-cream border border-cream-border text-xs font-medium text-forest transition-colors">
-                                <span>+ Sentence / Paragraph</span>
-                            </button>
-                            <button type="button" onclick="addComposerBlock('h2')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-dark hover:bg-forest hover:text-cream border border-cream-border text-xs font-medium text-forest transition-colors">
-                                <span>+ Subheading</span>
-                            </button>
-                            <button type="button" onclick="addComposerBlock('image')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-terracotta/10 hover:bg-terracotta hover:text-cream border border-terracotta/30 text-xs font-medium text-terracotta transition-colors">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                                <span>+ Photo</span>
-                            </button>
-                            <button type="button" onclick="addComposerBlock('video')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-terracotta/10 hover:bg-terracotta hover:text-cream border border-terracotta/30 text-xs font-medium text-terracotta transition-colors">
-                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                                <span>+ Video</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Dynamic Blocks Stack -->
-                    <div id="composer-blocks-container" class="space-y-4">
-                        <!-- Populated via JS -->
-                    </div>
-                </div>
-
-                <!-- Section 4: Key Takeaway Box -->
-                <div class="space-y-2">
-                    <label for="new-art-takeaway" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted">Field Note / Key Takeaway (Optional)</label>
-                    <textarea id="new-art-takeaway" rows="2" placeholder="A practical one-sentence gardening rule highlighted in the middle of your article..." class="w-full px-4 py-3 rounded-xl bg-cream-dark/60 border border-cream-border font-serif text-sm text-forest focus:outline-none focus:border-forest"></textarea>
-                </div>
-
-                <!-- Sticky Submit Footer -->
-                <div class="pt-4 border-t border-cream-border flex items-center justify-end gap-3">
-                    <button type="button" onclick="closeComposerModal()" class="px-5 py-3 rounded-full border border-cream-border text-sm font-medium text-ink-muted hover:bg-cream-dark transition-colors">
-                        Discard
-                    </button>
-                    <button type="submit" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-forest hover:bg-forest-light text-cream text-sm font-semibold transition-all shadow-md">
-                        <span>Publish to Journal</span>
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
-                        </svg>
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
     <!-- SAVED / BOOKMARKED ARTICLES DRAWER                                    -->
     <!-- ===================================================================== -->
     <div id="bookmark-drawer-backdrop" onclick="toggleBookmarkDrawer()" class="hidden fixed inset-0 z-40 bg-ink/40 backdrop-blur-xs transition-opacity"></div>
@@ -812,7 +545,7 @@
         // =========================================================================
         // 1. BOTANICAL ARTICLE DATASET (7 Rich, Editorial Long-Form Articles)
         // =========================================================================
-        const DEFAULT_ARTICLES = [
+        const ARTICLES = [
             {
                 id: 'living-soil-no-dig',
                 title: 'The Art of Building Living Soil: A Season-by-Season Guide to No-Dig Gardening',
@@ -1103,44 +836,20 @@
         ];
 
         // =========================================================================
-        // 2. APPLICATION STATE & STORAGE INITIALIZATION
+        // 2. APPLICATION STATE
         // =========================================================================
-        const EDITOR_PASSWORD = 'garden2026';
-
-        function loadAllArticles() {
-            const custom = JSON.parse(localStorage.getItem('verdant_custom_articles') || '[]');
-            return [...custom, ...DEFAULT_ARTICLES];
-        }
-
-        let ARTICLES = loadAllArticles();
-
         let state = {
             selectedCategory: 'All Articles',
             searchQuery: '',
             bookmarks: JSON.parse(localStorage.getItem('verdant_bookmarks') || '[]'),
             activeArticleId: null,
             readerFontSize: 'md', // 'sm' | 'md' | 'lg'
-            currentTipIndex: 0,
-            isEditorUnlocked: sessionStorage.getItem('verdant_editor_unlocked') === 'true',
-            customCoverDataUrl: '',
-            composerBlocks: []
+            currentTipIndex: 0
         };
 
         // =========================================================================
-        // 3. CUSTOM BOTANICAL SVG ARTWORK & MEDIA HELPER
+        // 3. CUSTOM BOTANICAL SVG ARTWORK GENERATOR
         // =========================================================================
-        function getArticleHeroMedia(article, isLarge = false) {
-            const heightClass = isLarge ? 'h-64 sm:h-96' : 'h-52';
-            if (article.coverImage) {
-                return `
-                    <div class="${heightClass} w-full bg-cream-dark relative overflow-hidden">
-                        <img src="${article.coverImage}" alt="${article.title}" onerror="this.onerror=null; this.src='https://placehold.co/800x450/1E3F20/FAF8F5?text=Verdant+%26+Root';" class="w-full h-full object-cover">
-                    </div>
-                `;
-            }
-            return getBotanicalArtwork(article.artworkType, isLarge);
-        }
-
         function getBotanicalArtwork(type, isLarge = false) {
             const heightClass = isLarge ? 'h-64 sm:h-80' : 'h-52';
             const artworks = {
@@ -1291,20 +1000,11 @@
                 return `
                     <article class="group rounded-3xl bg-cream-dark/70 hover:bg-white border border-cream-border overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-md">
                         <div>
-                            <!-- Botanical SVG Artwork or Custom Photo Header -->
+                            <!-- Botanical SVG Artwork Header -->
                             <div onclick="openArticle('${article.id}')" class="cursor-pointer relative overflow-hidden">
                                 <div class="transform group-hover:scale-[1.03] transition-transform duration-500">
-                                    ${getArticleHeroMedia(article, false)}
+                                    ${getBotanicalArtwork(article.artworkType, false)}
                                 </div>
-                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cream/95 text-forest text-[11px] font-semibold uppercase tracking-wider shadow-xs">
-                                    ${article.category}
-                                </span>
-                                ${article.isCustom ? `
-                                    <span class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-terracotta text-cream text-[10px] font-semibold uppercase tracking-wider shadow-xs">
-                                        New Post
-                                    </span>
-                                ` : ''}
-                            </div>
                                 <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cream/95 text-forest text-[11px] font-semibold uppercase tracking-wider shadow-xs">
                                     ${article.category}
                                 </span>
@@ -1412,43 +1112,43 @@
             setCategory('All Articles');
         }
 
-            // Populate Botanical Hero SVG or Uploaded Cover Image
-            document.getElementById('reader-artwork').innerHTML = getArticleHeroMedia(article, true);
+        // =========================================================================
+        // 5. FULL-ARTICLE READER MODAL & READING CONTROLS
+        // =========================================================================
+        function openArticle(articleId) {
+            const article = ARTICLES.find(a => a.id === articleId);
+            if (!article) return;
 
-            // Show/hide delete button if custom article & editor is unlocked
-            const deleteBtn = document.getElementById('reader-delete-btn');
-            if (article.isCustom && state.isEditorUnlocked) {
-                deleteBtn.classList.remove('hidden');
-            } else {
-                deleteBtn.classList.add('hidden');
-            }
+            state.activeArticleId = articleId;
 
-            // Build Long-Form Editorial Content (Paragraphs, Subheadings, Images, Videos & Callout)
+            // Populate Metadata
+            document.getElementById('reader-category').textContent = article.category;
+            document.getElementById('reader-read-time').textContent = article.readTime;
+            document.getElementById('reader-date').textContent = article.date;
+            document.getElementById('reader-title').textContent = article.title;
+            document.getElementById('reader-author-initials').textContent = article.authorInitials;
+            document.getElementById('reader-author-name').textContent = article.author;
+            document.getElementById('reader-author-role').textContent = article.authorRole;
+
+            // Populate Botanical Hero SVG
+            document.getElementById('reader-artwork').innerHTML = getBotanicalArtwork(article.artworkType, true);
+
+            // Build Long-Form Editorial Content + Key Takeaway Callout Box
             let htmlContent = '';
-            let paragraphCount = 0;
-            article.sections.forEach((sec) => {
+            article.sections.forEach((sec, idx) => {
                 if (sec.type === 'h2') {
                     htmlContent += `<h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest pt-4">${sec.text}</h2>`;
-                } else if (sec.type === 'image' && sec.url) {
-                    htmlContent += `
-                        <figure class="my-8 rounded-2xl overflow-hidden border border-cream-border bg-cream-dark/50">
-                            <img src="${sec.url}" alt="${sec.caption || 'Garden photograph'}" onerror="this.onerror=null; this.src='https://placehold.co/800x450/FAF8F5/1E3F20?text=Botanical+Image';" class="w-full max-h-[460px] object-cover">
-                            ${sec.caption ? `<figcaption class="px-5 py-3 text-xs text-ink-muted italic border-t border-cream-border">${sec.caption}</figcaption>` : ''}
-                        </figure>
-                    `;
-                } else if (sec.type === 'video' && sec.url) {
-                    htmlContent += renderEmbeddedVideoHtml(sec.url, sec.caption);
-                } else if (sec.type === 'p') {
-                    paragraphCount++;
-                    if (paragraphCount === 1) {
+                } else {
+                    // Add editorial drop-cap feel on the first paragraph
+                    if (idx === 0) {
                         htmlContent += `<p class="first-letter:font-serif first-letter:text-5xl first-letter:font-bold first-letter:text-terracotta first-letter:float-left first-letter:mr-3 first-letter:leading-none">${sec.text}</p>`;
                     } else {
                         htmlContent += `<p>${sec.text}</p>`;
                     }
                 }
 
-                // Insert Key Takeaway Callout Box after the second paragraph if provided
-                if (sec.type === 'p' && paragraphCount === 2 && article.takeaway) {
+                // Insert Key Takeaway Callout Box after the second paragraph
+                if (idx === 1) {
                     htmlContent += `
                         <div class="my-8 p-6 sm:p-7 rounded-2xl bg-cream-dark border-l-4 border-terracotta">
                             <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-terracotta mb-2">
@@ -1722,12 +1422,6 @@
         // Close modal/drawer with Escape key
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                if (!document.getElementById('password-modal').classList.contains('hidden')) {
-                    closePasswordModal();
-                }
-                if (!document.getElementById('composer-modal').classList.contains('hidden')) {
-                    closeComposerModal();
-                }
                 if (!document.getElementById('reader-modal').classList.contains('hidden')) {
                     closeReader();
                 }
@@ -1737,402 +1431,6 @@
                 }
             }
         });
-
-        // =========================================================================
-        // 8. PASSWORD PROTECTION & NEW ARTICLE COMPOSER WORKFLOW
-        // =========================================================================
-        function openWriteModal() {
-            if (state.isEditorUnlocked) {
-                openComposerModal();
-            } else {
-                const modal = document.getElementById('password-modal');
-                const input = document.getElementById('editor-password-input');
-                const err = document.getElementById('password-error-msg');
-                input.value = '';
-                input.type = 'password';
-                document.getElementById('eye-icon-show').classList.remove('hidden');
-                document.getElementById('eye-icon-hide').classList.add('hidden');
-                err.classList.add('hidden');
-                modal.classList.remove('hidden');
-                document.body.style.overflow = 'hidden';
-                setTimeout(() => input.focus(), 50);
-            }
-        }
-
-        function closePasswordModal() {
-            document.getElementById('password-modal').classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-
-        function togglePasswordVisibility() {
-            const input = document.getElementById('editor-password-input');
-            const eyeShow = document.getElementById('eye-icon-show');
-            const eyeHide = document.getElementById('eye-icon-hide');
-
-            if (input.type === 'password') {
-                input.type = 'text';
-                eyeShow.classList.add('hidden');
-                eyeHide.classList.remove('hidden');
-            } else {
-                input.type = 'password';
-                eyeShow.classList.remove('hidden');
-                eyeHide.classList.add('hidden');
-            }
-        }
-
-        function verifyEditorPassword(event) {
-            event.preventDefault();
-            const input = document.getElementById('editor-password-input');
-            const err = document.getElementById('password-error-msg');
-
-            if (input.value.trim() === EDITOR_PASSWORD) {
-                state.isEditorUnlocked = true;
-                sessionStorage.setItem('verdant_editor_unlocked', 'true');
-                err.classList.add('hidden');
-                closePasswordModal();
-                showToast('Editorial desk unlocked');
-                openComposerModal();
-            } else {
-                err.classList.remove('hidden');
-                input.focus();
-                input.select();
-            }
-        }
-
-        function lockEditorSession() {
-            state.isEditorUnlocked = false;
-            sessionStorage.removeItem('verdant_editor_unlocked');
-            closeComposerModal();
-            showToast('Editorial desk locked');
-        }
-
-        function openComposerModal() {
-            // Initialize default blocks if empty
-            if (state.composerBlocks.length === 0) {
-                state.composerBlocks = [
-                    { id: Date.now() + 1, type: 'p', text: '' },
-                    { id: Date.now() + 2, type: 'p', text: '' }
-                ];
-            }
-            renderComposerBlocks();
-            document.getElementById('composer-modal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeComposerModal() {
-            document.getElementById('composer-modal').classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-
-        // Cover Image Upload & URL Handlers
-        function handleCoverFileUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                state.customCoverDataUrl = e.target.result;
-                document.getElementById('new-art-cover-url').value = '';
-                showCoverPreview(state.customCoverDataUrl);
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function handleCoverUrlInput(url) {
-            const trimmed = url.trim();
-            if (trimmed) {
-                state.customCoverDataUrl = trimmed;
-                document.getElementById('new-art-cover-file').value = '';
-                showCoverPreview(trimmed);
-            } else {
-                removeCustomCover();
-            }
-        }
-
-        function showCoverPreview(src) {
-            const box = document.getElementById('cover-preview-box');
-            const img = document.getElementById('cover-preview-img');
-            img.src = src;
-            box.classList.remove('hidden');
-        }
-
-        function clearCustomCoverPreview() {
-            state.customCoverDataUrl = '';
-            document.getElementById('cover-preview-box').classList.add('hidden');
-        }
-
-        function removeCustomCover() {
-            state.customCoverDataUrl = '';
-            document.getElementById('new-art-cover-file').value = '';
-            document.getElementById('new-art-cover-url').value = '';
-            document.getElementById('cover-preview-box').classList.add('hidden');
-        }
-
-        // Dynamic Article Content Blocks (Sentences/Paragraphs, Subheadings, Photos, Videos)
-        function addComposerBlock(type) {
-            state.composerBlocks.push({
-                id: Date.now() + Math.floor(Math.random() * 1000),
-                type: type,
-                text: '',
-                url: '',
-                caption: ''
-            });
-            renderComposerBlocks();
-        }
-
-        function removeComposerBlock(blockId) {
-            if (state.composerBlocks.length <= 1) {
-                showToast('An article needs at least one content block');
-                return;
-            }
-            state.composerBlocks = state.composerBlocks.filter(b => b.id !== blockId);
-            renderComposerBlocks();
-        }
-
-        function updateComposerBlockField(blockId, field, value) {
-            const block = state.composerBlocks.find(b => b.id === blockId);
-            if (block) {
-                block[field] = value;
-            }
-        }
-
-        function handleBlockMediaUpload(blockId, event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                updateComposerBlockField(blockId, 'url', e.target.result);
-                renderComposerBlocks();
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function renderComposerBlocks() {
-            const container = document.getElementById('composer-blocks-container');
-            container.innerHTML = state.composerBlocks.map((block, index) => {
-                if (block.type === 'h2') {
-                    return `
-                        <div class="p-4 rounded-2xl bg-white border border-cream-border space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-forest">Subheading #${index + 1}</span>
-                                <button type="button" onclick="removeComposerBlock(${block.id})" class="text-xs text-ink-muted hover:text-red-600">Remove</button>
-                            </div>
-                            <input 
-                                type="text" 
-                                value="${escapeHtmlAttr(block.text)}" 
-                                oninput="updateComposerBlockField(${block.id}, 'text', this.value)" 
-                                placeholder="Section subheading..." 
-                                class="w-full px-3.5 py-2 rounded-xl bg-cream-dark/50 border border-cream-border font-serif font-bold text-base text-forest focus:outline-none focus:border-forest"
-                            >
-                        </div>
-                    `;
-                } else if (block.type === 'image') {
-                    return `
-                        <div class="p-4 rounded-2xl bg-terracotta-light/30 border border-terracotta/30 space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Inline Garden Photo #${index + 1}</span>
-                                <button type="button" onclick="removeComposerBlock(${block.id})" class="text-xs text-ink-muted hover:text-red-600">Remove</button>
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-[11px] text-ink-muted mb-1">Upload Photo File</label>
-                                    <input type="file" accept="image/*" onchange="handleBlockMediaUpload(${block.id}, event)" class="w-full text-xs text-ink-muted file:mr-2.5 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-terracotta file:text-cream cursor-pointer">
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] text-ink-muted mb-1">Or Image URL</label>
-                                    <input type="url" value="${block.url && !block.url.startsWith('data:') ? escapeHtmlAttr(block.url) : ''}" oninput="updateComposerBlockField(${block.id}, 'url', this.value)" placeholder="https://..." class="w-full px-3 py-1.5 rounded-xl bg-white border border-cream-border text-xs text-ink focus:outline-none focus:border-forest">
-                                </div>
-                            </div>
-                            ${block.url ? `<img src="${block.url}" alt="Preview" class="h-32 w-auto rounded-xl object-cover border border-cream-border">` : ''}
-                            <input type="text" value="${escapeHtmlAttr(block.caption || '')}" oninput="updateComposerBlockField(${block.id}, 'caption', this.value)" placeholder="Photo caption (optional)..." class="w-full px-3 py-1.5 rounded-xl bg-white border border-cream-border text-xs text-ink focus:outline-none focus:border-forest">
-                        </div>
-                    `;
-                } else if (block.type === 'video') {
-                    return `
-                        <div class="p-4 rounded-2xl bg-terracotta-light/30 border border-terracotta/30 space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Embedded Garden Video #${index + 1}</span>
-                                <button type="button" onclick="removeComposerBlock(${block.id})" class="text-xs text-ink-muted hover:text-red-600">Remove</button>
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-[11px] text-ink-muted mb-1">YouTube / Vimeo Link or MP4 URL</label>
-                                    <input type="url" value="${block.url && !block.url.startsWith('data:') ? escapeHtmlAttr(block.url) : ''}" oninput="updateComposerBlockField(${block.id}, 'url', this.value)" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-1.5 rounded-xl bg-white border border-cream-border text-xs text-ink focus:outline-none focus:border-forest">
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] text-ink-muted mb-1">Or Upload Short Video (MP4/WebM)</label>
-                                    <input type="file" accept="video/*" onchange="handleBlockMediaUpload(${block.id}, event)" class="w-full text-xs text-ink-muted file:mr-2.5 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-terracotta file:text-cream cursor-pointer">
-                                </div>
-                            </div>
-                            <input type="text" value="${escapeHtmlAttr(block.caption || '')}" oninput="updateComposerBlockField(${block.id}, 'caption', this.value)" placeholder="Video caption (optional)..." class="w-full px-3 py-1.5 rounded-xl bg-white border border-cream-border text-xs text-ink focus:outline-none focus:border-forest">
-                        </div>
-                    `;
-                } else {
-                    return `
-                        <div class="p-4 rounded-2xl bg-white border border-cream-border space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Paragraph / Sentences #${index + 1}</span>
-                                <button type="button" onclick="removeComposerBlock(${block.id})" class="text-xs text-ink-muted hover:text-red-600">Remove</button>
-                            </div>
-                            <textarea 
-                                rows="3" 
-                                oninput="updateComposerBlockField(${block.id}, 'text', this.value)" 
-                                placeholder="Write your gardening sentences and observations here..." 
-                                class="w-full px-3.5 py-2.5 rounded-xl bg-cream-dark/40 border border-cream-border text-sm text-ink leading-relaxed focus:outline-none focus:border-forest"
-                            >${escapeHtmlContent(block.text)}</textarea>
-                        </div>
-                    `;
-                }
-            }).join('');
-        }
-
-        function escapeHtmlAttr(str) {
-            return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        }
-
-        function escapeHtmlContent(str) {
-            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        }
-
-        function renderEmbeddedVideoHtml(url, caption) {
-            const cleanUrl = url.trim();
-            let embedHtml = '';
-
-            // Check YouTube URL patterns
-            const ytMatch = cleanUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-            // Check Vimeo URL patterns
-            const vimeoMatch = cleanUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-
-            if (ytMatch && ytMatch[1]) {
-                embedHtml = `
-                    <div class="aspect-video w-full bg-black">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytMatch[1]}" title="Embedded YouTube Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                `;
-            } else if (vimeoMatch && vimeoMatch[1]) {
-                embedHtml = `
-                    <div class="aspect-video w-full bg-black">
-                        <iframe class="w-full h-full" src="https://player.vimeo.com/video/${vimeoMatch[1]}" title="Embedded Vimeo Video" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                `;
-            } else {
-                embedHtml = `
-                    <video controls class="w-full max-h-[460px] bg-black">
-                        <source src="${cleanUrl}">
-                        Your browser does not support embedded video playback.
-                    </video>
-                `;
-            }
-
-            return `
-                <figure class="my-8 rounded-2xl overflow-hidden border border-cream-border bg-cream-dark/50">
-                    ${embedHtml}
-                    ${caption ? `<figcaption class="px-5 py-3 text-xs text-ink-muted italic border-t border-cream-border">${caption}</figcaption>` : ''}
-                </figure>
-            `;
-        }
-
-        function publishNewArticle(event) {
-            event.preventDefault();
-
-            const title = document.getElementById('new-art-title').value.trim();
-            const excerpt = document.getElementById('new-art-excerpt').value.trim();
-            const category = document.getElementById('new-art-category').value;
-            const author = document.getElementById('new-art-author').value.trim() || 'Guest Gardener';
-            const readTime = document.getElementById('new-art-readtime').value.trim() || '5 Min Read';
-            const tagsRaw = document.getElementById('new-art-tags').value;
-            const takeaway = document.getElementById('new-art-takeaway').value.trim();
-            const artworkType = document.getElementById('new-art-artwork-type').value;
-
-            // Filter valid content blocks
-            const validSections = state.composerBlocks
-                .map(b => {
-                    if (b.type === 'p' || b.type === 'h2') {
-                        return b.text && b.text.trim() ? { type: b.type, text: b.text.trim() } : null;
-                    } else if (b.type === 'image' || b.type === 'video') {
-                        return b.url && b.url.trim() ? { type: b.type, url: b.url.trim(), caption: (b.caption || '').trim() } : null;
-                    }
-                    return null;
-                })
-                .filter(Boolean);
-
-            if (validSections.length === 0) {
-                showToast('Please add at least one sentence, image, or video');
-                return;
-            }
-
-            const initials = author
-                .split(' ')
-                .map(part => part[0])
-                .join('')
-                .toUpperCase()
-                .slice(0, 2) || 'GG';
-
-            const tags = tagsRaw
-                .split(',')
-                .map(t => t.trim().toLowerCase().replace(/^#/, ''))
-                .filter(Boolean);
-
-            const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-
-            const newArticle = {
-                id: 'custom-' + Date.now(),
-                title,
-                category,
-                readTime,
-                date: today,
-                author,
-                authorInitials: initials,
-                authorRole: 'Contributing Gardener',
-                featured: false,
-                isCustom: true,
-                tags: tags.length ? tags : [category.toLowerCase().split(' ')[0]],
-                excerpt,
-                takeaway,
-                artworkType,
-                coverImage: state.customCoverDataUrl || '',
-                sections: validSections
-            };
-
-            // Save to localStorage
-            const existingCustom = JSON.parse(localStorage.getItem('verdant_custom_articles') || '[]');
-            existingCustom.unshift(newArticle);
-            try {
-                localStorage.setItem('verdant_custom_articles', JSON.stringify(existingCustom));
-            } catch (storageErr) {
-                showToast('Storage limit reached—try using image/video URLs instead of large files');
-                return;
-            }
-
-            ARTICLES = loadAllArticles();
-
-            // Reset Form & Close Modal
-            document.getElementById('new-article-form').reset();
-            removeCustomCover();
-            state.composerBlocks = [];
-            closeComposerModal();
-
-            // Switch to All Articles so new post appears immediately at top of feed
-            resetFilters();
-            showToast('New article published to Verdant & Root!');
-            openArticle(newArticle.id);
-        }
-
-        function deleteCurrentCustomArticle() {
-            if (!state.activeArticleId || !state.isEditorUnlocked) return;
-            const existingCustom = JSON.parse(localStorage.getItem('verdant_custom_articles') || '[]');
-            const updatedCustom = existingCustom.filter(a => a.id !== state.activeArticleId);
-            localStorage.setItem('verdant_custom_articles', JSON.stringify(updatedCustom));
-
-            // Also remove from bookmarks if saved
-            state.bookmarks = state.bookmarks.filter(id => id !== state.activeArticleId);
-            localStorage.setItem('verdant_bookmarks', JSON.stringify(state.bookmarks));
-
-            ARTICLES = loadAllArticles();
-            closeReader();
-            renderArticles();
-            updateAllBookmarkUI();
-            showToast('Custom article deleted');
-        }
 
         // Initial Render on Load
         window.addEventListener('DOMContentLoaded', () => {
