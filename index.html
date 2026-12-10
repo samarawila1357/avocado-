@@ -3,990 +3,630 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verdant &amp; Root — Botanical Journal &amp; Gardening Almanac</title>
-    
+    <title>Verdant & Hearth | Home & Garden Journal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Playfair Display & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: {
-                        cream: '#FAF8F5',
-                        'cream-dark': '#F2EFE9',
-                        'cream-border': '#E4DFD5',
-                        forest: '#1E3F20',
-                        'forest-light': '#2E5A31',
-                        'forest-muted': '#4A6B4C',
-                        terracotta: '#C85A32',
-                        'terracotta-dark': '#A84623',
-                        'terracotta-light': '#F4E5DF',
-                        ink: '#1C221D',
-                        'ink-muted': '#525B54'
-                    },
                     fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        sage: {
+                            50: '#f4f7f4',
+                            100: '#e3ebe3',
+                            200: '#c7d7c8',
+                            300: '#9fb9a1',
+                            400: '#729676',
+                            500: '#517856',
+                            600: '#3e5f43',
+                            700: '#334d37',
+                            800: '#2a3e2d',
+                            900: '#233426',
+                        },
+                        cream: {
+                            50: '#fdfcf9',
+                            100: '#f9f6ef',
+                            200: '#f2ece0',
+                            300: '#e6dcc8',
+                        },
+                        terracotta: {
+                            500: '#c86d51',
+                            600: '#b3593e',
+                        }
                     }
                 }
             }
         }
     </script>
+    <style>
+        body {
+            background-color: #fdfcf9;
+            color: #233426;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f4f7f4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c7d7c8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9fb9a1;
+        }
+    </style>
 </head>
-<body class="bg-cream text-ink font-sans antialiased selection:bg-terracotta/20 selection:text-forest min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col antialiased selection:bg-sage-200 selection:text-sage-900">
 
-    <!-- Top Botanical Banner -->
-    <div class="bg-forest text-cream/90 text-xs py-2 px-4 text-center tracking-wide">
-        <span>ISSUE NO. 42 &bull; WINTER &amp; EARLY SPRING ALMANAC &bull; CULTIVATING PATIENT GARDENS</span>
-    </div>
-
-    <!-- Header & Navigation -->
-    <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-cream-border transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-4">
-                
-                <!-- Brand Logo & Mobile Actions -->
-                <div class="flex items-center justify-between">
-                    <a href="#" onclick="resetFilters(event)" class="flex items-center gap-3 group focus:outline-none">
-                        <div class="w-10 h-10 rounded-full bg-forest text-cream flex items-center justify-center shadow-sm group-hover:bg-terracotta transition-colors duration-300">
-                            <!-- Botanical Leaf SVG Icon -->
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <span class="font-serif text-2xl font-bold tracking-tight text-forest block leading-none">Verdant &amp; Root</span>
-                            <span class="text-[11px] uppercase tracking-[0.2em] text-ink-muted block mt-1">Botanical Journal</span>
-                        </div>
-                    </a>
-
-                    <!-- Mobile Bookmark Button -->
-                    <button onclick="toggleBookmarkDrawer()" aria-label="Open Saved Articles" class="md:hidden relative p-2.5 rounded-full bg-cream-dark hover:bg-cream-border text-forest transition-colors">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
-                        </svg>
-                        <span id="mobile-bookmark-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 rounded-full bg-terracotta text-cream text-[11px] font-semibold flex items-center justify-center shadow-sm">0</span>
-                    </button>
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-sage-200/80 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <button onclick="navigateTo('feed')" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="w-11 h-11 rounded-2xl bg-sage-600 text-cream-50 flex items-center justify-center shadow-md group-hover:bg-sage-700 transition-all duration-200">
+                    <i class="ph-fill ph-plant text-2xl"></i>
                 </div>
-
-                <!-- Search & Desktop Bookmarks -->
-                <div class="flex items-center gap-3 w-full md:w-auto">
-                    <div class="relative flex-1 md:w-64 lg:w-72">
-                        <svg class="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-                        </svg>
-                        <input 
-                            type="text" 
-                            id="search-input" 
-                            placeholder="Search essays, soil, herbs..." 
-                            oninput="handleSearch(this.value)"
-                            class="w-full pl-10 pr-8 py-2 bg-cream-dark/80 border border-cream-border rounded-full text-sm text-ink placeholder-ink-muted/70 focus:outline-none focus:border-forest focus:bg-white transition-all"
-                        >
-                        <button id="clear-search-btn" onclick="clearSearch()" aria-label="Clear search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink">
-                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-                            </svg>
-                        </button>
-                    </div>
-
-                    <button onclick="toggleBookmarkDrawer()" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream-dark hover:bg-cream-border border border-cream-border text-forest text-sm font-medium transition-colors">
-                        <svg class="w-4 h-4 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
-                        </svg>
-                        <span>Saved</span>
-                        <span id="desktop-bookmark-badge" class="px-1.5 py-0.5 text-xs rounded-full bg-forest text-cream font-semibold">0</span>
-                    </button>
+                <div>
+                    <h1 class="font-serif text-xl sm:text-2xl font-bold text-sage-900 tracking-tight leading-none">
+                        Verdant & Hearth
+                    </h1>
+                    <p class="text-xs text-sage-600 font-medium tracking-wider uppercase mt-1">
+                        Home & Garden Journal
+                    </p>
                 </div>
+            </button>
+
+            <!-- Navigation Actions -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <button onclick="navigateTo('feed')" id="nav-home-btn" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium text-sage-700 hover:bg-sage-100 transition">
+                    <i class="ph ph-house text-lg"></i>
+                    <span>Articles</span>
+                </button>
+
+                <!-- Protected Add New Article Icon/Button -->
+                <button onclick="promptAddArticle()" title="Add New Article (Password Required)" class="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-2xl bg-sage-600 hover:bg-sage-700 active:scale-[0.98] text-white font-medium text-sm shadow-md shadow-sage-600/20 transition-all duration-200">
+                    <i class="ph-bold ph-plus-circle text-xl"></i>
+                    <span>Add New Article</span>
+                </button>
             </div>
-
-            <!-- Category Filter Tabs -->
-            <nav aria-label="Article Categories" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-3 pt-1 no-scrollbar">
-                <button onclick="setCategory('All Articles')" data-category="All Articles" class="category-tab active whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all bg-forest text-cream shadow-sm">
-                    All Articles
-                </button>
-                <button onclick="setCategory('Indoor Plants')" data-category="Indoor Plants" class="category-tab whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all text-ink-muted hover:text-forest hover:bg-cream-dark">
-                    Indoor Plants
-                </button>
-                <button onclick="setCategory('Seasonal Guides')" data-category="Seasonal Guides" class="category-tab whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all text-ink-muted hover:text-forest hover:bg-cream-dark">
-                    Seasonal Guides
-                </button>
-                <button onclick="setCategory('Soil & Compost')" data-category="Soil & Compost" class="category-tab whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all text-ink-muted hover:text-forest hover:bg-cream-dark">
-                    Soil &amp; Compost
-                </button>
-                <button onclick="setCategory('Edible Gardens')" data-category="Edible Gardens" class="category-tab whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-medium transition-all text-ink-muted hover:text-forest hover:bg-cream-dark">
-                    Edible Gardens
-                </button>
-            </nav>
         </div>
     </header>
 
-    <!-- Main Content Container -->
-    <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
 
-        <!-- Featured Hero Article Banner (Hidden when searching/filtering specific category) -->
-        <section id="featured-hero" class="mb-12 sm:mb-16">
-            <div class="rounded-3xl bg-cream-dark border border-cream-border overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
-                
-                <!-- Left Botanical Artwork Panel -->
-                <div class="lg:col-span-6 relative min-h-[280px] sm:min-h-[360px] lg:min-h-[460px] bg-gradient-to-br from-forest via-[#264E29] to-[#162F18] p-8 flex items-center justify-center overflow-hidden">
-                    <!-- Decorative Grid Pattern -->
-                    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#FAF8F5 1px, transparent 1px); background-size: 20px 20px;"></div>
-                    
-                    <!-- Custom Botanical Illustration SVG: Mycorrhizal Roots & Sprouts -->
-                    <svg class="w-full max-w-sm h-auto relative z-10 drop-shadow-xl" viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Soil Horizon Line -->
-                        <path d="M20 185 Q 110 175, 200 185 T 380 185" stroke="#C85A32" stroke-width="2.5" stroke-dasharray="6 4"/>
-                        <rect x="20" y="185" width="360" height="135" rx="16" fill="#132614" fill-opacity="0.65"/>
-                        
-                        <!-- Subterranean Mycorrhizal Network -->
-                        <g stroke="#E4DFD5" stroke-opacity="0.55" stroke-linecap="round">
-                            <path d="M200 185 C 200 225, 170 245, 130 285" stroke-width="2"/>
-                            <path d="M200 185 C 200 230, 235 250, 275 290" stroke-width="2"/>
-                            <path d="M200 215 C 180 235, 150 230, 110 250" stroke-width="1.2"/>
-                            <path d="M200 225 C 225 245, 260 235, 305 260" stroke-width="1.2"/>
-                            <path d="M165 250 C 155 275, 165 295, 150 310" stroke-width="1"/>
-                            <path d="M235 255 C 245 280, 230 295, 245 312" stroke-width="1"/>
-                            <!-- Fungal Nodes -->
-                            <circle cx="130" cy="285" r="3" fill="#C85A32" stroke="none"/>
-                            <circle cx="275" cy="290" r="3" fill="#C85A32" stroke="none"/>
-                            <circle cx="110" cy="250" r="2.5" fill="#FAF8F5" stroke="none"/>
-                            <circle cx="305" cy="260" r="2.5" fill="#FAF8F5" stroke="none"/>
-                            <circle cx="200" cy="255" r="3.5" fill="#C85A32" stroke="none"/>
-                        </g>
-
-                        <!-- Above Ground Botanical Stems & Leaves -->
-                        <g>
-                            <!-- Central Main Stem -->
-                            <path d="M200 185 C 200 135, 195 95, 205 45" stroke="#FAF8F5" stroke-width="3" stroke-linecap="round"/>
-                            <!-- Left Broad Leaf -->
-                            <path d="M200 140 C 160 135, 125 110, 115 80 C 150 78, 185 105, 200 140 Z" fill="#C85A32"/>
-                            <path d="M200 140 C 168 122, 142 102, 118 82" stroke="#FAF8F5" stroke-width="1.2" stroke-opacity="0.7"/>
-                            <!-- Right Broad Leaf -->
-                            <path d="M201 115 C 242 110, 278 85, 288 52 C 252 52, 218 78, 201 115 Z" fill="#689F6B"/>
-                            <path d="M201 115 C 234 96, 260 76, 285 55" stroke="#FAF8F5" stroke-width="1.2" stroke-opacity="0.7"/>
-                            <!-- Upper Sprout Leaf -->
-                            <path d="M203 75 C 178 65, 162 45, 165 24 C 185 30, 198 50, 203 75 Z" fill="#8CC08E"/>
-                            <!-- Sun/Moon Botanical Halo -->
-                            <circle cx="290" cy="115" r="24" stroke="#C85A32" stroke-width="1.5" stroke-dasharray="3 3"/>
-                            <circle cx="290" cy="115" r="14" fill="#C85A32" fill-opacity="0.25"/>
-                        </g>
-                    </svg>
-
-                    <span class="absolute top-5 left-5 px-3 py-1 rounded-full bg-cream/95 text-forest text-xs font-semibold tracking-wider uppercase shadow-sm">
-                        Cover Essay
+        <!-- ==================== VIEW 1: MAIN ARTICLE FEED ==================== -->
+        <section id="view-feed" class="fade-in">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-br from-sage-800 via-sage-700 to-sage-900 rounded-3xl p-7 sm:p-12 mb-10 text-cream-50 relative overflow-hidden shadow-xl">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-sage-100 text-xs font-semibold uppercase tracking-wider mb-4 backdrop-blur-sm">
+                        <i class="ph-fill ph-sparkle"></i> Curated Living & Botanical Guides
                     </span>
-                </div>
-
-                <!-- Right Editorial Text Content -->
-                <div class="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
-                    <div>
-                        <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-terracotta uppercase tracking-wider mb-4">
-                            <span>Soil &amp; Compost</span>
-                            <span class="text-cream-border">&bull;</span>
-                            <span class="text-ink-muted">11 Min Read</span>
-                        </div>
-
-                        <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-forest leading-[1.15] mb-5">
-                            The Art of Building Living Soil: A Season-by-Season Guide to No-Dig Gardening
-                        </h1>
-
-                        <p class="text-ink-muted text-base sm:text-lg leading-relaxed mb-8">
-                            Beneath every thriving perennial border and prolific kitchen bed lies an unseen metropolis of fungal hyphae, earthworms, and aerobic microbes. Discover how stepping off the spade preserves subterranean architecture and transforms tired earth into dark, crumbly humus.
-                        </p>
-                    </div>
-
-                    <div class="pt-6 border-t border-cream-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-terracotta/15 text-terracotta font-serif font-bold flex items-center justify-center text-sm">
-                                EV
-                            </div>
-                            <div>
-                                <p class="text-sm font-semibold text-ink">Eleanor Vance</p>
-                                <p class="text-xs text-ink-muted">Master Soil Ecologist &bull; Dec 4, 2026</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-2">
-                            <button onclick="openArticle('living-soil-no-dig')" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-forest hover:bg-forest-light text-cream text-sm font-medium transition-all shadow-sm hover:shadow">
-                                <span>Read Full Article</span>
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
-                                </svg>
-                            </button>
-                            <button onclick="toggleBookmark('living-soil-no-dig', event)" data-bookmark-btn="living-soil-no-dig" aria-label="Save Cover Article" class="p-3 rounded-full border border-cream-border bg-cream hover:bg-cream-border/60 text-forest transition-colors">
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
-                                </svg>
-                            </button>
-                        </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4">
+                        Cultivate Sanctuary Inside & Out
+                    </h2>
+                    <p class="text-sage-100/90 text-base sm:text-lg leading-relaxed mb-6">
+                        Discover seasonal gardening wisdom, indoor plant care, sustainable DIY projects, and serene home styling inspirations.
+                    </p>
+                    <!-- Category Filter Pills -->
+                    <div class="flex flex-wrap gap-2" id="category-filters">
+                        <button onclick="filterCategory('All')" class="cat-pill active px-4 py-1.5 rounded-full text-sm font-medium bg-cream-50 text-sage-900 shadow-sm transition">All Stories</button>
+                        <button onclick="filterCategory('Indoor Plants')" class="cat-pill px-4 py-1.5 rounded-full text-sm font-medium bg-white/15 text-cream-50 hover:bg-white/25 transition">Indoor Plants</button>
+                        <button onclick="filterCategory('Garden Design')" class="cat-pill px-4 py-1.5 rounded-full text-sm font-medium bg-white/15 text-cream-50 hover:bg-white/25 transition">Garden Design</button>
+                        <button onclick="filterCategory('DIY Decor')" class="cat-pill px-4 py-1.5 rounded-full text-sm font-medium bg-white/15 text-cream-50 hover:bg-white/25 transition">DIY Decor</button>
+                        <button onclick="filterCategory('Landscaping')" class="cat-pill px-4 py-1.5 rounded-full text-sm font-medium bg-white/15 text-cream-50 hover:bg-white/25 transition">Landscaping</button>
                     </div>
                 </div>
+                <!-- Decorative Botanical Icon -->
+                <i class="ph-thin ph-leaf text-[220px] text-white/5 absolute -right-8 -bottom-10 pointer-events-none select-none"></i>
+            </div>
+
+            <!-- Section Header & Search -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                    <h3 class="font-serif text-2xl font-bold text-sage-900" id="feed-heading">Latest Journal Entries</h3>
+                    <p class="text-sm text-sage-600" id="article-count-label">Showing all articles</p>
+                </div>
+                <div class="relative w-full sm:w-72">
+                    <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-sage-500 text-lg"></i>
+                    <input type="text" id="search-input" oninput="renderArticles()" placeholder="Search articles..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-sage-200 focus:border-sage-500 focus:ring-2 focus:ring-sage-500/20 outline-none text-sm transition">
+                </div>
+            </div>
+
+            <!-- Articles Grid -->
+            <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-sage-200/70">
+                <div class="w-16 h-16 rounded-2xl bg-sage-100 text-sage-600 flex items-center justify-center mx-auto mb-4">
+                    <i class="ph ph-potted-plant text-3xl"></i>
+                </div>
+                <h4 class="font-serif text-xl font-bold text-sage-900 mb-2">No articles found</h4>
+                <p class="text-sage-600 text-sm max-w-md mx-auto mb-6">Try clearing your search filters or add a new Home & Garden story using the button in the top bar.</p>
+                <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 text-sm font-medium transition">
+                    Reset Filters
+                </button>
             </div>
         </section>
 
-        <!-- Layout Grid: Article Feed + Botanical Sidebar -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            
-            <!-- Left Column: Article Grid (8 Cols) -->
-            <div class="lg:col-span-8">
-                <div class="flex items-baseline justify-between border-b border-cream-border pb-4 mb-8">
-                    <div>
-                        <h2 id="feed-heading" class="font-serif text-2xl sm:text-3xl font-bold text-forest">Latest Field Notes</h2>
-                        <p id="feed-subheading" class="text-sm text-ink-muted mt-1">Thoughtful essays on cultivation, ecology, and slow botanical living.</p>
-                    </div>
-                    <span id="article-count" class="text-xs font-medium text-ink-muted bg-cream-dark px-3 py-1 rounded-full border border-cream-border">
-                        6 Articles
-                    </span>
-                </div>
+        <!-- ==================== VIEW 2: FULL ARTICLE READER ==================== -->
+        <section id="view-reader" class="hidden fade-in max-w-4xl mx-auto">
+            <!-- Top Action Bar -->
+            <div class="flex items-center justify-between mb-6">
+                <button onclick="navigateTo('feed')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-sage-200 hover:bg-sage-50 text-sage-800 text-sm font-medium shadow-sm transition">
+                    <i class="ph-bold ph-arrow-left"></i>
+                    <span>Back to Articles</span>
+                </button>
 
-                <!-- Dynamic Article Cards Container -->
-                <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <!-- Populated via JS -->
-                </div>
-
-                <!-- Empty State (Shown when search/filter yields 0 results) -->
-                <div id="empty-state" class="hidden py-16 px-6 text-center rounded-3xl bg-cream-dark/60 border border-cream-border">
-                    <div class="w-14 h-14 rounded-full bg-terracotta/10 text-terracotta flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22v-7"/><path d="M9 12c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6Z"/><path d="M15 12c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6Z"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-forest mb-2">No botanical notes found</h3>
-                    <p class="text-sm text-ink-muted max-w-md mx-auto mb-6">We couldn't find any articles matching your current search or category filter. Try broadening your terms.</p>
-                    <button onclick="resetFilters()" class="px-5 py-2.5 rounded-full bg-forest text-cream text-sm font-medium hover:bg-forest-light transition-colors">
-                        Reset All Filters
-                    </button>
-                </div>
+                <button id="reader-delete-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-sm font-medium transition">
+                    <i class="ph-bold ph-trash"></i>
+                    <span>Delete Article</span>
+                </button>
             </div>
 
-            <!-- Right Column: Interactive Gardening Sidebar (4 Cols) -->
-            <aside class="lg:col-span-4 space-y-8 lg:sticky lg:top-32">
-                
-                <!-- Quick Seasonal Almanac Tip Card -->
-                <div class="rounded-3xl bg-cream-dark border border-cream-border p-6 sm:p-7 relative overflow-hidden">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-terracotta">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-                            </svg>
-                            Almanac Field Tip
-                        </span>
-                        <button onclick="cycleSeasonalTip()" title="Next Seasonal Tip" class="text-xs font-medium text-forest hover:text-terracotta underline underline-offset-4 transition-colors">
-                            Next Tip &rarr;
-                        </button>
-                    </div>
+            <!-- Article Content Container -->
+            <article id="reader-content" class="bg-white rounded-3xl border border-sage-200/80 shadow-sm overflow-hidden">
+                <!-- Populated dynamically via JS -->
+            </article>
+        </section>
 
-                    <div id="seasonal-tip-content" class="transition-opacity duration-200">
-                        <h3 id="tip-title" class="font-serif text-xl font-bold text-forest mb-2.5">Mulch Before the Deep Freeze</h3>
-                        <p id="tip-body" class="text-sm text-ink-muted leading-relaxed mb-4">
-                            Apply a 3-inch blanket of shredded autumn leaves or aged bark around tender perennials once the ground cools. This prevents freeze-thaw heaving that can expose shallow roots.
-                        </p>
-                        <div class="flex items-center gap-2 text-xs text-forest font-medium bg-cream px-3 py-2 rounded-xl border border-cream-border">
-                            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
-                            <span id="tip-zone">Best for: Dormant Perennials &amp; Garlic Beds</span>
-                        </div>
-                    </div>
+        <!-- ==================== VIEW 3: ADD NEW ARTICLE PAGE (PASSWORD PROTECTED) ==================== -->
+        <section id="view-add" class="hidden fade-in max-w-4xl mx-auto">
+            <!-- Top Navigation Bar -->
+            <div class="flex items-center justify-between mb-6">
+                <button onclick="navigateTo('feed')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-sage-200 hover:bg-sage-50 text-sage-800 text-sm font-medium shadow-sm transition">
+                    <i class="ph-bold ph-arrow-left"></i>
+                    <span>Cancel & Back to Feed</span>
+                </button>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-semibold">
+                    <i class="ph-fill ph-lock-key-open text-sage-600"></i> Editor Mode Unlocked
+                </span>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-sage-200/80 shadow-lg p-6 sm:p-10">
+                <div class="border-b border-sage-100 pb-6 mb-8">
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sage-900">Create New Home & Garden Article</h2>
+                    <p class="text-sage-600 text-sm mt-1">Craft your story with rich text paragraphs, photos, and videos.</p>
                 </div>
 
-                <!-- Newsletter Signup Card: The Sunday Soil Dispatch -->
-                <div class="rounded-3xl bg-forest text-cream p-6 sm:p-8 shadow-sm relative overflow-hidden">
-                    <!-- Subtle Leaf Watermark -->
-                    <svg class="w-36 h-36 text-cream/5 absolute -bottom-6 -right-6 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                    </svg>
+                <form id="new-article-form" onsubmit="handlePublishArticle(event)" class="space-y-6">
+                    <!-- Basic Metadata Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-semibold text-sage-800 mb-2">Article Title *</label>
+                            <input type="text" id="art-title" required placeholder="e.g., 7 Low-Light Indoor Plants That Thrive in Cozy Corners" class="w-full px-4 py-3 rounded-2xl bg-cream-50 border border-sage-200 focus:border-sage-600 focus:bg-white focus:ring-2 focus:ring-sage-600/20 outline-none text-sage-900 font-medium transition">
+                        </div>
 
-                    <span class="inline-block px-3 py-1 rounded-full bg-cream/10 text-cream/90 text-[11px] font-semibold uppercase tracking-widest mb-4">
-                        Weekly Letter
-                    </span>
-                    <h3 class="font-serif text-2xl font-bold text-cream leading-snug mb-3">
-                        The Sunday Soil Dispatch
-                    </h3>
-                    <p class="text-sm text-cream/80 leading-relaxed mb-6">
-                        One quiet letter every Sunday morning featuring seasonal sowing checklists, heirloom seed notes, and garden essays. No noise, ever.
-                    </p>
-
-                    <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" novalidate class="space-y-3 relative z-10">
                         <div>
-                            <label for="newsletter-email" class="sr-only">Email address</label>
-                            <input 
-                                type="email" 
-                                id="newsletter-email" 
-                                placeholder="gardener@example.com" 
-                                required
-                                class="w-full px-4 py-3 rounded-xl bg-cream/10 border border-cream/20 text-cream placeholder-cream/50 text-sm focus:outline-none focus:border-terracotta focus:bg-cream/15 transition-all"
-                            >
-                            <p id="newsletter-error" class="hidden text-xs text-[#FFB49A] mt-1.5">Please enter a valid email address.</p>
+                            <label class="block text-sm font-semibold text-sage-800 mb-2">Category *</label>
+                            <select id="art-category" class="w-full px-4 py-3 rounded-2xl bg-cream-50 border border-sage-200 focus:border-sage-600 focus:bg-white outline-none text-sage-900 transition">
+                                <option value="Indoor Plants">Indoor Plants</option>
+                                <option value="Garden Design">Garden Design</option>
+                                <option value="DIY Decor">DIY Decor</option>
+                                <option value="Landscaping">Landscaping</option>
+                            </select>
                         </div>
-                        <button type="submit" class="w-full py-3 px-5 rounded-xl bg-terracotta hover:bg-terracotta-dark text-cream font-medium text-sm transition-colors shadow-sm">
-                            Subscribe to the Dispatch
+
+                        <div>
+                            <label class="block text-sm font-semibold text-sage-800 mb-2">Author Name *</label>
+                            <input type="text" id="art-author" required value="Editorial Team" placeholder="Your Name" class="w-full px-4 py-3 rounded-2xl bg-cream-50 border border-sage-200 focus:border-sage-600 focus:bg-white outline-none text-sage-900 transition">
+                        </div>
+                    </div>
+
+                    <!-- Cover Image Section -->
+                    <div class="p-5 rounded-2xl bg-sage-50/70 border border-sage-200/80">
+                        <label class="block text-sm font-semibold text-sage-900 mb-1">Cover Photo (Header Image) *</label>
+                        <p class="text-xs text-sage-600 mb-3">Paste an image URL or upload a photo from your device.</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="url" id="art-cover-url" oninput="previewCoverImage(this.value)" placeholder="https://example.com/garden.jpg" class="w-full px-4 py-2.5 rounded-xl bg-white border border-sage-200 focus:border-sage-600 outline-none text-sm">
+                            
+                            <label class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-sage-100 border border-dashed border-sage-400 text-sage-800 text-sm font-medium cursor-pointer transition">
+                                <i class="ph-bold ph-upload-simple text-lg text-sage-600"></i>
+                                <span>Upload Cover Photo</span>
+                                <input type="file" accept="image/*" onchange="handleCoverFileUpload(event)" class="hidden">
+                            </label>
+                        </div>
+                        <div id="cover-preview-box" class="hidden mt-4 relative rounded-xl overflow-hidden max-h-56 border border-sage-200">
+                            <img id="cover-preview-img" src="" alt="Cover Preview" class="w-full h-56 object-cover">
+                            <button type="button" onclick="clearCoverImage()" class="absolute top-2 right-2 bg-black/60 hover:bg-black text-white p-1.5 rounded-lg text-xs">
+                                <i class="ph-bold ph-x"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Content Blocks Builder (Text, Images, Videos) -->
+                    <div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                            <div>
+                                <label class="block text-base font-bold text-sage-900">Article Content Blocks</label>
+                                <p class="text-xs text-sage-600">Add paragraphs, extra images, and videos in any order.</p>
+                            </div>
+                            <!-- Toolbar to add blocks -->
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="addContentBlock('text')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-900 text-xs font-semibold transition">
+                                    <i class="ph-bold ph-text-aa text-base text-sage-700"></i> + Add Text
+                                </button>
+                                <button type="button" onclick="addContentBlock('image')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-900 text-xs font-semibold transition">
+                                    <i class="ph-bold ph-image text-base text-sage-700"></i> + Add Image
+                                </button>
+                                <button type="button" onclick="addContentBlock('video')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-900 text-xs font-semibold transition">
+                                    <i class="ph-bold ph-video-camera text-base text-sage-700"></i> + Add Video
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Container for dynamic blocks -->
+                        <div id="content-blocks-container" class="space-y-4">
+                            <!-- Initial text block injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Submit / Publish Footer -->
+                    <div class="pt-6 border-t border-sage-100 flex flex-col sm:flex-row items-center justify-end gap-3">
+                        <button type="button" onclick="navigateTo('feed')" class="w-full sm:w-auto px-6 py-3 rounded-2xl border border-sage-200 hover:bg-sage-50 text-sage-700 font-medium text-sm transition">
+                            Cancel
                         </button>
-                    </form>
-
-                    <!-- Newsletter Success State -->
-                    <div id="newsletter-success" class="hidden relative z-10 bg-cream/10 border border-cream/20 rounded-2xl p-4 text-center">
-                        <div class="w-9 h-9 rounded-full bg-terracotta text-cream flex items-center justify-center mx-auto mb-2">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="20 6 9 17 4 12"/>
-                            </svg>
-                        </div>
-                        <p class="font-serif text-base font-semibold text-cream">Welcome to the garden.</p>
-                        <p class="text-xs text-cream/80 mt-1">Your first Sunday Soil Dispatch will arrive with the next sunrise.</p>
+                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-lg shadow-sage-600/25 transition">
+                            <i class="ph-bold ph-paper-plane-tilt text-lg"></i>
+                            <span>Publish Article</span>
+                        </button>
                     </div>
-                </div>
+                </form>
+            </div>
+        </section>
 
-                <!-- Popular Botanical Tags -->
-                <div class="rounded-3xl border border-cream-border p-6 bg-cream">
-                    <h3 class="font-serif text-lg font-bold text-forest mb-4">Explore by Topic</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="quickTagSearch('compost')" class="px-3 py-1.5 rounded-full bg-cream-dark hover:bg-forest hover:text-cream text-xs font-medium text-ink-muted transition-colors">#compost</button>
-                        <button onclick="quickTagSearch('humidity')" class="px-3 py-1.5 rounded-full bg-cream-dark hover:bg-forest hover:text-cream text-xs font-medium text-ink-muted transition-colors">#humidity</button>
-                        <button onclick="quickTagSearch('heirloom')" class="px-3 py-1.5 rounded-full bg-cream-dark hover:bg-forest hover:text-cream text-xs font-medium text-ink-muted transition-colors">#heirloom-seeds</button>
-                        <button onclick="quickTagSearch('pruning')" class="px-3 py-1.5 rounded-full bg-cream-dark hover:bg-forest hover:text-cream text-xs font-medium text-ink-muted transition-colors">#pruning</button>
-                        <button onclick="quickTagSearch('mycorrhizae')" class="px-3 py-1.5 rounded-full bg-cream-dark hover:bg-forest hover:text-cream text-xs font-medium text-ink-muted transition-colors">#mycorrhizae</button>
-                        <button onclick="quickTagSearch('ferns')" class="px-3 py-1.5 rounded-full bg-cream-dark hover:bg-forest hover:text-cream text-xs font-medium text-ink-muted transition-colors">#ferns</button>
-                        <button onclick="quickTagSearch('herbs')" class="px-3 py-1.5 rounded-full bg-cream-dark hover:bg-forest hover:text-cream text-xs font-medium text-ink-muted transition-colors">#culinary-herbs</button>
-                    </div>
-                </div>
-
-            </aside>
-        </div>
     </main>
 
-    <!-- Editorial Footer -->
-    <footer class="bg-cream-dark border-t border-cream-border mt-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-cream-border">
-                <div class="md:col-span-5">
-                    <div class="flex items-center gap-2.5 mb-4">
-                        <div class="w-8 h-8 rounded-full bg-forest text-cream flex items-center justify-center">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                            </svg>
-                        </div>
-                        <span class="font-serif text-xl font-bold text-forest">Verdant &amp; Root</span>
-                    </div>
-                    <p class="text-sm text-ink-muted leading-relaxed max-w-sm">
-                        An independent botanical publication dedicated to ecological gardening, patient stewardship of living soil, and the quiet joy of tending indoor and outdoor sanctuaries.
-                    </p>
-                </div>
-
-                <div class="md:col-span-4">
-                    <h4 class="font-serif text-sm font-bold uppercase tracking-wider text-forest mb-4">Journal Sections</h4>
-                    <ul class="space-y-2.5 text-sm text-ink-muted">
-                        <li><button onclick="setCategory('All Articles'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-terracotta transition-colors">All Field Notes</button></li>
-                        <li><button onclick="setCategory('Indoor Plants'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-terracotta transition-colors">Indoor Plants &amp; Conservatories</button></li>
-                        <li><button onclick="setCategory('Seasonal Guides'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-terracotta transition-colors">Seasonal Guides &amp; Almanacs</button></li>
-                        <li><button onclick="setCategory('Soil & Compost'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-terracotta transition-colors">Soil Ecology &amp; Composting</button></li>
-                        <li><button onclick="setCategory('Edible Gardens'); window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-terracotta transition-colors">Kitchen &amp; Edible Gardens</button></li>
-                    </ul>
-                </div>
-
-                <div class="md:col-span-3">
-                    <h4 class="font-serif text-sm font-bold uppercase tracking-wider text-forest mb-4">Colophon</h4>
-                    <p class="text-xs text-ink-muted leading-relaxed">
-                        Set in Playfair Display &amp; Inter on warm unbleached paper tones. Written for growers across temperate and subtropical zones.
-                    </p>
-                </div>
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-sage-900 text-sage-200 py-10 mt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <i class="ph-fill ph-plant text-2xl text-sage-400"></i>
+                <span class="font-serif text-lg font-bold text-cream-50">Verdant & Hearth</span>
             </div>
-
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted">
-                <p>&copy; 2026 Verdant &amp; Root Botanical Press. All rights reserved.</p>
-                <p class="italic font-serif text-forest">"To plant a garden is to believe in tomorrow."</p>
-            </div>
+            <p class="text-xs text-sage-400 text-center sm:text-right">
+                &copy; 2026 Verdant & Hearth Home & Garden Journal. Crafted for nature lovers.
+            </p>
         </div>
     </footer>
 
-    <!-- ===================================================================== -->
-    <!-- DISTRACTION-FREE FULL ARTICLE READER MODAL                            -->
-    <!-- ===================================================================== -->
-    <div id="reader-modal" role="dialog" aria-modal="true" aria-labelledby="reader-title" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-center justify-center p-0 sm:p-4 md:p-6">
-        <div class="bg-cream w-full h-full sm:h-[92vh] sm:max-w-4xl sm:rounded-3xl shadow-2xl border border-cream-border flex flex-col overflow-hidden relative">
-            
-            <!-- Reading Progress Bar -->
-            <div class="w-full h-1.5 bg-cream-dark shrink-0">
-                <div id="reading-progress-bar" class="h-full bg-terracotta w-0 transition-all duration-100"></div>
+    <!-- ==================== CUSTOM PASSWORD MODAL ==================== -->
+    <div id="password-modal" class="hidden fixed inset-0 z-50 bg-sage-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-sage-200 fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <div id="modal-icon-bg" class="w-12 h-12 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center">
+                    <i id="modal-icon" class="ph-fill ph-lock-key text-2xl"></i>
+                </div>
+                <button onclick="closePasswordModal()" class="p-2 rounded-xl text-sage-400 hover:text-sage-700 hover:bg-sage-100 transition">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
             </div>
 
-            <!-- Reader Sticky Top Toolbar -->
-            <div class="px-4 sm:px-8 py-3.5 bg-cream/95 border-b border-cream-border flex items-center justify-between gap-3 shrink-0">
-                <button onclick="closeReader()" class="inline-flex items-center gap-2 text-sm font-medium text-ink-muted hover:text-forest transition-colors py-1.5 px-3 rounded-full hover:bg-cream-dark">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m15 18-6-6 6-6"/>
-                    </svg>
-                    <span>Back to Journal</span>
-                </button>
+            <h3 id="modal-title" class="font-serif text-2xl font-bold text-sage-900 mb-1">Security Verification</h3>
+            <p id="modal-desc" class="text-sm text-sage-600 mb-5">Please enter the administrator password to continue.</p>
 
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <!-- Font Size Adjuster -->
-                    <div class="flex items-center bg-cream-dark rounded-full p-1 border border-cream-border" role="group" aria-label="Adjust font size">
-                        <button onclick="setReaderFontSize('sm')" data-font="sm" class="font-size-btn px-2.5 py-1 rounded-full text-xs font-medium text-ink-muted hover:text-forest transition-colors">A-</button>
-                        <button onclick="setReaderFontSize('md')" data-font="md" class="font-size-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-forest text-cream transition-colors">A</button>
-                        <button onclick="setReaderFontSize('lg')" data-font="lg" class="font-size-btn px-2.5 py-1 rounded-full text-xs font-medium text-ink-muted hover:text-forest transition-colors">A+</button>
-                    </div>
-
-                    <!-- Reader Bookmark Toggle -->
-                    <button id="reader-bookmark-btn" onclick="toggleCurrentReaderBookmark()" aria-label="Bookmark Article" class="p-2 rounded-full border border-cream-border bg-cream-dark hover:bg-cream-border text-forest transition-colors">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
-                        </svg>
-                    </button>
-
-                    <!-- Share / Copy Link Button -->
-                    <button onclick="shareCurrentArticle()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-cream-border bg-cream-dark hover:bg-cream-border text-forest text-xs font-medium transition-colors">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-                        </svg>
-                        <span class="hidden sm:inline">Share</span>
+            <form onsubmit="submitPasswordModal(event)">
+                <div class="relative mb-3">
+                    <input type="password" id="modal-password-input" required placeholder="Enter password..." class="w-full px-4 py-3 pr-11 rounded-2xl bg-cream-50 border border-sage-300 focus:border-sage-600 focus:bg-white focus:ring-2 focus:ring-sage-600/20 outline-none text-sage-900 transition">
+                    <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sage-500 hover:text-sage-800">
+                        <i id="modal-eye-icon" class="ph ph-eye text-lg"></i>
                     </button>
                 </div>
-            </div>
 
-            <!-- Scrollable Article Body -->
-            <div id="reader-scroll-container" onscroll="updateReadingProgress()" class="flex-1 overflow-y-auto px-5 sm:px-10 md:px-16 py-8 sm:py-12 scroll-smooth">
-                <article class="max-w-2xl mx-auto">
-                    <!-- Category & Meta -->
-                    <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-terracotta mb-4">
-                        <span id="reader-category">Category</span>
-                        <span class="text-cream-border">&bull;</span>
-                        <span id="reader-read-time" class="text-ink-muted">8 Min Read</span>
-                        <span class="text-cream-border">&bull;</span>
-                        <span id="reader-date" class="text-ink-muted">Dec 2026</span>
-                    </div>
+                <!-- Error Feedback -->
+                <p id="modal-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2 mb-4 flex items-center gap-1.5">
+                    <i class="ph-fill ph-warning-circle text-base"></i>
+                    <span>Incorrect password. Please try again.</span>
+                </p>
 
-                    <!-- Title -->
-                    <h1 id="reader-title" class="font-serif text-3xl sm:text-4xl md:text-[42px] font-bold text-forest leading-[1.16] mb-6">
-                        Article Title
-                    </h1>
-
-                    <!-- Author Byline -->
-                    <div class="flex items-center gap-3.5 pb-8 mb-8 border-b border-cream-border">
-                        <div id="reader-author-initials" class="w-11 h-11 rounded-full bg-forest text-cream font-serif font-bold flex items-center justify-center text-sm">
-                            EV
-                        </div>
-                        <div>
-                            <p id="reader-author-name" class="text-sm font-semibold text-ink">Author Name</p>
-                            <p id="reader-author-role" class="text-xs text-ink-muted">Author Role</p>
-                        </div>
-                    </div>
-
-                    <!-- Botanical Hero Artwork inside Reader -->
-                    <div id="reader-artwork" class="mb-10 rounded-2xl overflow-hidden border border-cream-border">
-                        <!-- Injected SVG -->
-                    </div>
-
-                    <!-- Long-form Content Body -->
-                    <div id="reader-content" class="space-y-6 text-ink/90 leading-[1.85] text-base sm:text-lg">
-                        <!-- Injected Paragraphs, Subheadings, and Callouts -->
-                    </div>
-
-                    <!-- Article Tags -->
-                    <div id="reader-tags" class="mt-10 pt-6 border-t border-cream-border flex flex-wrap items-center gap-2">
-                        <!-- Injected Tags -->
-                    </div>
-
-                    <!-- Related Articles Section -->
-                    <div class="mt-14 pt-10 border-t border-cream-border">
-                        <h3 class="font-serif text-2xl font-bold text-forest mb-6">Continue Reading</h3>
-                        <div id="reader-related" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <!-- Injected Related Cards -->
-                        </div>
-                    </div>
-                </article>
-            </div>
+                <div class="flex items-center justify-end gap-2.5 mt-5">
+                    <button type="button" onclick="closePasswordModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-sage-700 hover:bg-sage-100 transition">
+                        Cancel
+                    </button>
+                    <button type="submit" id="modal-submit-btn" class="px-6 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold shadow-md transition">
+                        Unlock
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- SAVED / BOOKMARKED ARTICLES DRAWER                                    -->
-    <!-- ===================================================================== -->
-    <div id="bookmark-drawer-backdrop" onclick="toggleBookmarkDrawer()" class="hidden fixed inset-0 z-40 bg-ink/40 backdrop-blur-xs transition-opacity"></div>
-    <aside id="bookmark-drawer" aria-label="Saved Articles Drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream border-l border-cream-border shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-        <div class="p-6 border-b border-cream-border flex items-center justify-between bg-cream-dark/60">
-            <div class="flex items-center gap-2.5">
-                <svg class="w-5 h-5 text-terracotta" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
-                </svg>
-                <h2 class="font-serif text-xl font-bold text-forest">Saved Reading List</h2>
-            </div>
-            <button onclick="toggleBookmarkDrawer()" aria-label="Close Saved Drawer" class="p-2 rounded-full hover:bg-cream-border text-ink-muted hover:text-ink transition-colors">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-                </svg>
-            </button>
-        </div>
-
-        <div id="saved-articles-list" class="flex-1 overflow-y-auto p-6 space-y-4">
-            <!-- Populated dynamically via JS -->
-        </div>
-
-        <div class="p-5 border-t border-cream-border bg-cream-dark/40 text-xs text-ink-muted text-center">
-            Your saved articles are stored locally in your browser for offline reference.
-        </div>
-    </aside>
-
-    <!-- Toast Notification Banner -->
-    <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-        <div class="bg-forest text-cream px-5 py-3 rounded-full shadow-lg border border-cream/15 flex items-center gap-2.5 text-sm font-medium">
-            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
-            <span id="toast-message">Link copied to clipboard</span>
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="bg-sage-900 text-cream-50 px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-sage-700">
+            <i id="toast-icon" class="ph-fill ph-check-circle text-xl text-sage-400"></i>
+            <span id="toast-message" class="text-sm font-medium">Action completed</span>
         </div>
     </div>
 
-    <!-- Application JavaScript -->
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
-        // =========================================================================
-        // 1. BOTANICAL ARTICLE DATASET (7 Rich, Editorial Long-Form Articles)
-        // =========================================================================
-        const ARTICLES = [
+        // Passwords
+        const ADD_ARTICLE_PASSWORD = 'samarawila7$';
+        const DELETE_ARTICLE_PASSWORD = 'hukanawa';
+
+        // Storage Key
+        const STORAGE_KEY = 'verdant_hearth_articles_v1';
+
+        // State
+        let articles = [];
+        let currentCategory = 'All';
+        let modalContext = { action: null, articleId: null };
+        let coverImageData = '';
+
+        // Initial Sample Articles
+        const sampleArticles = [
             {
-                id: 'living-soil-no-dig',
-                title: 'The Art of Building Living Soil: A Season-by-Season Guide to No-Dig Gardening',
-                category: 'Soil & Compost',
-                readTime: '11 Min Read',
-                date: 'Dec 4, 2026',
-                author: 'Eleanor Vance',
-                authorInitials: 'EV',
-                authorRole: 'Master Soil Ecologist',
-                featured: true,
-                tags: ['soil', 'compost', 'no-dig', 'mycorrhizae', 'mulch'],
-                excerpt: 'Beneath every thriving perennial border and prolific kitchen bed lies an unseen metropolis of fungal hyphae, earthworms, and aerobic microbes. Discover how stepping off the spade preserves subterranean architecture.',
-                takeaway: 'Never invert healthy topsoil. Instead, layer 2 to 3 inches of mature, crumbly compost annually on the surface—allowing earthworms and rain to draw nutrients downward without severing fungal networks.',
-                artworkType: 'soil',
-                sections: [
-                    {
-                        type: 'p',
-                        text: 'For generations, traditional horticulture equated preparation with turning the earth—inverting clods with a spade or churning beds with a rotary tiller each spring. While freshly tilled soil looks tidy for a fortnight, beneath the surface that mechanical disruption shatters delicate mycorrhizal filaments, collapses earthworm burrows, and exposes dormant weed seeds to sunlight.'
-                    },
-                    {
-                        type: 'h2',
-                        text: 'Why Fungal Networks Matter More Than Synthetic NPK'
-                    },
-                    {
-                        type: 'p',
-                        text: 'In undisturbed woodland and meadow soils, plant roots form symbiotic partnerships with mycorrhizal fungi. These microscopic threads extend the effective reach of a plant’s root system by up to a hundredfold, trading phosphorus, zinc, and bound moisture in exchange for liquid carbon sugars photosynthesized by the leaves above.'
-                    },
-                    {
-                        type: 'p',
-                        text: 'When we adopt a no-dig approach, we feed the soil food web rather than force-feeding the plant. Over two or three seasons, clay soils open into breathable aggregates while sandy beds gain sponge-like water retention.'
-                    },
-                    {
-                        type: 'h2',
-                        text: 'A Seasonal Rhythm for Surface Mulching'
-                    },
-                    {
-                        type: 'p',
-                        text: 'In late autumn, clear spent annual stems at soil level—leaving roots intact to decompose slowly in place—and spread a generous blanket of well-rotted compost or leaf mold. Winter frosts and rain settle the organic matter gently. By early spring, you can dibble seedlings directly into dark, weed-free tilth without lifting a spade.'
-                    }
-                ]
-            },
-            {
-                id: 'high-humidity-indoor-ferns',
-                title: 'Creating Microclimates for Maidenhair Ferns & Calatheas in Dry Winter Homes',
+                id: 'art-1',
+                title: 'Creating a Lush Indoor Jungle: Light, Humidity & Soil Secrets',
                 category: 'Indoor Plants',
-                readTime: '7 Min Read',
-                date: 'Nov 28, 2026',
-                author: 'Julian Mercer',
-                authorInitials: 'JM',
-                authorRole: 'Conservatory Curator',
-                featured: false,
-                tags: ['humidity', 'ferns', 'indoor', 'winter-care', 'foliage'],
-                excerpt: 'When radiators hum and indoor relative humidity drops below thirty percent, tropical understory plants suffer crispy margins. Learn architectural grouping and pebble-tray hydrology that truly work.',
-                takeaway: 'A single misting raises ambient humidity for less than ten minutes. Instead, cluster plants together on wide, water-filled LECA trays and keep tropicals at least six feet away from forced-air heating vents.',
-                artworkType: 'fern',
-                sections: [
+                author: 'Clara Bennett',
+                date: 'December 8, 2026',
+                coverImage: 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=1200&q=80',
+                blocks: [
                     {
-                        type: 'p',
-                        text: 'Adiantum raddianum—the classic Delta Maidenhair fern—has broken the hearts of many attentive indoor gardeners. Its delicate, fan-shaped pinnae are evolved for misty limestone stream banks, not centrally heated apartments where winter air rivals desert dryness.'
+                        type: 'text',
+                        content: 'Transforming a sunlit living room into a thriving indoor sanctuary begins with understanding microclimates. Most tropical foliage plants—like Monstera deliciosa, Calathea, and Fiddle Leaf Figs—originate beneath dense rainforest canopies where light is dappled and humidity stays consistently high.'
                     },
                     {
-                        type: 'h2',
-                        text: 'The Myth of Occasional Misting'
+                        type: 'image',
+                        url: 'https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=1200&q=80',
+                        caption: 'Grouping plants together naturally boosts ambient humidity and creates visual depth.'
                     },
                     {
-                        type: 'p',
-                        text: 'Spraying foliage with a fine mister feels nurturing, yet hygrometer readings show that moisture dissipates within moments, sometimes inviting fungal spotting on stagnant leaves without meaningfully altering the air column. True microclimate design relies on continuous passive evaporation and collective transpiration.'
+                        type: 'text',
+                        content: 'Instead of watering on a rigid calendar schedule, check the top two inches of potting mix with your finger. Combining coco coir, orchid bark, and perlite ensures roots receive plenty of oxygen while retaining gentle moisture.'
                     },
                     {
-                        type: 'h2',
-                        text: 'Building a Botanical Island'
-                    },
-                    {
-                        type: 'p',
-                        text: 'Arrange five to seven moisture-loving plants—such as Calathea orbifolia, Boston ferns, and Peace Lilies—in a tight staggered cluster. As each plant transpires water vapor through its stomata, the shared canopy traps a pocket of air that naturally sits 12% to 18% higher in humidity than the surrounding room. Place a shallow terracotta saucer filled with expanded clay pebbles and water beneath the center of the cluster to anchor the effect.'
+                        type: 'video',
+                        url: 'https://www.youtube.com/watch?v=J7832325410',
+                        caption: 'Quick visual guide to repotting and aerating indoor plant soil.'
                     }
                 ]
             },
             {
-                id: 'winter-pruning-orchard-roses',
-                title: 'The Quiet Geometry of Winter Pruning: Shaping Roses, Hydrangeas & Young Fruit Trees',
-                category: 'Seasonal Guides',
-                readTime: '9 Min Read',
-                date: 'Nov 19, 2026',
-                author: 'Clara Thorne',
-                authorInitials: 'CT',
-                authorRole: 'Arborist & Rosarian',
-                featured: false,
-                tags: ['pruning', 'winter', 'roses', 'orchard', 'dormancy'],
-                excerpt: 'With sap retreated to the roots and bare branches revealing true skeletal structure, mid-winter offers clarity. A calm, decisive guide to clean cuts, outward-facing buds, and knowing what never to touch.',
-                takeaway: 'Always verify whether a shrub blooms on old wood or new wood before making a single cut. Bigleaf hydrangeas and lilacs hold next summer’s flower buds inside their winter tips—leave them unpruned until after flowering.',
-                artworkType: 'pruning',
-                sections: [
+                id: 'art-2',
+                title: 'Designing a Cottage-Style Pollinator Garden on Any Budget',
+                category: 'Garden Design',
+                author: 'Marcus Vance',
+                date: 'December 4, 2026',
+                coverImage: 'https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1200&q=80',
+                blocks: [
                     {
-                        type: 'p',
-                        text: 'There is a meditative clarity to stepping into the garden on a crisp, windless morning armed with freshly sharpened bypass secateurs. Without foliage to obscure crossings or crowded interiors, the architecture of every shrub and young espalier tells an honest story.'
+                        type: 'text',
+                        content: 'A cottage garden thrives on abundance, soft curves, and layered heights rather than strict symmetry. By blending perennial herbs like lavender and rosemary with heirloom zinnias and coneflowers, you invite bees, butterflies, and hummingbirds all season long.'
                     },
                     {
-                        type: 'h2',
-                        text: 'The Three Ds and the Open Goblet'
+                        type: 'image',
+                        url: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80',
+                        caption: 'Layered perennials and gravel pathways create effortless charm.'
                     },
                     {
-                        type: 'p',
-                        text: 'Begin every pruning session by removing dead, damaged, or diseased wood back to healthy white-green pith. Next, look for branches rubbing against one another in the center of the crown. Opening the interior to sunlight and moving air is the single most effective organic defense against summer blackspot and powdery mildew.'
-                    },
-                    {
-                        type: 'h2',
-                        text: 'Angle and Bud Orientation'
-                    },
-                    {
-                        type: 'p',
-                        text: 'Make each cut roughly a quarter-inch above an outward-facing bud, angled slightly away so rain sheds cleanly off the wound. By encouraging new shoots to grow outward rather than inward, you sculpt an open vase silhouette that carries heavy summer blooms with grace.'
+                        type: 'text',
+                        content: 'Start by enriching your garden beds with two inches of aged compost in early spring. Mulching with shredded leaves keeps soil temperatures cool and suppresses weeds naturally without synthetic chemicals.'
                     }
                 ]
             },
             {
-                id: 'perennial-culinary-herb-spiral',
-                title: 'Designing a Dry-Stone Herb Spiral for Mediterranean & Woodland Culinary Herbs',
-                category: 'Edible Gardens',
-                readTime: '8 Min Read',
-                date: 'Nov 11, 2026',
-                author: 'Mateo Silva',
-                authorInitials: 'MS',
-                authorRole: 'Permaculture Designer',
-                featured: false,
-                tags: ['herbs', 'edible', 'permaculture', 'rosemary', 'design'],
-                excerpt: 'In just six square feet of patio or border space, a gently ascending spiral creates distinct drainage and sun zones—allowing drought-loving rosemary and moisture-hungry chervil to thrive side by side.',
-                takeaway: 'Site sun-loving Mediterranean woody herbs (rosemary, thyme, oregano) at the dry, well-drained apex of the spiral, and tuck shade-tolerant leafy herbs (mint, parsley, chives) near the cool, moist base.',
-                artworkType: 'herbs',
-                sections: [
+                id: 'art-3',
+                title: 'Warm Minimalist Patio Makeover Using Natural Stone & Cedar',
+                category: 'DIY Decor',
+                author: 'Elena Rostova',
+                date: 'November 29, 2026',
+                coverImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+                blocks: [
                     {
-                        type: 'p',
-                        text: 'Culinary herbs rarely share identical cultural desires. Rosemary, lavender, and Greek oregano crave lean, gritty, fast-draining soil bathed in afternoon heat, whereas parsley, lovage, and sweet chervil prefer rich, cool moisture and dappled relief from intense sun.'
+                        type: 'text',
+                        content: 'Blurring the boundary between indoor comfort and outdoor living turns even a compact patio into your favorite evening retreat. Natural cedar planters weather gracefully to a silvery patina while resisting moisture.'
                     },
                     {
-                        type: 'h2',
-                        text: 'Harnessing Thermal Mass and Gravity'
-                    },
-                    {
-                        type: 'p',
-                        text: 'Constructed from salvaged fieldstone or unmortared brick, a three-foot-tall herb spiral uses gravity to grade soil moisture naturally. Rainwater percolates rapidly through the sandy loam at the crown while pooling gently in the humus-rich soil pocket at the base. Meanwhile, the stones absorb daytime warmth and radiate it back into the microclimate after dusk.'
-                    },
-                    {
-                        type: 'h2',
-                        text: 'Harvesting to Encourage Bushy Growth'
-                    },
-                    {
-                        type: 'p',
-                        text: 'Frequent, mindful snipping keeps culinary herbs compact and flavorful. Pinch basil and mint just above a pair of opposing leaves to trigger dual lateral stems, and harvest woody thyme sprigs lightly in spring before flower buds harden.'
-                    }
-                ]
-            },
-            {
-                id: 'leaf-mold-black-gold',
-                title: 'Leaf Mold: Turning Autumn’s Fallen Canopy into Silky Seed-Starting Gold',
-                category: 'Soil & Compost',
-                readTime: '6 Min Read',
-                date: 'Nov 2, 2026',
-                author: 'Eleanor Vance',
-                authorInitials: 'EV',
-                authorRole: 'Master Soil Ecologist',
-                featured: false,
-                tags: ['compost', 'leaf-mold', 'seeds', 'soil', 'autumn'],
-                excerpt: 'Unlike hot bacterial compost piles, fallen oak and maple leaves break down slowly through cool fungal action—yielding a peat-free, moisture-retentive conditioner prized by propagation nurseries.',
-                takeaway: 'Shred dry autumn leaves with a mower before packing them into breathable wire cages or punctured burlap sacks. Keep them damp like a wrung-out sponge, and within 12 months you will harvest dark, sweet-smelling leaf mold.',
-                artworkType: 'leaves',
-                sections: [
-                    {
-                        type: 'p',
-                        text: 'Every autumn, millions of tons of carbon-rich tree leaves are bagged and hauled away from suburban streets, even as gardeners purchase imported peat moss or coir blocks for spring potting mixes. Yet nature’s finest soil conditioner falls directly onto our lawns free of charge.'
-                    },
-                    {
-                        type: 'h2',
-                        text: 'Fungal Decomposition vs. Hot Composting'
-                    },
-                    {
-                        type: 'p',
-                        text: 'Because dry leaves are high in lignin and low in nitrogen, they do not heat up like grass clippings and kitchen scraps. Instead, cool-temperature fungi colonize the damp leaf layers over four seasons, transforming brittle skeletons into a dark, crumbly humus capable of holding up to five times its weight in water.'
-                    },
-                    {
-                        type: 'h2',
-                        text: 'Blending Your Own Peat-Free Seed Mix'
-                    },
-                    {
-                        type: 'p',
-                        text: 'Sift two-year-old leaf mold through a quarter-inch hardware cloth screen and blend equal parts with fine perlite and mature garden compost. The resulting medium offers airy root penetration and gentle microbial protection against damping-off disease.'
-                    }
-                ]
-            },
-            {
-                id: 'heirloom-winter-greens-cold-frame',
-                title: 'Sweetened by Frost: Growing Mâche, Claytonia & Winter Chicories Under Glass',
-                category: 'Edible Gardens',
-                readTime: '8 Min Read',
-                date: 'Oct 24, 2026',
-                author: 'Mateo Silva',
-                authorInitials: 'MS',
-                authorRole: 'Permaculture Designer',
-                featured: false,
-                tags: ['heirloom', 'edible', 'winter-harvest', 'cold-frame', 'greens'],
-                excerpt: 'When cold temperatures arrive, hardy winter salad greens convert stored starches into natural sugars to protect their cell walls—producing the sweetest, most flavorful leaves of the entire calendar year.',
-                takeaway: 'Vent your cold frame whenever winter sunshine pushes interior temperatures above 55°F (13°C), even if outside air is freezing. Overheating stresses cold-acclimated greens far more than a light frost.',
-                artworkType: 'greens',
-                sections: [
-                    {
-                        type: 'p',
-                        text: 'Many kitchen gardeners pack away their harvesting baskets after the first hard frost claims the tomatoes and basil. Yet some of the most exquisite culinary greens—nutty French mâche, succulent miner’s lettuce (claytonia), and speckled Castelfranco radicchio—only reach peak sweetness after kissing cold air.'
-                    },
-                    {
-                        type: 'h2',
-                        text: 'The Botany of Frost Sweetening'
-                    },
-                    {
-                        type: 'p',
-                        text: 'As soil and air temperatures dip near freezing, cold-hardy brassicas and salad rosettes break down complex starches into soluble sucrose and fructose. These natural sugars act as cellular antifreeze, preventing ice crystals from rupturing leaf tissue while gifting every bite a crisp, honeyed finish.'
-                    },
-                    {
-                        type: 'h2',
-                        text: 'Simple Unheated Protection'
-                    },
-                    {
-                        type: 'p',
-                        text: 'You do not need a heated greenhouse to harvest fresh salads in January. A low cedar cold frame topped with recycled window sashes or twin-wall polycarbonate shifts your garden’s effective hardiness by nearly two zones, sheltering leaves from desiccating winter winds while harvesting low-angle afternoon sun.'
-                    }
-                ]
-            },
-            {
-                id: 'forcing-spring-bulbs-indoors',
-                title: 'Paperwhites, Amaryllis & Chilled Fritillaries: Bringing Early Spring Indoors',
-                category: 'Seasonal Guides',
-                readTime: '6 Min Read',
-                date: 'Oct 15, 2026',
-                author: 'Clara Thorne',
-                authorInitials: 'CT',
-                authorRole: 'Arborist & Rosarian',
-                featured: false,
-                tags: ['bulbs', 'indoor', 'spring', 'forcing', 'winter'],
-                excerpt: 'By mimicking winter’s chill in a dark cellar or refrigerator crisper, you can coax miniature iris, muscari, and fragrant narcissus into bloom on a sunny windowsill during the darkest weeks of the year.',
-                takeaway: 'To prevent tall Paperwhite narcissus from flopping indoors, water them with a diluted 5% alcohol solution (one part clear gin or vodka to seven parts water) once shoots reach two inches tall—stunting stem elongation without harming blooms.',
-                artworkType: 'bulbs',
-                sections: [
-                    {
-                        type: 'p',
-                        text: 'Forcing spring-flowering bulbs is a quiet pact with time. Inside every firm, papery bulb lies a fully formed embryonic flower waiting only for a sequence of cold darkness followed by gentle warmth and light.'
-                    },
-                    {
-                        type: 'h2',
-                        text: 'Rooting in the Dark'
-                    },
-                    {
-                        type: 'p',
-                        text: 'Pot hardy bulbs such as Iris reticulata, grape hyacinths, or Tête-à-Tête daffodils nose-to-nose in unglazed terracotta pots filled with gritty potting soil. Water once thoroughly, then store the pots in an unheated garage, cold cellar, or dedicated refrigerator drawer at 38°F to 45°F for ten to twelve weeks until white roots peek through the drainage hole.'
-                    },
-                    {
-                        type: 'h2',
-                        text: 'Waking the Shoots Gradually'
-                    },
-                    {
-                        type: 'p',
-                        text: 'Bring chilled pots into a cool, bright room rather than directly onto a hot radiator sill. Within two weeks, pale yellow shoots turn emerald green and unfurl crisp, fragrant blossoms weeks before snow melts outdoors.'
+                        type: 'image',
+                        url: 'https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=1200&q=80',
+                        caption: 'Soft warm-white string lighting and terracotta pots bring warmth after dusk.'
                     }
                 ]
             }
         ];
 
-        // Seasonal Almanac Tips Dataset
-        const SEASONAL_TIPS = [
-            {
-                title: 'Mulch Before the Deep Freeze',
-                body: 'Apply a 3-inch blanket of shredded autumn leaves or aged bark around tender perennials once the ground cools. This prevents freeze-thaw heaving that can expose shallow roots.',
-                zone: 'Best for: Dormant Perennials & Garlic Beds'
-            },
-            {
-                title: 'Clean & Oil Bypass Secateurs',
-                body: 'Wipe sap from blades using rubbing alcohol, hone the beveled edge with a diamond file, and apply a drop of camellia oil to the pivot bolt before winter pruning begins.',
-                zone: 'Tool Care: Prevents Fungal Disease Transfer'
-            },
-            {
-                title: 'Pause Fertilizer on Houseplants',
-                body: 'As daylight hours shorten, most indoor tropicals enter semi-dormancy. Withhold liquid fertilizers until late February to prevent weak, leggy growth and salt buildup in pots.',
-                zone: 'Indoor Care: Ficus, Monstera & Philodendron'
-            },
-            {
-                title: 'Test Last Year’s Saved Seeds',
-                body: 'Place ten leftover seeds on a damp paper towel inside a sealed jar for seven days. If at least seven sprout, your seed packet still has strong vigor for spring sowing.',
-                zone: 'Seed Saving: Viability Check'
+        // ==================== INITIALIZATION ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadArticles();
+            renderArticles();
+        });
+
+        function loadArticles() {
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                if (stored) {
+                    articles = JSON.parse(stored);
+                } else {
+                    articles = [...sampleArticles];
+                    saveArticles();
+                }
+            } catch (e) {
+                console.error('Error loading articles from localStorage:', e);
+                articles = [...sampleArticles];
             }
-        ];
-
-        // =========================================================================
-        // 2. APPLICATION STATE
-        // =========================================================================
-        let state = {
-            selectedCategory: 'All Articles',
-            searchQuery: '',
-            bookmarks: JSON.parse(localStorage.getItem('verdant_bookmarks') || '[]'),
-            activeArticleId: null,
-            readerFontSize: 'md', // 'sm' | 'md' | 'lg'
-            currentTipIndex: 0
-        };
-
-        // =========================================================================
-        // 3. CUSTOM BOTANICAL SVG ARTWORK GENERATOR
-        // =========================================================================
-        function getBotanicalArtwork(type, isLarge = false) {
-            const heightClass = isLarge ? 'h-64 sm:h-80' : 'h-52';
-            const artworks = {
-                soil: `
-                    <div class="${heightClass} w-full bg-gradient-to-br from-forest to-[#142916] relative flex items-center justify-center overflow-hidden p-6">
-                        <svg class="w-full h-full max-w-xs" viewBox="0 0 300 200" fill="none">
-                            <path d="M20 115 Q 90 108, 150 115 T 280 115" stroke="#C85A32" stroke-width="2" stroke-dasharray="4 4"/>
-                            <path d="M150 115 C 150 75, 148 50, 154 25" stroke="#FAF8F5" stroke-width="2.5" stroke-linecap="round"/>
-                            <path d="M151 85 C 122 80, 98 62, 92 42 C 118 42, 140 60, 151 85 Z" fill="#C85A32"/>
-                            <path d="M152 68 C 180 62, 205 44, 212 24 C 186 24, 164 44, 152 68 Z" fill="#76AC79"/>
-                            <path d="M150 115 C 145 145, 120 160, 95 180" stroke="#FAF8F5" stroke-opacity="0.5" stroke-width="1.5"/>
-                            <path d="M150 115 C 158 145, 185 162, 210 182" stroke="#FAF8F5" stroke-opacity="0.5" stroke-width="1.5"/>
-                            <circle cx="95" cy="180" r="3" fill="#C85A32"/>
-                            <circle cx="210" cy="182" r="3" fill="#C85A32"/>
-                        </svg>
-                    </div>`,
-                fern: `
-                    <div class="${heightClass} w-full bg-gradient-to-br from-[#234826] to-[#366639] relative flex items-center justify-center overflow-hidden p-6">
-                        <svg class="w-full h-full max-w-xs" viewBox="0 0 300 200" fill="none">
-                            <path d="M150 180 Q 145 100 150 25" stroke="#FAF8F5" stroke-width="2.2" stroke-linecap="round"/>
-                            <ellipse cx="128" cy="145" rx="18" ry="8" transform="rotate(-20 128 145)" fill="#8CC08E"/>
-                            <ellipse cx="172" cy="145" rx="18" ry="8" transform="rotate(20 172 145)" fill="#8CC08E"/>
-                            <ellipse cx="124" cy="115" rx="22" ry="9" transform="rotate(-22 124 115)" fill="#FAF8F5" fill-opacity="0.9"/>
-                            <ellipse cx="176" cy="115" rx="22" ry="9" transform="rotate(22 176 115)" fill="#FAF8F5" fill-opacity="0.9"/>
-                            <ellipse cx="128" cy="85" rx="19" ry="8" transform="rotate(-25 128 85)" fill="#8CC08E"/>
-                            <ellipse cx="172" cy="85" rx="19" ry="8" transform="rotate(25 172 85)" fill="#8CC08E"/>
-                            <ellipse cx="134" cy="58" rx="14" ry="6" transform="rotate(-30 134 58)" fill="#C85A32"/>
-                            <ellipse cx="166" cy="58" rx="14" ry="6" transform="rotate(30 166 58)" fill="#C85A32"/>
-                            <circle cx="220" cy="48" r="5" fill="#FAF8F5" fill-opacity="0.3"/>
-                            <circle cx="235" cy="65" r="3" fill="#FAF8F5" fill-opacity="0.4"/>
-                        </svg>
-                    </div>`,
-                pruning: `
-                    <div class="${heightClass} w-full bg-gradient-to-br from-[#3B2E2A] via-[#2B332C] to-forest relative flex items-center justify-center overflow-hidden p-6">
-                        <svg class="w-full h-full max-w-xs" viewBox="0 0 300 200" fill="none">
-                            <path d="M150 185 L150 115 L105 65" stroke="#E4DFD5" stroke-width="3.5" stroke-linecap="round"/>
-                            <path d="M150 125 L198 72" stroke="#E4DFD5" stroke-width="3" stroke-linecap="round"/>
-                            <path d="M126 88 L90 92" stroke="#E4DFD5" stroke-width="2" stroke-linecap="round"/>
-                            <path d="M174 98 L215 102" stroke="#C85A32" stroke-width="2" stroke-dasharray="4 4"/>
-                            <circle cx="105" cy="65" r="6" fill="#C85A32"/>
-                            <circle cx="198" cy="72" r="6" fill="#C85A32"/>
-                            <circle cx="90" cy="92" r="4.5" fill="#8CC08E"/>
-                            <circle cx="150" cy="45" r="28" stroke="#FAF8F5" stroke-opacity="0.2" stroke-width="1.5"/>
-                        </svg>
-                    </div>`,
-                herbs: `
-                    <div class="${heightClass} w-full bg-gradient-to-br from-[#A84623] to-[#C85A32] relative flex items-center justify-center overflow-hidden p-6">
-                        <svg class="w-full h-full max-w-xs" viewBox="0 0 300 200" fill="none">
-                            <path d="M150 100 m 0 0 a 15 15 0 0 1 15 15 a 30 30 0 0 1 -30 30 a 45 45 0 0 1 -45 -45 a 60 60 0 0 1 60 -60 a 75 75 0 0 1 75 75" stroke="#FAF8F5" stroke-width="2.5" stroke-linecap="round"/>
-                            <circle cx="150" cy="100" r="6" fill="#1E3F20"/>
-                            <path d="M150 94 L150 68" stroke="#1E3F20" stroke-width="2"/>
-                            <ellipse cx="144" cy="76" rx="6" ry="3" transform="rotate(-30 144 76)" fill="#FAF8F5"/>
-                            <ellipse cx="156" cy="76" rx="6" ry="3" transform="rotate(30 156 76)" fill="#FAF8F5"/>
-                            <circle cx="215" cy="135" r="10" fill="#1E3F20" fill-opacity="0.8"/>
-                            <circle cx="95" cy="75" r="8" fill="#FAF8F5" fill-opacity="0.25"/>
-                        </svg>
-                    </div>`,
-                leaves: `
-                    <div class="${heightClass} w-full bg-gradient-to-br from-[#5C3A21] via-[#3E3524] to-forest relative flex items-center justify-center overflow-hidden p-6">
-                        <svg class="w-full h-full max-w-xs" viewBox="0 0 300 200" fill="none">
-                            <path d="M95 145 C 85 110, 110 75, 145 65 C 145 100, 125 135, 95 145 Z" fill="#C85A32"/>
-                            <path d="M95 145 L 142 68" stroke="#FAF8F5" stroke-width="1.2" stroke-opacity="0.7"/>
-                            <path d="M165 155 C 165 115, 195 85, 230 85 C 225 120, 198 148, 165 155 Z" fill="#D98A4E"/>
-                            <path d="M165 155 L 227 88" stroke="#FAF8F5" stroke-width="1.2" stroke-opacity="0.7"/>
-                            <path d="M135 110 C 130 80, 150 50, 180 42 C 178 72, 160 100, 135 110 Z" fill="#8CC08E"/>
-                        </svg>
-                    </div>`,
-                greens: `
-                    <div class="${heightClass} w-full bg-gradient-to-br from-[#1B3A1D] to-[#2F5D32] relative flex items-center justify-center overflow-hidden p-6">
-                        <svg class="w-full h-full max-w-xs" viewBox="0 0 300 200" fill="none">
-                            <path d="M150 165 C 110 155, 95 110, 125 75 C 145 95, 150 130, 150 165 Z" fill="#8CC08E"/>
-                            <path d="M150 165 C 190 155, 205 110, 175 75 C 155 95, 150 130, 150 165 Z" fill="#A8D8AA"/>
-                            <path d="M150 165 C 132 125, 138 80, 150 50 C 162 80, 168 125, 150 165 Z" fill="#FAF8F5" fill-opacity="0.92"/>
-                            <path d="M70 165 L 230 165" stroke="#C85A32" stroke-width="2.5" stroke-linecap="round"/>
-                        </svg>
-                    </div>`,
-                bulbs: `
-                    <div class="${heightClass} w-full bg-gradient-to-br from-[#2B3E2C] via-[#1E3F20] to-[#3B2A24] relative flex items-center justify-center overflow-hidden p-6">
-                        <svg class="w-full h-full max-w-xs" viewBox="0 0 300 200" fill="none">
-                            <path d="M150 110 C 132 110, 122 130, 126 148 C 130 162, 170 162, 174 148 C 178 130, 168 110, 150 110 Z" fill="#C85A32"/>
-                            <path d="M150 110 L 150 48" stroke="#8CC08E" stroke-width="3" stroke-linecap="round"/>
-                            <path d="M148 110 C 135 85, 132 65, 138 52" stroke="#A8D8AA" stroke-width="2.5" stroke-linecap="round"/>
-                            <circle cx="150" cy="42" r="10" fill="#FAF8F5"/>
-                            <circle cx="150" cy="42" r="4" fill="#C85A32"/>
-                            <path d="M140 160 L 135 178 M 150 160 L 150 182 M 160 160 L 165 178" stroke="#FAF8F5" stroke-opacity="0.6" stroke-width="1.5" stroke-linecap="round"/>
-                        </svg>
-                    </div>`
-            };
-            return artworks[type] || artworks.soil;
         }
 
-        // =========================================================================
-        // 4. RENDERING & FILTERING LOGIC
-        // =========================================================================
+        function saveArticles() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
+            } catch (e) {
+                showToast('Storage quota exceeded! Try using smaller image/video files or URLs.', 'error');
+            }
+        }
+
+        // ==================== NAVIGATION & VIEWS ====================
+        function navigateTo(viewName) {
+            document.getElementById('view-feed').classList.add('hidden');
+            document.getElementById('view-reader').classList.add('hidden');
+            document.getElementById('view-add').classList.add('hidden');
+
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (viewName === 'feed') {
+                renderArticles();
+            }
+        }
+
+        // ==================== PASSWORD MODAL HANDLING ====================
+        function promptAddArticle() {
+            modalContext = { action: 'add', articleId: null };
+            openPasswordModal(
+                'Editor Access Required',
+                'Enter the password to open the Add New Article page.',
+                'Unlock Editor',
+                'sage'
+            );
+        }
+
+        function promptDeleteArticle(event, articleId) {
+            if (event) event.stopPropagation();
+            modalContext = { action: 'delete', articleId: articleId };
+            openPasswordModal(
+                'Confirm Article Deletion',
+                'Enter the deletion password to permanently remove this article.',
+                'Delete Article',
+                'danger'
+            );
+        }
+
+        function openPasswordModal(title, desc, btnText, theme) {
+            const modal = document.getElementById('password-modal');
+            const input = document.getElementById('modal-password-input');
+            const errorEl = document.getElementById('modal-error');
+            const submitBtn = document.getElementById('modal-submit-btn');
+            const iconBg = document.getElementById('modal-icon-bg');
+            const icon = document.getElementById('modal-icon');
+
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-desc').textContent = desc;
+            submitBtn.textContent = btnText;
+
+            input.value = '';
+            input.type = 'password';
+            document.getElementById('modal-eye-icon').className = 'ph ph-eye text-lg';
+            errorEl.classList.add('hidden');
+
+            if (theme === 'danger') {
+                iconBg.className = 'w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center';
+                icon.className = 'ph-fill ph-trash text-2xl';
+                submitBtn.className = 'px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold shadow-md transition';
+            } else {
+                iconBg.className = 'w-12 h-12 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center';
+                icon.className = 'ph-fill ph-lock-key text-2xl';
+                submitBtn.className = 'px-6 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold shadow-md transition';
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function closePasswordModal() {
+            document.getElementById('password-modal').classList.add('hidden');
+            modalContext = { action: null, articleId: null };
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('modal-password-input');
+            const eye = document.getElementById('modal-eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                eye.className = 'ph ph-eye-slash text-lg';
+            } else {
+                input.type = 'password';
+                eye.className = 'ph ph-eye text-lg';
+            }
+        }
+
+        function submitPasswordModal(event) {
+            event.preventDefault();
+            const entered = document.getElementById('modal-password-input').value;
+            const errorEl = document.getElementById('modal-error');
+
+            if (modalContext.action === 'add') {
+                if (entered === ADD_ARTICLE_PASSWORD) {
+                    closePasswordModal();
+                    initAddArticleForm();
+                    navigateTo('add');
+                    showToast('Access granted! Ready to write a new article.');
+                } else {
+                    errorEl.classList.remove('hidden');
+                }
+            } else if (modalContext.action === 'delete') {
+                if (entered === DELETE_ARTICLE_PASSWORD) {
+                    const targetId = modalContext.articleId;
+                    closePasswordModal();
+                    deleteArticleById(targetId);
+                } else {
+                    errorEl.classList.remove('hidden');
+                }
+            }
+        }
+
+        // ==================== FEED RENDERING & FILTERING ====================
+        function filterCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                if (btn.textContent.includes(category) || (category === 'All' && btn.textContent.includes('All'))) {
+                    btn.className = 'cat-pill active px-4 py-1.5 rounded-full text-sm font-medium bg-cream-50 text-sage-900 shadow-sm transition';
+                } else {
+                    btn.className = 'cat-pill px-4 py-1.5 rounded-full text-sm font-medium bg-white/15 text-cream-50 hover:bg-white/25 transition';
+                }
+            });
+            renderArticles();
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            filterCategory('All');
+        }
+
         function renderArticles() {
             const grid = document.getElementById('articles-grid');
             const emptyState = document.getElementById('empty-state');
-            const featuredHero = document.getElementById('featured-hero');
-            const countBadge = document.getElementById('article-count');
-            const heading = document.getElementById('feed-heading');
+            const searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
+            const countLabel = document.getElementById('article-count-label');
 
-            const query = state.searchQuery.trim().toLowerCase();
-            const isDefaultView = state.selectedCategory === 'All Articles' && query === '';
-
-            // Show featured hero banner only on default unfiltered view
-            if (isDefaultView) {
-                featuredHero.classList.remove('hidden');
-            } else {
-                featuredHero.classList.add('hidden');
-            }
-
-            // Filter articles
-            const filtered = ARTICLES.filter(article => {
-                // On default view, exclude the hero cover article from the grid below so it isn't duplicated
-                if (isDefaultView && article.featured) return false;
-
-                const matchesCategory = state.selectedCategory === 'All Articles' || article.category === state.selectedCategory;
-                const matchesQuery = query === '' ||
-                    article.title.toLowerCase().includes(query) ||
-                    article.excerpt.toLowerCase().includes(query) ||
-                    article.category.toLowerCase().includes(query) ||
-                    article.tags.some(t => t.toLowerCase().includes(query)) ||
-                    article.sections.some(s => s.text.toLowerCase().includes(query));
-
-                return matchesCategory && matchesQuery;
+            const filtered = articles.filter(art => {
+                const matchesCategory = currentCategory === 'All' || art.category === currentCategory;
+                const textContent = art.blocks.filter(b => b.type === 'text').map(b => b.content).join(' ').toLowerCase();
+                const matchesSearch = !searchQuery ||
+                    art.title.toLowerCase().includes(searchQuery) ||
+                    art.category.toLowerCase().includes(searchQuery) ||
+                    art.author.toLowerCase().includes(searchQuery) ||
+                    textContent.includes(searchQuery);
+                return matchesCategory && matchesSearch;
             });
 
-            // Update Section Heading
-            if (query !== '') {
-                heading.textContent = `Search Results for "${state.searchQuery}"`;
-            } else if (state.selectedCategory !== 'All Articles') {
-                heading.textContent = state.selectedCategory;
-            } else {
-                heading.textContent = 'Latest Field Notes';
-            }
-
-            countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'Article' : 'Articles'}`;
+            countLabel.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'article' : 'articles'}${currentCategory !== 'All' ? ` in ${currentCategory}` : ''}`;
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
@@ -995,448 +635,409 @@
             }
 
             emptyState.classList.add('hidden');
-            grid.innerHTML = filtered.map(article => {
-                const isSaved = state.bookmarks.includes(article.id);
+            grid.innerHTML = filtered.map(art => {
+                const firstTextBlock = art.blocks.find(b => b.type === 'text');
+                const excerpt = firstTextBlock ? firstTextBlock.content : 'Explore this home and garden guide with photos and videos.';
+                const hasVideo = art.blocks.some(b => b.type === 'video');
+                const fallbackImg = 'https://placehold.co/800x500/e3ebe3/334d37?text=Home+%26+Garden';
+
                 return `
-                    <article class="group rounded-3xl bg-cream-dark/70 hover:bg-white border border-cream-border overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-md">
-                        <div>
-                            <!-- Botanical SVG Artwork Header -->
-                            <div onclick="openArticle('${article.id}')" class="cursor-pointer relative overflow-hidden">
-                                <div class="transform group-hover:scale-[1.03] transition-transform duration-500">
-                                    ${getBotanicalArtwork(article.artworkType, false)}
-                                </div>
-                                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cream/95 text-forest text-[11px] font-semibold uppercase tracking-wider shadow-xs">
-                                    ${article.category}
+                    <article onclick="openArticleReader('${art.id}')" class="group bg-white rounded-3xl border border-sage-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer">
+                        <!-- Card Cover -->
+                        <div class="relative h-56 overflow-hidden bg-sage-100">
+                            <img src="${art.coverImage || fallbackImg}" onerror="this.src='${fallbackImg}'" alt="${escapeHtml(art.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-cream-50/95 backdrop-blur-sm text-sage-900 text-xs font-semibold shadow-sm">
+                                    ${escapeHtml(art.category)}
                                 </span>
+                                ${hasVideo ? `<span class="px-2.5 py-1 rounded-full bg-sage-900/85 text-white text-xs font-medium flex items-center gap-1"><i class="ph-fill ph-play-circle"></i> Video</span>` : ''}
                             </div>
-
-                            <!-- Card Body -->
-                            <div class="p-6 sm:p-7">
-                                <div class="flex items-center gap-2 text-xs text-ink-muted mb-3">
-                                    <span>${article.date}</span>
-                                    <span>&bull;</span>
-                                    <span class="text-terracotta font-medium">${article.readTime}</span>
-                                </div>
-
-                                <h3 onclick="openArticle('${article.id}')" class="cursor-pointer font-serif text-xl sm:text-2xl font-bold text-forest group-hover:text-terracotta transition-colors leading-snug mb-3">
-                                    ${article.title}
-                                </h3>
-
-                                <p class="text-sm text-ink-muted leading-relaxed line-clamp-3">
-                                    ${article.excerpt}
-                                </p>
-                            </div>
+                            <!-- Protected Delete Button on Card -->
+                            <button onclick="promptDeleteArticle(event, '${art.id}')" title="Delete Article (Password Required)" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/90 hover:bg-red-600 text-sage-700 hover:text-white flex items-center justify-center shadow-md transition-colors duration-200">
+                                <i class="ph-bold ph-trash text-base"></i>
+                            </button>
                         </div>
 
-                        <!-- Card Footer -->
-                        <div class="px-6 sm:px-7 pb-6 pt-4 border-t border-cream-border/70 flex items-center justify-between">
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-8 h-8 rounded-full bg-forest/10 text-forest font-serif font-bold text-xs flex items-center justify-center">
-                                    ${article.authorInitials}
-                                </div>
-                                <span class="text-xs font-medium text-ink">${article.author}</span>
+                        <!-- Card Body -->
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex items-center gap-2 text-xs text-sage-500 mb-2.5">
+                                <span>${escapeHtml(art.date)}</span>
+                                <span>&bull;</span>
+                                <span>By ${escapeHtml(art.author)}</span>
                             </div>
-
-                            <div class="flex items-center gap-1.5">
-                                <button 
-                                    onclick="toggleBookmark('${article.id}', event)" 
-                                    aria-label="${isSaved ? 'Remove from saved' : 'Save article'}"
-                                    class="p-2 rounded-full hover:bg-cream-dark transition-colors ${isSaved ? 'text-terracotta' : 'text-ink-muted hover:text-forest'}"
-                                >
-                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
-                                    </svg>
-                                </button>
-                                <button onclick="openArticle('${article.id}')" class="inline-flex items-center gap-1 text-xs font-semibold text-forest group-hover:text-terracotta transition-colors pl-1">
-                                    <span>Read</span>
-                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
-                                    </svg>
-                                </button>
+                            <h4 class="font-serif text-xl font-bold text-sage-900 group-hover:text-sage-600 transition-colors line-clamp-2 mb-3">
+                                ${escapeHtml(art.title)}
+                            </h4>
+                            <p class="text-sm text-sage-600 line-clamp-3 leading-relaxed mb-5 flex-grow">
+                                ${escapeHtml(excerpt)}
+                            </p>
+                            <div class="pt-4 border-t border-sage-100 flex items-center justify-between text-sm font-semibold text-sage-700 group-hover:text-sage-900">
+                                <span>Read Full Story</span>
+                                <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                             </div>
                         </div>
                     </article>
                 `;
             }).join('');
-
-            updateAllBookmarkUI();
         }
 
-        // Category Switching
-        function setCategory(category) {
-            state.selectedCategory = category;
-            document.querySelectorAll('.category-tab').forEach(btn => {
-                if (btn.dataset.category === category) {
-                    btn.classList.add('bg-forest', 'text-cream', 'shadow-sm');
-                    btn.classList.remove('text-ink-muted', 'hover:text-forest', 'hover:bg-cream-dark');
-                } else {
-                    btn.classList.remove('bg-forest', 'text-cream', 'shadow-sm');
-                    btn.classList.add('text-ink-muted', 'hover:text-forest', 'hover:bg-cream-dark');
-                }
-            });
-            renderArticles();
-        }
-
-        // Live Search Handling
-        function handleSearch(val) {
-            state.searchQuery = val;
-            const clearBtn = document.getElementById('clear-search-btn');
-            if (val.trim().length > 0) {
-                clearBtn.classList.remove('hidden');
-            } else {
-                clearBtn.classList.add('hidden');
-            }
-            renderArticles();
-        }
-
-        function clearSearch() {
-            const input = document.getElementById('search-input');
-            input.value = '';
-            handleSearch('');
-            input.focus();
-        }
-
-        function quickTagSearch(tag) {
-            const input = document.getElementById('search-input');
-            input.value = tag;
-            setCategory('All Articles');
-            handleSearch(tag);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function resetFilters(event) {
-            if (event) event.preventDefault();
-            document.getElementById('search-input').value = '';
-            document.getElementById('clear-search-btn').classList.add('hidden');
-            state.searchQuery = '';
-            setCategory('All Articles');
-        }
-
-        // =========================================================================
-        // 5. FULL-ARTICLE READER MODAL & READING CONTROLS
-        // =========================================================================
-        function openArticle(articleId) {
-            const article = ARTICLES.find(a => a.id === articleId);
+        // ==================== FULL ARTICLE READER ====================
+        function openArticleReader(articleId) {
+            const article = articles.find(a => a.id === articleId);
             if (!article) return;
 
-            state.activeArticleId = articleId;
+            const fallbackImg = 'https://placehold.co/1200x600/e3ebe3/334d37?text=Home+%26+Garden';
+            const deleteBtn = document.getElementById('reader-delete-btn');
+            deleteBtn.onclick = (e) => promptDeleteArticle(e, article.id);
 
-            // Populate Metadata
-            document.getElementById('reader-category').textContent = article.category;
-            document.getElementById('reader-read-time').textContent = article.readTime;
-            document.getElementById('reader-date').textContent = article.date;
-            document.getElementById('reader-title').textContent = article.title;
-            document.getElementById('reader-author-initials').textContent = article.authorInitials;
-            document.getElementById('reader-author-name').textContent = article.author;
-            document.getElementById('reader-author-role').textContent = article.authorRole;
-
-            // Populate Botanical Hero SVG
-            document.getElementById('reader-artwork').innerHTML = getBotanicalArtwork(article.artworkType, true);
-
-            // Build Long-Form Editorial Content + Key Takeaway Callout Box
-            let htmlContent = '';
-            article.sections.forEach((sec, idx) => {
-                if (sec.type === 'h2') {
-                    htmlContent += `<h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest pt-4">${sec.text}</h2>`;
-                } else {
-                    // Add editorial drop-cap feel on the first paragraph
-                    if (idx === 0) {
-                        htmlContent += `<p class="first-letter:font-serif first-letter:text-5xl first-letter:font-bold first-letter:text-terracotta first-letter:float-left first-letter:mr-3 first-letter:leading-none">${sec.text}</p>`;
-                    } else {
-                        htmlContent += `<p>${sec.text}</p>`;
-                    }
-                }
-
-                // Insert Key Takeaway Callout Box after the second paragraph
-                if (idx === 1) {
-                    htmlContent += `
-                        <div class="my-8 p-6 sm:p-7 rounded-2xl bg-cream-dark border-l-4 border-terracotta">
-                            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-terracotta mb-2">
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M12 2v20"/><path d="m17 7-5-5-5 5"/><path d="m17 17-5 5-5-5"/>
-                                </svg>
-                                <span>Field Note &amp; Key Takeaway</span>
+            const blocksHtml = article.blocks.map(block => {
+                if (block.type === 'text') {
+                    return `<p class="text-sage-800 text-base sm:text-lg leading-relaxed whitespace-pre-line mb-6">${escapeHtml(block.content)}</p>`;
+                } else if (block.type === 'image') {
+                    return `
+                        <figure class="my-8">
+                            <div class="rounded-2xl overflow-hidden border border-sage-200 bg-sage-50">
+                                <img src="${block.url}" onerror="this.src='${fallbackImg}'" alt="Article Visual" class="w-full max-h-[540px] object-cover">
                             </div>
-                            <p class="font-serif text-base sm:text-lg text-forest font-medium leading-relaxed">
-                                ${article.takeaway}
-                            </p>
-                        </div>
+                            ${block.caption ? `<figcaption class="text-center text-xs sm:text-sm text-sage-500 italic mt-2.5">${escapeHtml(block.caption)}</figcaption>` : ''}
+                        </figure>
+                    `;
+                } else if (block.type === 'video') {
+                    return `
+                        <figure class="my-8">
+                            <div class="rounded-2xl overflow-hidden border border-sage-200 bg-black shadow-md">
+                                ${renderVideoEmbed(block.url)}
+                            </div>
+                            ${block.caption ? `<figcaption class="text-center text-xs sm:text-sm text-sage-500 italic mt-2.5">${escapeHtml(block.caption)}</figcaption>` : ''}
+                        </figure>
                     `;
                 }
-            });
-            document.getElementById('reader-content').innerHTML = htmlContent;
+                return '';
+            }).join('');
 
-            // Populate Tags
-            document.getElementById('reader-tags').innerHTML = `
-                <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted mr-1">Filed Under:</span>
-                ${article.tags.map(tag => `
-                    <button onclick="closeReader(); quickTagSearch('${tag}')" class="px-3 py-1 rounded-full bg-cream-dark hover:bg-forest hover:text-cream text-xs font-medium text-ink-muted transition-colors">
-                        #${tag}
-                    </button>
-                `).join('')}
+            document.getElementById('reader-content').innerHTML = `
+                <div class="relative h-64 sm:h-96 bg-sage-100">
+                    <img src="${article.coverImage || fallbackImg}" onerror="this.src='${fallbackImg}'" alt="${escapeHtml(article.title)}" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6 text-white">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-sage-600 text-xs font-semibold uppercase tracking-wider mb-3">
+                            ${escapeHtml(article.category)}
+                        </span>
+                        <h1 class="font-serif text-2xl sm:text-4xl font-bold leading-tight">
+                            ${escapeHtml(article.title)}
+                        </h1>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-10 lg:p-12">
+                    <div class="flex flex-wrap items-center gap-4 pb-6 mb-8 border-b border-sage-100 text-sm text-sage-600">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center font-bold">
+                                ${escapeHtml(article.author.charAt(0).toUpperCase())}
+                            </div>
+                            <span class="font-medium text-sage-900">${escapeHtml(article.author)}</span>
+                        </div>
+                        <span>&bull;</span>
+                        <span class="flex items-center gap-1.5"><i class="ph ph-calendar-blank"></i> ${escapeHtml(article.date)}</span>
+                    </div>
+
+                    <div class="prose max-w-none">
+                        ${blocksHtml}
+                    </div>
+                </div>
             `;
 
-            // Populate Related Articles (2 other articles)
-            const related = ARTICLES.filter(a => a.id !== article.id).slice(0, 2);
-            document.getElementById('reader-related').innerHTML = related.map(rel => `
-                <div onclick="openArticle('${rel.id}')" class="cursor-pointer group p-5 rounded-2xl bg-cream-dark/70 hover:bg-cream-dark border border-cream-border transition-all">
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-terracotta">${rel.category}</span>
-                    <h4 class="font-serif text-lg font-bold text-forest group-hover:text-terracotta transition-colors mt-1 mb-2 leading-snug">
-                        ${rel.title}
-                    </h4>
-                    <span class="text-xs text-ink-muted">${rel.readTime} &bull; ${rel.author}</span>
-                </div>
-            `).join('');
-
-            // Show Modal & Lock Background Scroll
-            const modal = document.getElementById('reader-modal');
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-
-            // Reset Scroll & Progress Bar
-            const scrollContainer = document.getElementById('reader-scroll-container');
-            scrollContainer.scrollTop = 0;
-            document.getElementById('reading-progress-bar').style.width = '0%';
-
-            updateAllBookmarkUI();
+            navigateTo('reader');
         }
 
-        function closeReader() {
-            document.getElementById('reader-modal').classList.add('hidden');
-            document.body.style.overflow = '';
-            state.activeArticleId = null;
+        function renderVideoEmbed(url) {
+            if (!url) return '';
+            // Check for YouTube URL
+            const ytMatch = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+            if (ytMatch && ytMatch[1]) {
+                return `
+                    <div class="aspect-video w-full">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytMatch[1]}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                `;
+            }
+            // Check for Vimeo URL
+            const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+            if (vimeoMatch && vimeoMatch[1]) {
+                return `
+                    <div class="aspect-video w-full">
+                        <iframe class="w-full h-full" src="https://player.vimeo.com/video/${vimeoMatch[1]}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                `;
+            }
+            // Direct MP4 / WebM / Uploaded DataURL video
+            return `
+                <video controls class="w-full max-h-[520px] bg-black">
+                    <source src="${url}">
+                    Your browser does not support the video tag.
+                </video>
+            `;
         }
 
-        function updateReadingProgress() {
-            const el = document.getElementById('reader-scroll-container');
-            const scrollTop = el.scrollTop;
-            const scrollHeight = el.scrollHeight - el.clientHeight;
-            const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-            document.getElementById('reading-progress-bar').style.width = `${Math.min(100, Math.max(0, progress))}%`;
+        // ==================== DELETE ARTICLE ====================
+        function deleteArticleById(articleId) {
+            articles = articles.filter(a => a.id !== articleId);
+            saveArticles();
+            showToast('Article deleted successfully.');
+            navigateTo('feed');
         }
 
-        function setReaderFontSize(size) {
-            state.readerFontSize = size;
-            const content = document.getElementById('reader-content');
-            content.classList.remove('text-sm', 'sm:text-base', 'text-base', 'sm:text-lg', 'text-lg', 'sm:text-xl');
+        // ==================== ADD NEW ARTICLE BUILDER ====================
+        function initAddArticleForm() {
+            document.getElementById('new-article-form').reset();
+            coverImageData = '';
+            document.getElementById('cover-preview-box').classList.add('hidden');
+            const container = document.getElementById('content-blocks-container');
+            container.innerHTML = '';
+            // Start with 1 default text paragraph block
+            addContentBlock('text');
+        }
 
-            if (size === 'sm') {
-                content.classList.add('text-sm', 'sm:text-base');
-            } else if (size === 'lg') {
-                content.classList.add('text-lg', 'sm:text-xl');
+        function previewCoverImage(url) {
+            coverImageData = url.trim();
+            const box = document.getElementById('cover-preview-box');
+            const img = document.getElementById('cover-preview-img');
+            if (coverImageData) {
+                img.src = coverImageData;
+                box.classList.remove('hidden');
             } else {
-                content.classList.add('text-base', 'sm:text-lg');
+                box.classList.add('hidden');
+            }
+        }
+
+        function handleCoverFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                coverImageData = e.target.result;
+                document.getElementById('art-cover-url').value = '';
+                document.getElementById('cover-preview-img').src = coverImageData;
+                document.getElementById('cover-preview-box').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearCoverImage() {
+            coverImageData = '';
+            document.getElementById('art-cover-url').value = '';
+            document.getElementById('cover-preview-box').classList.add('hidden');
+        }
+
+        function addContentBlock(type) {
+            const container = document.getElementById('content-blocks-container');
+            const blockId = 'block-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+            const blockDiv = document.createElement('div');
+            blockDiv.id = blockId;
+            blockDiv.dataset.type = type;
+            blockDiv.className = 'p-5 rounded-2xl bg-cream-50 border border-sage-200 relative group fade-in';
+
+            let innerHtml = '';
+
+            if (type === 'text') {
+                innerHtml = `
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sage-700">
+                            <i class="ph-bold ph-text-aa"></i> Text Paragraph
+                        </span>
+                        <button type="button" onclick="removeBlock('${blockId}')" class="text-sage-400 hover:text-red-600 p-1 rounded-lg transition" title="Remove Block">
+                            <i class="ph-bold ph-trash"></i>
+                        </button>
+                    </div>
+                    <textarea rows="4" required placeholder="Write your garden tips, plant care instructions, or home styling story..." class="block-text-input w-full px-4 py-3 rounded-xl bg-white border border-sage-200 focus:border-sage-600 outline-none text-sm text-sage-900 leading-relaxed"></textarea>
+                `;
+            } else if (type === 'image') {
+                innerHtml = `
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sage-700">
+                            <i class="ph-bold ph-image"></i> Image Block
+                        </span>
+                        <button type="button" onclick="removeBlock('${blockId}')" class="text-sage-400 hover:text-red-600 p-1 rounded-lg transition" title="Remove Block">
+                            <i class="ph-bold ph-trash"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                        <input type="url" oninput="updateBlockMediaPreview('${blockId}', this.value, 'image')" placeholder="Paste image URL (https://...)" class="block-media-url px-3.5 py-2.5 rounded-xl bg-white border border-sage-200 focus:border-sage-600 outline-none text-sm">
+                        <label class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-sage-100 border border-dashed border-sage-400 text-sage-800 text-xs font-semibold cursor-pointer transition">
+                            <i class="ph-bold ph-upload-simple text-base text-sage-600"></i>
+                            <span>Upload Image File</span>
+                            <input type="file" accept="image/*" onchange="handleBlockFileUpload(event, '${blockId}', 'image')" class="hidden">
+                        </label>
+                    </div>
+                    <input type="hidden" class="block-media-data" value="">
+                    <div class="block-preview hidden mb-3 rounded-xl overflow-hidden max-h-52 border border-sage-200 bg-white"></div>
+                    <input type="text" placeholder="Optional image caption..." class="block-caption-input w-full px-3.5 py-2 rounded-xl bg-white border border-sage-200 focus:border-sage-600 outline-none text-xs">
+                `;
+            } else if (type === 'video') {
+                innerHtml = `
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sage-700">
+                            <i class="ph-bold ph-video-camera"></i> Video Block (YouTube, MP4 URL, or Upload)
+                        </span>
+                        <button type="button" onclick="removeBlock('${blockId}')" class="text-sage-400 hover:text-red-600 p-1 rounded-lg transition" title="Remove Block">
+                            <i class="ph-bold ph-trash"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                        <input type="url" oninput="updateBlockMediaPreview('${blockId}', this.value, 'video')" placeholder="YouTube or MP4 video URL..." class="block-media-url px-3.5 py-2.5 rounded-xl bg-white border border-sage-200 focus:border-sage-600 outline-none text-sm">
+                        <label class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-sage-100 border border-dashed border-sage-400 text-sage-800 text-xs font-semibold cursor-pointer transition">
+                            <i class="ph-bold ph-upload-simple text-base text-sage-600"></i>
+                            <span>Upload Video File</span>
+                            <input type="file" accept="video/*" onchange="handleBlockFileUpload(event, '${blockId}', 'video')" class="hidden">
+                        </label>
+                    </div>
+                    <input type="hidden" class="block-media-data" value="">
+                    <div class="block-preview hidden mb-3 rounded-xl overflow-hidden border border-sage-200 bg-black"></div>
+                    <input type="text" placeholder="Optional video caption..." class="block-caption-input w-full px-3.5 py-2 rounded-xl bg-white border border-sage-200 focus:border-sage-600 outline-none text-xs">
+                `;
             }
 
-            document.querySelectorAll('.font-size-btn').forEach(btn => {
-                if (btn.dataset.font === size) {
-                    btn.classList.add('bg-forest', 'text-cream', 'font-semibold');
-                    btn.classList.remove('text-ink-muted');
+            blockDiv.innerHTML = innerHtml;
+            container.appendChild(blockDiv);
+        }
+
+        function removeBlock(blockId) {
+            const container = document.getElementById('content-blocks-container');
+            if (container.children.length <= 1) {
+                showToast('An article needs at least one content block.');
+                return;
+            }
+            const el = document.getElementById(blockId);
+            if (el) el.remove();
+        }
+
+        function updateBlockMediaPreview(blockId, url, mediaType) {
+            const block = document.getElementById(blockId);
+            const dataInput = block.querySelector('.block-media-data');
+            const previewBox = block.querySelector('.block-preview');
+            dataInput.value = url.trim();
+
+            if (!url.trim()) {
+                previewBox.classList.add('hidden');
+                previewBox.innerHTML = '';
+                return;
+            }
+
+            previewBox.classList.remove('hidden');
+            if (mediaType === 'image') {
+                previewBox.innerHTML = `<img src="${url.trim()}" class="w-full max-h-52 object-cover" onerror="this.parentElement.classList.add('hidden')">`;
+            } else {
+                previewBox.innerHTML = renderVideoEmbed(url.trim());
+            }
+        }
+
+        function handleBlockFileUpload(event, blockId, mediaType) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const block = document.getElementById(blockId);
+                block.querySelector('.block-media-url').value = '';
+                block.querySelector('.block-media-data').value = e.target.result;
+                const previewBox = block.querySelector('.block-preview');
+                previewBox.classList.remove('hidden');
+
+                if (mediaType === 'image') {
+                    previewBox.innerHTML = `<img src="${e.target.result}" class="w-full max-h-52 object-cover">`;
                 } else {
-                    btn.classList.remove('bg-forest', 'text-cream', 'font-semibold');
-                    btn.classList.add('text-ink-muted');
+                    previewBox.innerHTML = `<video controls class="w-full max-h-60"><source src="${e.target.result}"></video>`;
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handlePublishArticle(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('art-title').value.trim();
+            const category = document.getElementById('art-category').value;
+            const author = document.getElementById('art-author').value.trim() || 'Editorial Team';
+            const finalCover = coverImageData || 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=80';
+
+            const blockElements = document.querySelectorAll('#content-blocks-container > div');
+            const blocks = [];
+
+            blockElements.forEach(el => {
+                const type = el.dataset.type;
+                if (type === 'text') {
+                    const text = el.querySelector('.block-text-input').value.trim();
+                    if (text) blocks.push({ type: 'text', content: text });
+                } else if (type === 'image') {
+                    const url = el.querySelector('.block-media-data').value.trim();
+                    const caption = el.querySelector('.block-caption-input').value.trim();
+                    if (url) blocks.push({ type: 'image', url, caption });
+                } else if (type === 'video') {
+                    const url = el.querySelector('.block-media-data').value.trim();
+                    const caption = el.querySelector('.block-caption-input').value.trim();
+                    if (url) blocks.push({ type: 'video', url, caption });
                 }
             });
-        }
 
-        function shareCurrentArticle() {
-            const article = ARTICLES.find(a => a.id === state.activeArticleId);
-            const shareText = article ? `${article.title} — Verdant & Root` : window.location.href;
-            
-            // Safe clipboard copy using textarea + execCommand('copy')
-            const tempInput = document.createElement('textarea');
-            tempInput.value = `${shareText} (${window.location.origin}${window.location.pathname}#${state.activeArticleId || ''})`;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try {
-                document.execCommand('copy');
-                showToast('Article link copied to clipboard');
-            } catch (err) {
-                showToast('Ready to share');
-            }
-            document.body.removeChild(tempInput);
-        }
-
-        // =========================================================================
-        // 6. BOOKMARKS & SAVED ARTICLES DRAWER (Persisted in localStorage)
-        // =========================================================================
-        function toggleBookmark(articleId, event) {
-            if (event) event.stopPropagation();
-
-            const index = state.bookmarks.indexOf(articleId);
-            if (index > -1) {
-                state.bookmarks.splice(index, 1);
-                showToast('Removed from saved reading list');
-            } else {
-                state.bookmarks.push(articleId);
-                showToast('Saved to your reading list');
-            }
-
-            localStorage.setItem('verdant_bookmarks', JSON.stringify(state.bookmarks));
-            renderArticles();
-            renderSavedDrawer();
-            updateAllBookmarkUI();
-        }
-
-        function toggleCurrentReaderBookmark() {
-            if (state.activeArticleId) {
-                toggleBookmark(state.activeArticleId);
-            }
-        }
-
-        function updateAllBookmarkUI() {
-            const count = state.bookmarks.length;
-            const desktopBadge = document.getElementById('desktop-bookmark-badge');
-            const mobileBadge = document.getElementById('mobile-bookmark-badge');
-
-            desktopBadge.textContent = count;
-            mobileBadge.textContent = count;
-            if (count > 0) {
-                mobileBadge.classList.remove('hidden');
-            } else {
-                mobileBadge.classList.add('hidden');
-            }
-
-            // Hero Bookmark Button State
-            const heroBtn = document.querySelector('[data-bookmark-btn="living-soil-no-dig"]');
-            if (heroBtn) {
-                const isHeroSaved = state.bookmarks.includes('living-soil-no-dig');
-                heroBtn.innerHTML = `
-                    <svg class="w-4 h-4 ${isHeroSaved ? 'text-terracotta' : ''}" viewBox="0 0 24 24" fill="${isHeroSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
-                    </svg>
-                `;
-            }
-
-            // Active Reader Bookmark Button State
-            const readerBtn = document.getElementById('reader-bookmark-btn');
-            if (readerBtn && state.activeArticleId) {
-                const isReaderSaved = state.bookmarks.includes(state.activeArticleId);
-                readerBtn.innerHTML = `
-                    <svg class="w-4 h-4 ${isReaderSaved ? 'text-terracotta' : ''}" viewBox="0 0 24 24" fill="${isReaderSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
-                    </svg>
-                `;
-            }
-        }
-
-        function toggleBookmarkDrawer() {
-            const drawer = document.getElementById('bookmark-drawer');
-            const backdrop = document.getElementById('bookmark-drawer-backdrop');
-            const isClosed = drawer.classList.contains('translate-x-full');
-
-            if (isClosed) {
-                renderSavedDrawer();
-                backdrop.classList.remove('hidden');
-                drawer.classList.remove('translate-x-full');
-            } else {
-                drawer.classList.add('translate-x-full');
-                backdrop.classList.add('hidden');
-            }
-        }
-
-        function renderSavedDrawer() {
-            const container = document.getElementById('saved-articles-list');
-            const savedArticles = ARTICLES.filter(a => state.bookmarks.includes(a.id));
-
-            if (savedArticles.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-14 px-4">
-                        <div class="w-12 h-12 rounded-full bg-cream-dark text-ink-muted flex items-center justify-center mx-auto mb-3">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
-                            </svg>
-                        </div>
-                        <p class="font-serif text-lg font-bold text-forest mb-1">Your reading list is empty</p>
-                        <p class="text-xs text-ink-muted leading-relaxed">Tap the bookmark ribbon on any essay to save it here for quiet reading later.</p>
-                    </div>
-                `;
+            if (blocks.length === 0) {
+                showToast('Please add at least one text paragraph, image, or video.');
                 return;
             }
 
-            container.innerHTML = savedArticles.map(art => `
-                <div class="p-4 rounded-2xl bg-cream-dark/70 border border-cream-border flex items-start justify-between gap-3 group">
-                    <div onclick="toggleBookmarkDrawer(); openArticle('${art.id}')" class="cursor-pointer flex-1">
-                        <span class="text-[10px] font-semibold uppercase tracking-wider text-terracotta">${art.category}</span>
-                        <h4 class="font-serif text-base font-bold text-forest group-hover:text-terracotta transition-colors leading-snug mt-0.5 mb-1.5">
-                            ${art.title}
-                        </h4>
-                        <span class="text-xs text-ink-muted">${art.readTime} &bull; ${art.author}</span>
-                    </div>
-                    <button onclick="toggleBookmark('${art.id}', event)" title="Remove bookmark" class="p-1.5 text-ink-muted hover:text-terracotta transition-colors">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-                        </svg>
-                    </button>
-                </div>
-            `).join('');
+            const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = new Date().toLocaleDateString('en-US', dateOptions);
+
+            const newArticle = {
+                id: 'art-' + Date.now(),
+                title,
+                category,
+                author,
+                date: formattedDate,
+                coverImage: finalCover,
+                blocks
+            };
+
+            articles.unshift(newArticle);
+            saveArticles();
+            showToast('New Home & Garden article published!');
+            navigateTo('feed');
         }
 
-        // =========================================================================
-        // 7. SIDEBAR WIDGETS & TOAST NOTIFICATIONS
-        // =========================================================================
-        function cycleSeasonalTip() {
-            const container = document.getElementById('seasonal-tip-content');
-            container.style.opacity = '0';
-            setTimeout(() => {
-                state.currentTipIndex = (state.currentTipIndex + 1) % SEASONAL_TIPS.length;
-                const tip = SEASONAL_TIPS[state.currentTipIndex];
-                document.getElementById('tip-title').textContent = tip.title;
-                document.getElementById('tip-body').textContent = tip.body;
-                document.getElementById('tip-zone').textContent = tip.zone;
-                container.style.opacity = '1';
-            }, 180);
-        }
-
-        function handleNewsletterSubmit(event) {
-            event.preventDefault();
-            const emailInput = document.getElementById('newsletter-email');
-            const errorMsg = document.getElementById('newsletter-error');
-            const email = emailInput.value.trim();
-            const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-            if (!isValid) {
-                errorMsg.classList.remove('hidden');
-                emailInput.classList.add('border-[#FFB49A]');
-                return;
-            }
-
-            errorMsg.classList.add('hidden');
-            document.getElementById('newsletter-form').classList.add('hidden');
-            document.getElementById('newsletter-success').classList.remove('hidden');
-            showToast('Subscribed to The Sunday Soil Dispatch');
+        // ==================== UTILITIES ====================
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
         }
 
         let toastTimeout;
-        function showToast(message) {
-            const toast = document.getElementById('toast-notification');
-            document.getElementById('toast-message').textContent = message;
-            toast.classList.remove('opacity-0', 'translate-y-4');
-            
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+
+            msgEl.textContent = message;
+            if (type === 'error') {
+                iconEl.className = 'ph-fill ph-warning-circle text-xl text-red-400';
+            } else {
+                iconEl.className = 'ph-fill ph-check-circle text-xl text-sage-400';
+            }
+
+            toast.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-4');
-            }, 2800);
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3200);
         }
-
-        // Close modal/drawer with Escape key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                if (!document.getElementById('reader-modal').classList.contains('hidden')) {
-                    closeReader();
-                }
-                const drawer = document.getElementById('bookmark-drawer');
-                if (!drawer.classList.contains('translate-x-full')) {
-                    toggleBookmarkDrawer();
-                }
-            }
-        });
-
-        // Initial Render on Load
-        window.addEventListener('DOMContentLoaded', () => {
-            renderArticles();
-            updateAllBookmarkUI();
-        });
     </script>
 </body>
 </html>
