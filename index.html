@@ -1,2164 +1,850 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verdant & Hearth | Home & Garden Journal</title>
-    <!-- Google Fonts: Playfair Display & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-
-    <style>
-        :root {
-            --bg-main: #FAF9F6;
-            --bg-surface: #FFFFFF;
-            --bg-soft: #F2F5F0;
-            --bg-cream: #F5F2EB;
-            --primary: #2D5A27;
-            --primary-hover: #22441D;
-            --primary-light: #E4EDE3;
-            --terracotta: #C86D51;
-            --terracotta-hover: #B3593E;
-            --text-dark: #1E291C;
-            --text-muted: #5A6B57;
-            --border-color: #DCE3DA;
-            --danger: #DC2626;
-            --danger-bg: #FEF2F2;
-            --shadow-sm: 0 2px 8px rgba(30, 41, 28, 0.05);
-            --shadow-md: 0 8px 24px rgba(30, 41, 28, 0.09);
-            --shadow-lg: 0 20px 40px rgba(30, 41, 28, 0.16);
-            --radius-md: 12px;
-            --radius-lg: 18px;
-            --radius-xl: 24px;
-            --font-serif: 'Playfair Display', Georgia, serif;
-            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-dark);
-            font-family: var(--font-sans);
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .fade-in {
-            animation: fadeIn 0.35s ease-out forwards;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        /* Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg-soft); }
-        ::-webkit-scrollbar-thumb { background: #B8C7B5; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
-
-        /* ==================== HEADER ==================== */
-        .site-header {
-            position: sticky;
-            top: 0;
-            z-index: 40;
-            background: rgba(250, 249, 246, 0.94);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-color);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .header-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0.9rem 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .brand-btn {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            background: none;
-            border: none;
-            cursor: pointer;
-            text-align: left;
-            color: inherit;
-        }
-
-        .brand-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 14px;
-            background: var(--primary);
-            color: #FAF9F6;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            box-shadow: 0 4px 12px rgba(45, 90, 39, 0.25);
-            transition: background 0.2s, transform 0.2s;
-        }
-
-        .brand-btn:hover .brand-icon {
-            background: var(--primary-hover);
-            transform: scale(1.03);
-        }
-
-        .brand-title {
-            font-family: var(--font-serif);
-            font-size: 1.45rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            line-height: 1.1;
-            letter-spacing: -0.02em;
-        }
-
-        .brand-subtitle {
-            font-size: 0.7rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--primary);
-            margin-top: 2px;
-        }
-
-        .header-controls {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            flex: 1;
-            justify-content: flex-end;
-            max-width: 560px;
-        }
-
-        .search-wrapper {
-            position: relative;
-            flex: 1;
-            max-width: 280px;
-        }
-
-        .search-wrapper i {
-            position: absolute;
-            left: 13px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            pointer-events: none;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 0.62rem 0.9rem 0.62rem 2.4rem;
-            border-radius: 14px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-surface);
-            font-family: var(--font-sans);
-            font-size: 0.875rem;
-            color: var(--text-dark);
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .search-input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(45, 90, 39, 0.12);
-        }
-
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.65rem 1.15rem;
-            border-radius: 14px;
-            border: none;
-            background: var(--primary);
-            color: #FFFFFF;
-            font-family: var(--font-sans);
-            font-size: 0.875rem;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            box-shadow: 0 4px 12px rgba(45, 90, 39, 0.22);
-            transition: background 0.2s, transform 0.15s;
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-hover);
-        }
-
-        .btn-primary:active {
-            transform: scale(0.98);
-        }
-
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.58rem 1rem;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-surface);
-            color: var(--text-dark);
-            font-family: var(--font-sans);
-            font-size: 0.85rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background 0.2s, border-color 0.2s;
-        }
-
-        .btn-secondary:hover {
-            background: var(--bg-soft);
-            border-color: #B8C7B5;
-        }
-
-        .btn-danger-outline {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.58rem 1rem;
-            border-radius: 12px;
-            border: 1px solid #FECACA;
-            background: var(--danger-bg);
-            color: var(--danger);
-            font-family: var(--font-sans);
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .btn-danger-outline:hover {
-            background: #FEE2E2;
-        }
-
-        /* ==================== MAIN CONTAINER ==================== */
-        .main-container {
-            flex-grow: 1;
-            max-width: 1200px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 2rem 1.5rem 4rem;
-        }
-
-        /* ==================== FILTER BAR & SUBHEADER ==================== */
-        .feed-toolbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-bottom: 2rem;
-            padding-bottom: 1.25rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .category-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .cat-pill {
-            padding: 0.5rem 1.05rem;
-            border-radius: 999px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-surface);
-            color: var(--text-muted);
-            font-family: var(--font-sans);
-            font-size: 0.85rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .cat-pill:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        .cat-pill.active {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #FFFFFF;
-            font-weight: 600;
-            box-shadow: 0 3px 10px rgba(45, 90, 39, 0.2);
-        }
-
-        .feed-meta-right {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            font-size: 0.825rem;
-            color: var(--text-muted);
-        }
-
-        .reset-demo-btn {
-            background: none;
-            border: none;
-            color: var(--terracotta);
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: underline;
-            padding: 0.25rem;
-        }
-
-        .reset-demo-btn:hover {
-            color: var(--terracotta-hover);
-        }
-
-        /* ==================== ARTICLES GRID ==================== */
-        .articles-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-            gap: 1.75rem;
-        }
-
-        .article-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-            display: flex;
-            flex-direction: column;
-            cursor: pointer;
-            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-        }
-
-        .article-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-md);
-            border-color: #B8C7B5;
-        }
-
-        .card-image-wrap {
-            position: relative;
-            height: 225px;
-            background: var(--bg-soft);
-            overflow: hidden;
-        }
-
-        .card-image-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .article-card:hover .card-image-wrap img {
-            transform: scale(1.05);
-        }
-
-        .card-badges {
-            position: absolute;
-            top: 14px;
-            left: 14px;
-            display: flex;
-            align-items: center;
-            gap: 0.45rem;
-            pointer-events: none;
-        }
-
-        .badge-category {
-            padding: 0.3rem 0.78rem;
-            border-radius: 999px;
-            background: rgba(250, 249, 246, 0.95);
-            backdrop-filter: blur(4px);
-            color: var(--primary);
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.02em;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-        }
-
-        .badge-video {
-            padding: 0.3rem 0.65rem;
-            border-radius: 999px;
-            background: rgba(30, 41, 28, 0.85);
-            color: #FFFFFF;
-            font-size: 0.72rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-        }
-
-        .card-delete-btn {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: none;
-            background: rgba(255, 255, 255, 0.92);
-            color: var(--text-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-            cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.14);
-            transition: background 0.2s, color 0.2s, transform 0.15s;
-            z-index: 2;
-        }
-
-        .card-delete-btn:hover {
-            background: var(--danger);
-            color: #FFFFFF;
-            transform: scale(1.08);
-        }
-
-        .card-body {
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .card-meta {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            margin-bottom: 0.6rem;
-        }
-
-        .card-title {
-            font-family: var(--font-serif);
-            font-size: 1.32rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            line-height: 1.32;
-            margin-bottom: 0.7rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            transition: color 0.2s;
-        }
-
-        .article-card:hover .card-title {
-            color: var(--primary);
-        }
-
-        .card-excerpt {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            line-height: 1.6;
-            margin-bottom: 1.25rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            flex-grow: 1;
-        }
-
-        .card-footer {
-            padding-top: 0.95rem;
-            border-top: 1px solid var(--bg-soft);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--primary);
-        }
-
-        .card-footer i {
-            transition: transform 0.2s;
-        }
-
-        .article-card:hover .card-footer i {
-            transform: translateX(4px);
-        }
-
-        /* Empty State */
-        .empty-state {
-            text-align: center;
-            padding: 4rem 1.5rem;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-xl);
-        }
-
-        .empty-icon {
-            width: 64px;
-            height: 64px;
-            border-radius: 18px;
-            background: var(--primary-light);
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            margin: 0 auto 1rem;
-        }
-
-        /* ==================== ARTICLE READER VIEW ==================== */
-        .reader-wrapper {
-            max-width: 840px;
-            margin: 0 auto;
-        }
-
-        .top-action-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .reader-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .reader-hero {
-            position: relative;
-            height: 400px;
-            background: var(--bg-soft);
-        }
-
-        .reader-hero img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .reader-hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(20, 28, 19, 0.78) 0%, rgba(20, 28, 19, 0.15) 55%, transparent 100%);
-        }
-
-        .reader-hero-text {
-            position: absolute;
-            bottom: 2rem;
-            left: 2.25rem;
-            right: 2.25rem;
-            color: #FFFFFF;
-        }
-
-        .reader-category-tag {
-            display: inline-block;
-            padding: 0.35rem 0.9rem;
-            border-radius: 999px;
-            background: var(--terracotta);
-            color: #FFFFFF;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 0.85rem;
-        }
-
-        .reader-title {
-            font-family: var(--font-serif);
-            font-size: clamp(1.65rem, 3.5vw, 2.5rem);
-            font-weight: 700;
-            line-height: 1.2;
-        }
-
-        .reader-body {
-            padding: 2.25rem 2.5rem 3rem;
-        }
-
-        .reader-byline {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.85rem;
-            padding-bottom: 1.5rem;
-            margin-bottom: 2rem;
-            border-bottom: 1px solid var(--border-color);
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .author-avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: var(--primary-light);
-            color: var(--primary);
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .reader-paragraph {
-            font-size: 1.06rem;
-            color: var(--text-dark);
-            line-height: 1.82;
-            margin-bottom: 1.5rem;
-            white-space: pre-line;
-        }
-
-        .reader-figure {
-            margin: 2rem 0;
-        }
-
-        .reader-figure img {
-            width: 100%;
-            max-height: 540px;
-            object-fit: cover;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border-color);
-            display: block;
-        }
-
-        .reader-figcaption {
-            text-align: center;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-style: italic;
-            margin-top: 0.65rem;
-        }
-
-        .video-container {
-            position: relative;
-            width: 100%;
-            padding-bottom: 56.25%;
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            background: #000000;
-            border: 1px solid var(--border-color);
-        }
-
-        .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        .html5-video {
-            width: 100%;
-            max-height: 520px;
-            border-radius: var(--radius-lg);
-            background: #000000;
-            display: block;
-        }
-
-        /* ==================== ADD ARTICLE EDITOR VIEW ==================== */
-        .editor-wrapper {
-            max-width: 840px;
-            margin: 0 auto;
-        }
-
-        .unlocked-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            padding: 0.4rem 0.85rem;
-            border-radius: 999px;
-            background: var(--primary-light);
-            color: var(--primary);
-            font-size: 0.78rem;
-            font-weight: 700;
-        }
-
-        .editor-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-xl);
-            padding: 2.25rem;
-            box-shadow: var(--shadow-md);
-        }
-
-        .editor-header {
-            padding-bottom: 1.25rem;
-            margin-bottom: 1.75rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .editor-header h2 {
-            font-family: var(--font-serif);
-            font-size: 1.85rem;
-            color: var(--text-dark);
-        }
-
-        .editor-header p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-top: 0.25rem;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.25rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .form-full {
-            grid-column: 1 / -1;
-        }
-
-        .form-label {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-dark);
-            margin-bottom: 0.45rem;
-        }
-
-        .form-input, .form-select, .form-textarea {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border-radius: 14px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-main);
-            font-family: var(--font-sans);
-            font-size: 0.92rem;
-            color: var(--text-dark);
-            outline: none;
-            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-        }
-
-        .form-input:focus, .form-select:focus, .form-textarea:focus {
-            border-color: var(--primary);
-            background: var(--bg-surface);
-            box-shadow: 0 0 0 3px rgba(45, 90, 39, 0.12);
-        }
-
-        .cover-upload-box {
-            padding: 1.25rem;
-            border-radius: var(--radius-lg);
-            background: var(--bg-soft);
-            border: 1px solid var(--border-color);
-            margin-bottom: 1.75rem;
-        }
-
-        .media-input-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
-            margin-top: 0.65rem;
-        }
-
-        .file-upload-label {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            padding: 0.72rem 1rem;
-            border-radius: 14px;
-            border: 1.5px dashed var(--primary);
-            background: var(--bg-surface);
-            color: var(--primary);
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .file-upload-label:hover {
-            background: var(--primary-light);
-        }
-
-        .preview-box {
-            position: relative;
-            margin-top: 1rem;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            max-height: 220px;
-        }
-
-        .preview-box img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            display: block;
-        }
-
-        .clear-preview-btn {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
-            border: none;
-            background: rgba(0, 0, 0, 0.7);
-            color: #FFFFFF;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Content Blocks Toolbar & Items */
-        .blocks-toolbar-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
-        }
-
-        .block-add-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .btn-add-block {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            padding: 0.5rem 0.85rem;
-            border-radius: 11px;
-            border: 1px solid var(--border-color);
-            background: var(--primary-light);
-            color: var(--primary);
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .btn-add-block:hover {
-            background: #D3E3D1;
-        }
-
-        .blocks-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .content-block-item {
-            padding: 1.25rem;
-            border-radius: var(--radius-lg);
-            background: var(--bg-cream);
-            border: 1px solid var(--border-color);
-        }
-
-        .block-item-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 0.75rem;
-        }
-
-        .block-type-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--primary);
-        }
-
-        .block-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.35rem;
-        }
-
-        .block-icon-btn {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-surface);
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-
-        .block-icon-btn:hover {
-            color: var(--text-dark);
-            border-color: var(--primary);
-        }
-
-        .block-icon-btn.delete:hover {
-            color: var(--danger);
-            border-color: var(--danger);
-            background: var(--danger-bg);
-        }
-
-        .editor-footer {
-            margin-top: 2rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 0.75rem;
-        }
-
-        /* ==================== FOOTER ==================== */
-        .site-footer {
-            background: #1E291C;
-            color: #DCE3DA;
-            padding: 2.25rem 1.5rem;
-            margin-top: auto;
-        }
-
-        .footer-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            font-family: var(--font-serif);
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: #FAF9F6;
-        }
-
-        .footer-copy {
-            font-size: 0.8rem;
-            color: #93A390;
-        }
-
-        /* ==================== PASSWORD MODAL ==================== */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 50;
-            background: rgba(20, 28, 19, 0.62);
-            backdrop-filter: blur(5px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-        }
-
-        .modal-box {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-xl);
-            max-width: 420px;
-            width: 100%;
-            padding: 2rem;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .modal-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 1rem;
-        }
-
-        .modal-badge-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.45rem;
-        }
-
-        .modal-badge-icon.sage {
-            background: var(--primary-light);
-            color: var(--primary);
-        }
-
-        .modal-badge-icon.danger {
-            background: var(--danger-bg);
-            color: var(--danger);
-        }
-
-        .modal-close-btn {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-close-btn:hover {
-            background: var(--bg-soft);
-            color: var(--text-dark);
-        }
-
-        .modal-title {
-            font-family: var(--font-serif);
-            font-size: 1.45rem;
-            font-weight: 700;
-            margin-bottom: 0.35rem;
-        }
-
-        .modal-desc {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            margin-bottom: 1.25rem;
-        }
-
-        .password-field-wrap {
-            position: relative;
-            margin-bottom: 0.85rem;
-        }
-
-        .password-field-wrap input {
-            padding-right: 2.75rem;
-        }
-
-        .toggle-eye-btn {
-            position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 1.15rem;
-        }
-
-        .modal-error {
-            display: flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.6rem 0.85rem;
-            border-radius: 11px;
-            background: var(--danger-bg);
-            border: 1px solid #FECACA;
-            color: var(--danger);
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        .modal-actions {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 0.6rem;
-            margin-top: 1.25rem;
-        }
-
-        .btn-danger-solid {
-            padding: 0.65rem 1.25rem;
-            border-radius: 12px;
-            border: none;
-            background: var(--danger);
-            color: #FFFFFF;
-            font-family: var(--font-sans);
-            font-size: 0.875rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .btn-danger-solid:hover {
-            background: #B91C1C;
-        }
-
-        /* ==================== TOAST ==================== */
-        .toast {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 60;
-            background: #1E291C;
-            color: #FAF9F6;
-            padding: 0.85rem 1.25rem;
-            border-radius: 14px;
-            border: 1px solid #384B35;
-            box-shadow: var(--shadow-lg);
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: opacity 0.3s, transform 0.3s;
-        }
-
-        .toast.toast-hide {
-            opacity: 0;
-            transform: translateY(14px);
-            pointer-events: none;
-        }
-
-        /* ==================== RESPONSIVE ==================== */
-        @media (max-width: 768px) {
-            .header-inner {
-                padding: 0.85rem 1rem;
-            }
-            .header-controls {
-                width: 100%;
-                max-width: 100%;
-                justify-content: space-between;
-            }
-            .search-wrapper {
-                max-width: none;
-            }
-            .form-grid, .media-input-row {
-                grid-template-columns: 1fr;
-            }
-            .reader-hero {
-                height: 270px;
-            }
-            .reader-hero-text {
-                left: 1.25rem;
-                right: 1.25rem;
-                bottom: 1.25rem;
-            }
-            .reader-body, .editor-card {
-                padding: 1.5rem;
-            }
-            .articles-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verdant & Hearth — Home & Garden Journal</title>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-alt: #efede6;
+      --text: #1e2620;
+      --text-muted: #5a665d;
+      --primary: #2d5a3c;
+      --primary-hover: #21442d;
+      --accent: #b86b35;
+      --danger: #b9382c;
+      --danger-hover: #962b21;
+      --border: #dcd8cd;
+      --shadow: 0 4px 16px rgba(30, 38, 32, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: Georgia, "Times New Roman", Times, serif;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--surface-alt);
+    }
+
+    .btn-danger {
+      background-color: #fdf2f1;
+      border-color: #f3c6c2;
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background-color: var(--danger);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      flex: 1;
+    }
+
+    /* Filter & Search Bar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .cat-pill {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cat-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 260px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.55rem 0.9rem 0.55rem 2.3rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 0.92rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    /* Article Grid */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(30, 38, 32, 0.1);
+    }
+
+    .card-cover {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: var(--surface-alt);
+      cursor: pointer;
+    }
+
+    .card-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .badge {
+      background: #e6efe9;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.72rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      line-height: 1.35;
+      margin-bottom: 0.65rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .card-title:hover {
+      color: var(--primary);
+    }
+
+    .card-excerpt {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 1.25rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--surface-alt);
+      gap: 0.5rem;
+    }
+
+    .author-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Full Article Reader View */
+    .reader-container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .reader-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .reader-title {
+      font-size: 2.15rem;
+      line-height: 1.25;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .reader-byline {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reader-cover {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+
+    .article-block {
+      margin-bottom: 1.65rem;
+    }
+
+    .article-block p {
+      font-size: 1.06rem;
+      line-height: 1.8;
+      color: #263029;
+      white-space: pre-line;
+    }
+
+    .article-block img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .media-caption {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .video-wrapper iframe,
+    .video-wrapper video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Add New Article Page View */
+    .editor-container {
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .builder-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding: 1rem;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      margin: 1.5rem 0;
+      align-items: center;
+    }
+
+    .builder-toolbar span {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-right: 0.35rem;
+    }
+
+    .content-block-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+      background: #fcfbf9;
+    }
+
+    .block-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .block-type-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+
+    .block-controls {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .media-preview {
+      margin-top: 0.75rem;
+      max-height: 220px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #eee;
+    }
+
+    .media-preview img,
+    .media-preview video {
+      max-height: 220px;
+      width: auto;
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Password Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 26, 22, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-title {
+      font-size: 1.35rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .modal-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 0.45rem;
+      min-height: 1.2rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.75rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 680px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .reader-container,
+      .editor-container {
+        padding: 1.35rem;
+      }
+      .reader-title {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- ==================== STICKY HEADER ==================== -->
-    <header class="site-header">
-        <div class="header-inner">
-            <button type="button" onclick="navigateTo('feed')" class="brand-btn">
-                <div class="brand-icon">
-                    <i class="ph-fill ph-plant"></i>
-                </div>
-                <div>
-                    <div class="brand-title">Verdant &amp; Hearth</div>
-                    <div class="brand-subtitle">Home &amp; Garden Journal</div>
-                </div>
-            </button>
-
-            <div class="header-controls">
-                <div class="search-wrapper">
-                    <i class="ph ph-magnifying-glass"></i>
-                    <input type="text" id="search-input" class="search-input" oninput="renderArticles()" placeholder="Search articles, plants, tips...">
-                </div>
-
-                <button type="button" onclick="promptAddArticle()" title="Add New Article (Password Required)" class="btn-primary">
-                    <i class="ph-bold ph-plus-circle" style="font-size: 1.15rem;"></i>
-                    <span>Add New Article</span>
-                </button>
-            </div>
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a class="brand" onclick="showHomeView()">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
         </div>
-    </header>
+        <span class="brand-title">Verdant &amp; Hearth</span>
+      </a>
 
-    <!-- ==================== MAIN CONTENT ==================== -->
-    <main class="main-container">
-
-        <!-- ==================== VIEW 1: ARTICLE FEED ==================== -->
-        <section id="view-feed" class="fade-in">
-            <!-- Category Filter Bar -->
-            <div class="feed-toolbar">
-                <div class="category-pills" id="category-filters">
-                    <button type="button" onclick="filterCategory('All')" class="cat-pill active">All</button>
-                    <button type="button" onclick="filterCategory('Indoor Plants')" class="cat-pill">Indoor Plants</button>
-                    <button type="button" onclick="filterCategory('Garden Design')" class="cat-pill">Garden Design</button>
-                    <button type="button" onclick="filterCategory('DIY Decor')" class="cat-pill">DIY Decor</button>
-                    <button type="button" onclick="filterCategory('Landscaping')" class="cat-pill">Landscaping</button>
-                </div>
-
-                <div class="feed-meta-right">
-                    <span id="article-count-label">Showing 7 articles</span>
-                    <span>&bull;</span>
-                    <button type="button" onclick="resetDemoArticles()" class="reset-demo-btn" title="Restore original 7 articles">Reset Demo Articles</button>
-                </div>
-            </div>
-
-            <!-- Articles Grid -->
-            <div id="articles-grid" class="articles-grid"></div>
-
-            <!-- Empty State -->
-            <div id="empty-state" class="empty-state hidden">
-                <div class="empty-icon">
-                    <i class="ph ph-potted-plant"></i>
-                </div>
-                <h3 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 0.4rem;">No matching articles found</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 420px; margin: 0 auto 1.25rem;">
-                    Try clearing your search query or switching categories, or add a new Home &amp; Garden story using the top button.
-                </p>
-                <button type="button" onclick="resetFilters()" class="btn-secondary">Clear Search &amp; Filters</button>
-            </div>
-        </section>
-
-        <!-- ==================== VIEW 2: FULL ARTICLE READER ==================== -->
-        <section id="view-reader" class="reader-wrapper fade-in hidden">
-            <div class="top-action-bar">
-                <button type="button" onclick="navigateTo('feed')" class="btn-secondary">
-                    <i class="ph-bold ph-arrow-left"></i>
-                    <span>Back to Articles</span>
-                </button>
-
-                <button type="button" id="reader-delete-btn" class="btn-danger-outline">
-                    <i class="ph-bold ph-trash"></i>
-                    <span>Delete Article</span>
-                </button>
-            </div>
-
-            <article id="reader-content" class="reader-card"></article>
-        </section>
-
-        <!-- ==================== VIEW 3: ADD NEW ARTICLE EDITOR ==================== -->
-        <section id="view-add" class="editor-wrapper fade-in hidden">
-            <div class="top-action-bar">
-                <button type="button" onclick="navigateTo('feed')" class="btn-secondary">
-                    <i class="ph-bold ph-arrow-left"></i>
-                    <span>Cancel &amp; Back to Feed</span>
-                </button>
-                <span class="unlocked-badge">
-                    <i class="ph-fill ph-lock-key-open"></i> Editor Mode Unlocked
-                </span>
-            </div>
-
-            <div class="editor-card">
-                <div class="editor-header">
-                    <h2>Publish New Home &amp; Garden Article</h2>
-                    <p>Combine text paragraphs, photography, and videos in any sequence.</p>
-                </div>
-
-                <form id="new-article-form" onsubmit="handlePublishArticle(event)">
-                    <div class="form-grid">
-                        <div class="form-full">
-                            <label class="form-label" for="art-title">Article Title *</label>
-                            <input type="text" id="art-title" class="form-input" required placeholder="e.g., How to Propagate Monstera Deliciosa in Water & Soil">
-                        </div>
-
-                        <div>
-                            <label class="form-label" for="art-category">Category *</label>
-                            <select id="art-category" class="form-select">
-                                <option value="Indoor Plants">Indoor Plants</option>
-                                <option value="Garden Design">Garden Design</option>
-                                <option value="DIY Decor">DIY Decor</option>
-                                <option value="Landscaping">Landscaping</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="form-label" for="art-author">Author Name *</label>
-                            <input type="text" id="art-author" class="form-input" required value="Editorial Team" placeholder="Author name">
-                        </div>
-                    </div>
-
-                    <!-- Cover Photo Upload / URL -->
-                    <div class="cover-upload-box">
-                        <label class="form-label">Cover Image *</label>
-                        <p style="font-size: 0.78rem; color: var(--text-muted);">Provide a direct image URL or upload a photo from your device.</p>
-
-                        <div class="media-input-row">
-                            <input type="url" id="art-cover-url" class="form-input" oninput="previewCoverImage(this.value)" placeholder="https://images.unsplash.com/...">
-
-                            <label class="file-upload-label">
-                                <i class="ph-bold ph-upload-simple" style="font-size: 1.1rem;"></i>
-                                <span>Upload Cover Photo</span>
-                                <input type="file" accept="image/*" onchange="handleCoverFileUpload(event)" class="hidden">
-                            </label>
-                        </div>
-
-                        <div id="cover-preview-box" class="preview-box hidden">
-                            <img id="cover-preview-img" src="" alt="Cover Preview">
-                            <button type="button" onclick="clearCoverImage()" class="clear-preview-btn" title="Remove Cover Image">
-                                <i class="ph-bold ph-x"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Dynamic Rich Content Blocks -->
-                    <div>
-                        <div class="blocks-toolbar-header">
-                            <div>
-                                <div class="form-label" style="margin-bottom: 0;">Article Content Blocks</div>
-                                <span style="font-size: 0.78rem; color: var(--text-muted);">Add, reorder, or remove text paragraphs, images, and videos.</span>
-                            </div>
-
-                            <div class="block-add-buttons">
-                                <button type="button" onclick="addContentBlock('text')" class="btn-add-block">
-                                    <i class="ph-bold ph-text-aa"></i> + Text
-                                </button>
-                                <button type="button" onclick="addContentBlock('image')" class="btn-add-block">
-                                    <i class="ph-bold ph-image"></i> + Image
-                                </button>
-                                <button type="button" onclick="addContentBlock('video')" class="btn-add-block">
-                                    <i class="ph-bold ph-video-camera"></i> + Video
-                                </button>
-                            </div>
-                        </div>
-
-                        <div id="content-blocks-container" class="blocks-list"></div>
-                    </div>
-
-                    <div class="editor-footer">
-                        <button type="button" onclick="navigateTo('feed')" class="btn-secondary">Cancel</button>
-                        <button type="submit" class="btn-primary">
-                            <i class="ph-bold ph-paper-plane-tilt"></i>
-                            <span>Publish Article</span>
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <div class="footer-brand">
-                <i class="ph-fill ph-plant" style="color: #82B37B; font-size: 1.4rem;"></i>
-                <span>Verdant &amp; Hearth</span>
-            </div>
-            <div class="footer-copy">
-                &copy; 2026 Verdant &amp; Hearth Home &amp; Garden Publication. All rights reserved.
-            </div>
-        </div>
-    </footer>
-
-    <!-- ==================== PASSWORD MODAL ==================== -->
-    <div id="password-modal" class="modal-backdrop hidden">
-        <div class="modal-box fade-in">
-            <div class="modal-top">
-                <div id="modal-icon-bg" class="modal-badge-icon sage">
-                    <i id="modal-icon" class="ph-fill ph-lock-key"></i>
-                </div>
-                <button type="button" onclick="closePasswordModal()" class="modal-close-btn" title="Close">
-                    <i class="ph-bold ph-x"></i>
-                </button>
-            </div>
-
-            <h3 id="modal-title" class="modal-title">Security Verification</h3>
-            <p id="modal-desc" class="modal-desc">Enter the administrator password to continue.</p>
-
-            <form onsubmit="submitPasswordModal(event)">
-                <div class="password-field-wrap">
-                    <input type="password" id="modal-password-input" class="form-input" required placeholder="Enter password...">
-                    <button type="button" onclick="togglePasswordVisibility()" class="toggle-eye-btn" title="Show/Hide Password">
-                        <i id="modal-eye-icon" class="ph ph-eye"></i>
-                    </button>
-                </div>
-
-                <div id="modal-error" class="modal-error hidden">
-                    <i class="ph-fill ph-warning-circle"></i>
-                    <span>Incorrect password. Please try again.</span>
-                </div>
-
-                <div class="modal-actions">
-                    <button type="button" onclick="closePasswordModal()" class="btn-secondary">Cancel</button>
-                    <button type="submit" id="modal-submit-btn" class="btn-primary">Unlock</button>
-                </div>
-            </form>
-        </div>
+      <div class="nav-actions">
+        <button class="btn btn-primary" onclick="requestAddArticle()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          Add New Article
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- ==================== TOAST NOTIFICATION ==================== -->
-    <div id="toast" class="toast toast-hide">
-        <i id="toast-icon" class="ph-fill ph-check-circle" style="color: #82B37B; font-size: 1.25rem;"></i>
-        <span id="toast-message">Action completed</span>
+  <!-- Main Content Area -->
+  <main>
+    <!-- VIEW 1: Home Feed -->
+    <section id="homeView">
+      <div class="toolbar">
+        <div class="categories" id="categoryFilters">
+          <button class="cat-pill active" data-cat="All" onclick="setCategory('All')">All Articles</button>
+          <button class="cat-pill" data-cat="Indoor Plants" onclick="setCategory('Indoor Plants')">Indoor Plants</button>
+          <button class="cat-pill" data-cat="Garden Design" onclick="setCategory('Garden Design')">Garden Design</button>
+          <button class="cat-pill" data-cat="DIY Decor" onclick="setCategory('DIY Decor')">DIY Decor</button>
+          <button class="cat-pill" data-cat="Landscaping" onclick="setCategory('Landscaping')">Landscaping</button>
+        </div>
+
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search home & garden guides..." oninput="renderArticles()" />
+        </div>
+      </div>
+
+      <div class="articles-grid" id="articlesGrid"></div>
+      <div class="empty-state hidden" id="emptyState">
+        <h3>No articles found</h3>
+        <p>Try clearing your search or selecting another category.</p>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Full Article Reader -->
+    <section id="readerView" class="hidden"></section>
+
+    <!-- VIEW 3: Add New Article Page -->
+    <section id="editorView" class="hidden">
+      <div class="editor-container">
+        <div class="editor-header">
+          <div>
+            <h2>Publish New Article</h2>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">Combine rich text paragraphs, photos, and videos into your Home &amp; Garden story.</p>
+          </div>
+          <button class="btn btn-outline" onclick="showHomeView()">Cancel &amp; Back</button>
+        </div>
+
+        <form id="articleForm" onsubmit="publishArticle(event)">
+          <div class="form-group">
+            <label for="artTitle">Article Headline *</label>
+            <input type="text" id="artTitle" class="form-control" placeholder="e.g., How to Build a Cedar Raised Herb Bed" required />
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="artCategory">Category *</label>
+              <select id="artCategory" class="form-control">
+                <option value="Indoor Plants">Indoor Plants</option>
+                <option value="Garden Design">Garden Design</option>
+                <option value="DIY Decor">DIY Decor</option>
+                <option value="Landscaping">Landscaping</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="artAuthor">Author Name *</label>
+              <input type="text" id="artAuthor" class="form-control" placeholder="e.g., Maya Lin" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Cover Image (Paste URL or Upload from Device)</label>
+            <div class="form-grid" style="margin-bottom: 0.5rem;">
+              <input type="url" id="artCoverUrl" class="form-control" placeholder="https://example.com/garden-cover.jpg" oninput="previewCoverUrl(this.value)" />
+              <input type="file" id="artCoverFile" class="form-control" accept="image/*" onchange="handleCoverUpload(this)" />
+            </div>
+            <div id="coverPreviewBox" class="media-preview hidden"></div>
+          </div>
+
+          <!-- Content Blocks Builder -->
+          <div class="builder-toolbar">
+            <span>Add Content Section:</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="addEditorBlock('text')">+ Text Paragraph</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="addEditorBlock('image')">+ Image</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="addEditorBlock('video')">+ Video (YouTube / MP4)</button>
+          </div>
+
+          <div id="blocksContainer"></div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 2rem;">
+            <button type="button" class="btn btn-outline" onclick="showHomeView()">Discard</button>
+            <button type="submit" class="btn btn-primary">Publish Article</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Password Verification Modal -->
+  <div class="modal-backdrop" id="passwordModal">
+    <div class="modal-card">
+      <h3 class="modal-title" id="modalTitle">Authorization Required</h3>
+      <p class="modal-desc" id="modalDesc">Enter the security password to proceed.</p>
+      <form onsubmit="submitPassword(event)">
+        <input type="password" id="passwordInput" class="form-control" placeholder="Enter password..." autocomplete="off" required />
+        <div class="error-msg" id="passwordError"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closePasswordModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="modalConfirmBtn">Unlock</button>
+        </div>
+      </form>
     </div>
-
-    <!-- ==================== VANILLA JAVASCRIPT ==================== -->
-    <script>
-        // Exact required passwords
-        const ADD_ARTICLE_PASSWORD = 'samarawila7$';
-        const DELETE_ARTICLE_PASSWORD = 'hukanawa';
-
-        // LocalStorage key
-        const STORAGE_KEY = 'verdant_hearth_articles_v2';
-
-        // Application state
-        let articles = [];
-        let currentCategory = 'All';
-        let modalContext = { action: null, articleId: null };
-        let coverImageData = '';
-
-        // 7 Pre-populated Home & Garden Articles
-        const defaultArticles = [
-            {
-                id: 'art-1',
-                title: 'Creating a Lush Indoor Jungle: Light, Humidity & Chunky Soil Secrets',
-                category: 'Indoor Plants',
-                author: 'Clara Bennett',
-                date: 'December 9, 2026',
-                coverImage: 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=1200&q=80',
-                blocks: [
-                    {
-                        type: 'text',
-                        content: 'Transforming a sunlit living room into a thriving indoor sanctuary begins with understanding microclimates. Most beloved tropical houseplants—including Monstera deliciosa, Calathea orbifolia, and Philodendron gloriosum—originate beneath dense rainforest canopies where light is bright yet filtered and ambient humidity rarely drops below sixty percent.'
-                    },
-                    {
-                        type: 'image',
-                        url: 'https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=1200&q=80',
-                        caption: 'Grouping tropical foliage together naturally raises local humidity through leaf transpiration.'
-                    },
-                    {
-                        type: 'text',
-                        content: 'Swap dense, peat-heavy bagged potting soil for an airy aroid mix: blend equal parts coco coir, coarse orchid bark, worm castings, and horticultural perlite. This chunky structure prevents root rot while letting roots breathe between thorough waterings.'
-                    }
-                ]
-            },
-            {
-                id: 'art-2',
-                title: 'Designing a Cottage-Style Pollinator Garden That Blooms Into Autumn',
-                category: 'Garden Design',
-                author: 'Marcus Vance',
-                date: 'December 6, 2026',
-                coverImage: 'https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1200&q=80',
-                blocks: [
-                    {
-                        type: 'text',
-                        content: 'A timeless cottage garden celebrates generous drifts of color, soft curved borders, and layered plant heights rather than rigid geometric symmetry. By weaving nectar-rich perennials like purple coneflower, English lavender, and salvia alongside heirloom zinnias, you create an unbroken buffet for bees, butterflies, and hummingbirds.'
-                    },
-                    {
-                        type: 'image',
-                        url: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80',
-                        caption: 'Gravel walkways edged with spilling herbs soften hard lines and invite slow garden walks.'
-                    },
-                    {
-                        type: 'text',
-                        content: 'Before planting, top-dress your beds with two inches of dark leaf mold or aged compost. Leave hollow perennial stems standing over winter to shelter native solitary bees until warm spring temperatures return.'
-                    }
-                ]
-            },
-            {
-                id: 'art-3',
-                title: 'Warm Minimalist Patio Makeover Using Natural Cedar & Terracotta',
-                category: 'DIY Decor',
-                author: 'Elena Rostova',
-                date: 'December 3, 2026',
-                coverImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-                blocks: [
-                    {
-                        type: 'text',
-                        content: 'Blurring the threshold between indoor living spaces and the backyard turns even a modest concrete patio into an intimate evening sanctuary. Untreated Western red cedar planter boxes naturally resist decay and weather into a refined silvery patina over time.'
-                    },
-                    {
-                        type: 'image',
-                        url: 'https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=1200&q=80',
-                        caption: 'Cluster terracotta vessels in odd-numbered heights for effortless architectural balance.'
-                    },
-                    {
-                        type: 'text',
-                        content: 'Anchor your seating area with an outdoor woven jute-look rug, linen floor cushions, and warm-white 2700K festoon bulbs strung overhead. Add potted rosemary and star jasmine near chairs so evening breezes carry subtle botanical fragrance.'
-                    }
-                ]
-            },
-            {
-                id: 'art-4',
-                title: '7 Nearly Indestructible Low-Light Houseplants for North-Facing Rooms',
-                category: 'Indoor Plants',
-                author: 'Julian Mercer',
-                date: 'November 28, 2026',
-                coverImage: 'https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=1200&q=80',
-                blocks: [
-                    {
-                        type: 'text',
-                        content: 'Not every home boasts floor-to-ceiling south-facing windows, yet shaded hallways, bedrooms, and home offices can still feel vibrant with the right understory greenery. ZZ plants, Cast Iron plants, and Sansevieria store moisture in thick rhizomes and tolerate dim corners gracefully.'
-                    },
-                    {
-                        type: 'image',
-                        url: 'https://images.unsplash.com/photo-1512428813834-c702c7702b78?auto=format&fit=crop&w=1200&q=80',
-                        caption: 'Wipe broad foliage monthly with a damp microfiber cloth so leaves absorb maximum ambient light.'
-                    },
-                    {
-                        type: 'text',
-                        content: 'The golden rule for low-light indoor plants is restraint with the watering can: because photosynthesis occurs more slowly in shade, soil stays damp far longer. Always allow the top seventy percent of the pot to dry before watering again.'
-                    }
-                ]
-            },
-            {
-                id: 'art-5',
-                title: 'Dry-Stacked Stone Pathways & Rain Gardens for Sloped Yards',
-                category: 'Landscaping',
-                author: 'Hannah Lindqvist',
-                date: 'November 22, 2026',
-                coverImage: 'https://images.unsplash.com/photo-1592595896551-12b371d546d5?auto=format&fit=crop&w=1200&q=80',
-                blocks: [
-                    {
-                        type: 'text',
-                        content: 'Steep or uneven lawns often suffer from soil erosion and rainwater runoff after heavy storms. Replacing high-maintenance turf on slopes with terraced dry-stacked fieldstone walls and permeable flagstone steps slows water movement while adding timeless structural beauty.'
-                    },
-                    {
-                        type: 'image',
-                        url: 'https://images.unsplash.com/photo-1560749003-f4b1e17e2dff?auto=format&fit=crop&w=1200&q=80',
-                        caption: 'Creeping thyme and dwarf mondo grass thrive in stone crevices without needing mowing.'
-                    },
-                    {
-                        type: 'text',
-                        content: 'At the base of the slope, excavate a shallow basin planted with deep-rooted native sedges, irises, and switchgrass. This functional rain garden filters runoff naturally and recharges groundwater within twenty-four hours.'
-                    }
-                ]
-            },
-            {
-                id: 'art-6',
-                title: 'Raised Cedar Kitchen Garden Beds: Layout, Companion Planting & Drip Irrigation',
-                category: 'Garden Design',
-                author: 'Marcus Vance',
-                date: 'November 16, 2026',
-                coverImage: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=80',
-                blocks: [
-                    {
-                        type: 'text',
-                        content: 'Building raised beds four feet wide lets you reach the center comfortably from either side without ever compacting your soil with footsteps. Orient beds north-to-south so tall trellised tomatoes and pole beans do not cast shade over sun-loving basil, peppers, and salad greens.'
-                    },
-                    {
-                        type: 'image',
-                        url: 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1200&q=80',
-                        caption: 'Interplanting French marigolds and sweet basil deters pests while maximizing square footage.'
-                    },
-                    {
-                        type: 'text',
-                        content: 'Install simple quarter-inch soaker lines connected to a battery timer. Delivering water directly to the root zone at dawn cuts water usage by nearly half and keeps foliage dry to prevent fungal blight.'
-                    }
-                ]
-            },
-            {
-                id: 'art-7',
-                title: 'Handcrafted Limewash Walls & Botanical Pressed-Frame Gallery DIY',
-                category: 'DIY Decor',
-                author: 'Elena Rostova',
-                date: 'November 10, 2026',
-                coverImage: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80',
-                blocks: [
-                    {
-                        type: 'text',
-                        content: 'Mineral limewash paint brings velvety, cloud-like movement to interior plaster and drywall, echoing historic European farmhouses. Applied with a wide block brush in loose criss-cross strokes, natural slaked lime calcifies onto the wall with zero VOCs and natural breathability.'
-                    },
-                    {
-                        type: 'image',
-                        url: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1200&q=80',
-                        caption: 'Pressed fern fronds and wild Queen Anne’s lace mounted in floating brass frames.'
-                    },
-                    {
-                        type: 'text',
-                        content: 'Complement earthy chalk-toned walls by pressing seasonal ferns, ginkgo leaves, and cosmos blooms inside heavy blotting paper for two weeks, then floating them between clear glass panes.'
-                    }
-                ]
-            }
-        ];
-
-        // ==================== INITIALIZATION ====================
-        window.addEventListener('DOMContentLoaded', () => {
-            loadArticles();
-            renderArticles();
-        });
-
-        function loadArticles() {
-            try {
-                const stored = localStorage.getItem(STORAGE_KEY);
-                if (stored) {
-                    articles = JSON.parse(stored);
-                } else {
-                    articles = JSON.parse(JSON.stringify(defaultArticles));
-                    saveArticles();
-                }
-            } catch (err) {
-                console.error('Failed to read localStorage:', err);
-                articles = JSON.parse(JSON.stringify(defaultArticles));
-            }
-        }
-
-        function saveArticles() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
-            } catch (err) {
-                showToast('Storage full! Please use image/video URLs or smaller files.', 'error');
-            }
-        }
-
-        function resetDemoArticles() {
-            articles = JSON.parse(JSON.stringify(defaultArticles));
-            saveArticles();
-            resetFilters();
-            showToast('Restored all 7 curated Home & Garden articles.');
-        }
-
-        // ==================== VIEW NAVIGATION ====================
-        function navigateTo(viewName) {
-            document.getElementById('view-feed').classList.add('hidden');
-            document.getElementById('view-reader').classList.add('hidden');
-            document.getElementById('view-add').classList.add('hidden');
-
-            document.getElementById(`view-${viewName}`).classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-
-            if (viewName === 'feed') {
-                renderArticles();
-            }
-        }
-
-        // ==================== PASSWORD MODAL ====================
-        function promptAddArticle() {
-            modalContext = { action: 'add', articleId: null };
-            openPasswordModal(
-                'Editor Access Required',
-                'Enter the password to open the Add New Article page.',
-                'Unlock Editor',
-                'sage'
-            );
-        }
-
-        function promptDeleteArticle(event, articleId) {
-            if (event) event.stopPropagation();
-            modalContext = { action: 'delete', articleId: articleId };
-            openPasswordModal(
-                'Confirm Article Deletion',
-                'Enter the deletion password to permanently remove this article.',
-                'Delete Article',
-                'danger'
-            );
-        }
-
-        function openPasswordModal(title, desc, btnText, theme) {
-            const modal = document.getElementById('password-modal');
-            const input = document.getElementById('modal-password-input');
-            const errorEl = document.getElementById('modal-error');
-            const submitBtn = document.getElementById('modal-submit-btn');
-            const iconBg = document.getElementById('modal-icon-bg');
-            const icon = document.getElementById('modal-icon');
-
-            document.getElementById('modal-title').textContent = title;
-            document.getElementById('modal-desc').textContent = desc;
-            submitBtn.textContent = btnText;
-
-            input.value = '';
-            input.type = 'password';
-            document.getElementById('modal-eye-icon').className = 'ph ph-eye';
-            errorEl.classList.add('hidden');
-
-            if (theme === 'danger') {
-                iconBg.className = 'modal-badge-icon danger';
-                icon.className = 'ph-fill ph-trash';
-                submitBtn.className = 'btn-danger-solid';
-            } else {
-                iconBg.className = 'modal-badge-icon sage';
-                icon.className = 'ph-fill ph-lock-key';
-                submitBtn.className = 'btn-primary';
-            }
-
-            modal.classList.remove('hidden');
-            setTimeout(() => input.focus(), 50);
-        }
-
-        function closePasswordModal() {
-            document.getElementById('password-modal').classList.add('hidden');
-            modalContext = { action: null, articleId: null };
-        }
-
-        function togglePasswordVisibility() {
-            const input = document.getElementById('modal-password-input');
-            const eye = document.getElementById('modal-eye-icon');
-            if (input.type === 'password') {
-                input.type = 'text';
-                eye.className = 'ph ph-eye-slash';
-            } else {
-                input.type = 'password';
-                eye.className = 'ph ph-eye';
-            }
-        }
-
-        function submitPasswordModal(event) {
-            event.preventDefault();
-            const entered = document.getElementById('modal-password-input').value;
-            const errorEl = document.getElementById('modal-error');
-
-            if (modalContext.action === 'add') {
-                if (entered === ADD_ARTICLE_PASSWORD) {
-                    closePasswordModal();
-                    initAddArticleForm();
-                    navigateTo('add');
-                    showToast('Access granted! Ready to write a new article.');
-                } else {
-                    errorEl.classList.remove('hidden');
-                }
-            } else if (modalContext.action === 'delete') {
-                if (entered === DELETE_ARTICLE_PASSWORD) {
-                    const targetId = modalContext.articleId;
-                    closePasswordModal();
-                    deleteArticleById(targetId);
-                } else {
-                    errorEl.classList.remove('hidden');
-                }
-            }
-        }
-
-        // ==================== FEED FILTERING & RENDERING ====================
-        function filterCategory(category) {
-            currentCategory = category;
-            document.querySelectorAll('.cat-pill').forEach(btn => {
-                if (btn.textContent.trim() === category) {
-                    btn.classList.add('active');
-                } else {
-                    btn.classList.remove('active');
-                }
-            });
-            renderArticles();
-        }
-
-        function resetFilters() {
-            document.getElementById('search-input').value = '';
-            filterCategory('All');
-        }
-
-        function renderArticles() {
-            const grid = document.getElementById('articles-grid');
-            const emptyState = document.getElementById('empty-state');
-            const searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
-            const countLabel = document.getElementById('article-count-label');
-
-            const filtered = articles.filter(art => {
-                const matchesCat = currentCategory === 'All' || art.category === currentCategory;
-                const combinedText = art.blocks.filter(b => b.type === 'text').map(b => b.content).join(' ').toLowerCase();
-                const matchesSearch = !searchQuery ||
-                    art.title.toLowerCase().includes(searchQuery) ||
-                    art.category.toLowerCase().includes(searchQuery) ||
-                    art.author.toLowerCase().includes(searchQuery) ||
-                    combinedText.includes(searchQuery);
-                return matchesCat && matchesSearch;
-            });
-
-            countLabel.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'article' : 'articles'}${currentCategory !== 'All' ? ` in ${currentCategory}` : ''}`;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            const fallbackImg = 'https://placehold.co/800x500/e4ede3/2d5a27?text=Verdant+%26+Hearth';
-
-            grid.innerHTML = filtered.map(art => {
-                const firstText = art.blocks.find(b => b.type === 'text');
-                const excerpt = firstText ? firstText.content : 'Explore this Home & Garden story with curated photos and videos.';
-                const hasVideo = art.blocks.some(b => b.type === 'video');
-
-                return `
-                    <article class="article-card" onclick="openArticleReader('${art.id}')">
-                        <div class="card-image-wrap">
-                            <img src="${art.coverImage || fallbackImg}" onerror="this.src='${fallbackImg}'" alt="${escapeHtml(art.title)}">
-                            <div class="card-badges">
-                                <span class="badge-category">${escapeHtml(art.category)}</span>
-                                ${hasVideo ? `<span class="badge-video"><i class="ph-fill ph-play-circle"></i> Video</span>` : ''}
-                            </div>
-                            <button type="button" class="card-delete-btn" onclick="promptDeleteArticle(event, '${art.id}')" title="Delete Article (Password Required)">
-                                <i class="ph-bold ph-trash"></i>
-                            </button>
-                        </div>
-
-                        <div class="card-body">
-                            <div class="card-meta">
-                                <span>${escapeHtml(art.date)}</span>
-                                <span>&bull;</span>
-                                <span>By ${escapeHtml(art.author)}</span>
-                            </div>
-                            <h3 class="card-title">${escapeHtml(art.title)}</h3>
-                            <p class="card-excerpt">${escapeHtml(excerpt)}</p>
-                            <div class="card-footer">
-                                <span>Read Article</span>
-                                <i class="ph-bold ph-arrow-right"></i>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-        }
-
-        // ==================== FULL ARTICLE READER ====================
-        function openArticleReader(articleId) {
-            const article = articles.find(a => a.id === articleId);
-            if (!article) return;
-
-            const fallbackImg = 'https://placehold.co/1200x600/e4ede3/2d5a27?text=Verdant+%26+Hearth';
-            const deleteBtn = document.getElementById('reader-delete-btn');
-            deleteBtn.onclick = (e) => promptDeleteArticle(e, article.id);
-
-            const blocksHtml = article.blocks.map(block => {
-                if (block.type === 'text') {
-                    return `<p class="reader-paragraph">${escapeHtml(block.content)}</p>`;
-                } else if (block.type === 'image') {
-                    return `
-                        <figure class="reader-figure">
-                            <img src="${block.url}" onerror="this.src='${fallbackImg}'" alt="Article Visual">
-                            ${block.caption ? `<figcaption class="reader-figcaption">${escapeHtml(block.caption)}</figcaption>` : ''}
-                        </figure>
-                    `;
-                } else if (block.type === 'video') {
-                    return `
-                        <figure class="reader-figure">
-                            ${renderVideoEmbed(block.url)}
-                            ${block.caption ? `<figcaption class="reader-figcaption">${escapeHtml(block.caption)}</figcaption>` : ''}
-                        </figure>
-                    `;
-                }
-                return '';
-            }).join('');
-
-            document.getElementById('reader-content').innerHTML = `
-                <div class="reader-hero">
-                    <img src="${article.coverImage || fallbackImg}" onerror="this.src='${fallbackImg}'" alt="${escapeHtml(article.title)}">
-                    <div class="reader-hero-overlay"></div>
-                    <div class="reader-hero-text">
-                        <span class="reader-category-tag">${escapeHtml(article.category)}</span>
-                        <h1 class="reader-title">${escapeHtml(article.title)}</h1>
-                    </div>
-                </div>
-
-                <div class="reader-body">
-                    <div class="reader-byline">
-                        <div class="author-avatar">${escapeHtml(article.author.charAt(0).toUpperCase())}</div>
-                        <strong style="color: var(--text-dark);">${escapeHtml(article.author)}</strong>
-                        <span>&bull;</span>
-                        <span><i class="ph ph-calendar-blank"></i> ${escapeHtml(article.date)}</span>
-                    </div>
-
-                    <div>${blocksHtml}</div>
-                </div>
-            `;
-
-            navigateTo('reader');
-        }
-
-        function renderVideoEmbed(url) {
-            if (!url) return '';
-            const ytMatch = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
-            if (ytMatch && ytMatch[1]) {
-                return `
-                    <div class="video-container">
-                        <iframe src="https://www.youtube.com/embed/${ytMatch[1]}" title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                `;
-            }
-            const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
-            if (vimeoMatch && vimeoMatch[1]) {
-                return `
-                    <div class="video-container">
-                        <iframe src="https://player.vimeo.com/video/${vimeoMatch[1]}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                `;
-            }
-            return `
-                <video controls class="html5-video">
-                    <source src="${url}">
-                    Your browser does not support HTML5 video.
-                </video>
-            `;
-        }
-
-        // ==================== DELETE ARTICLE ====================
-        function deleteArticleById(articleId) {
-            articles = articles.filter(a => a.id !== articleId);
-            saveArticles();
-            showToast('Article permanently deleted.');
-            navigateTo('feed');
-        }
-
-        // ==================== ADD NEW ARTICLE BUILDER ====================
-        function initAddArticleForm() {
-            document.getElementById('new-article-form').reset();
-            coverImageData = '';
-            document.getElementById('cover-preview-box').classList.add('hidden');
-            const container = document.getElementById('content-blocks-container');
-            container.innerHTML = '';
-            addContentBlock('text');
-        }
-
-        function previewCoverImage(url) {
-            coverImageData = url.trim();
-            const box = document.getElementById('cover-preview-box');
-            const img = document.getElementById('cover-preview-img');
-            if (coverImageData) {
-                img.src = coverImageData;
-                box.classList.remove('hidden');
-            } else {
-                box.classList.add('hidden');
-            }
-        }
-
-        function handleCoverFileUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                coverImageData = e.target.result;
-                document.getElementById('art-cover-url').value = '';
-                document.getElementById('cover-preview-img').src = coverImageData;
-                document.getElementById('cover-preview-box').classList.remove('hidden');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function clearCoverImage() {
-            coverImageData = '';
-            document.getElementById('art-cover-url').value = '';
-            document.getElementById('cover-preview-box').classList.add('hidden');
-        }
-
-        function addContentBlock(type) {
-            const container = document.getElementById('content-blocks-container');
-            const blockId = 'block-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
-            const blockDiv = document.createElement('div');
-            blockDiv.id = blockId;
-            blockDiv.dataset.type = type;
-            blockDiv.className = 'content-block-item fade-in';
-
-            const controlsHtml = `
-                <div class="block-actions">
-                    <button type="button" onclick="moveBlock('${blockId}', -1)" class="block-icon-btn" title="Move Up">
-                        <i class="ph-bold ph-arrow-up"></i>
-                    </button>
-                    <button type="button" onclick="moveBlock('${blockId}', 1)" class="block-icon-btn" title="Move Down">
-                        <i class="ph-bold ph-arrow-down"></i>
-                    </button>
-                    <button type="button" onclick="removeBlock('${blockId}')" class="block-icon-btn delete" title="Remove Block">
-                        <i class="ph-bold ph-trash"></i>
-                    </button>
-                </div>
-            `;
-
-            if (type === 'text') {
-                blockDiv.innerHTML = `
-                    <div class="block-item-header">
-                        <span class="block-type-label"><i class="ph-bold ph-text-aa"></i> Text Paragraph</span>
-                        ${controlsHtml}
-                    </div>
-                    <textarea rows="4" required class="form-textarea block-text-input" placeholder="Write your garden tips, plant care guide, or home styling story..."></textarea>
-                `;
-            } else if (type === 'image') {
-                blockDiv.innerHTML = `
-                    <div class="block-item-header">
-                        <span class="block-type-label"><i class="ph-bold ph-image"></i> Image Block</span>
-                        ${controlsHtml}
-                    </div>
-                    <div class="media-input-row" style="margin-top: 0; margin-bottom: 0.75rem;">
-                        <input type="url" class="form-input block-media-url" oninput="updateBlockMediaPreview('${blockId}', this.value, 'image')" placeholder="Paste image URL (https://...)">
-                        <label class="file-upload-label">
-                            <i class="ph-bold ph-upload-simple"></i>
-                            <span>Upload Image</span>
-                            <input type="file" accept="image/*" onchange="handleBlockFileUpload(event, '${blockId}', 'image')" class="hidden">
-                        </label>
-                    </div>
-                    <input type="hidden" class="block-media-data" value="">
-                    <div class="block-preview preview-box hidden" style="margin-top: 0; margin-bottom: 0.75rem;"></div>
-                    <input type="text" class="form-input block-caption-input" placeholder="Optional image caption...">
-                `;
-            } else if (type === 'video') {
-                blockDiv.innerHTML = `
-                    <div class="block-item-header">
-                        <span class="block-type-label"><i class="ph-bold ph-video-camera"></i> Video Block (YouTube, Vimeo, MP4 URL, or Upload)</span>
-                        ${controlsHtml}
-                    </div>
-                    <div class="media-input-row" style="margin-top: 0; margin-bottom: 0.75rem;">
-                        <input type="url" class="form-input block-media-url" oninput="updateBlockMediaPreview('${blockId}', this.value, 'video')" placeholder="YouTube, Vimeo, or MP4 URL...">
-                        <label class="file-upload-label">
-                            <i class="ph-bold ph-upload-simple"></i>
-                            <span>Upload Video</span>
-                            <input type="file" accept="video/*" onchange="handleBlockFileUpload(event, '${blockId}', 'video')" class="hidden">
-                        </label>
-                    </div>
-                    <input type="hidden" class="block-media-data" value="">
-                    <div class="block-preview hidden" style="margin-bottom: 0.75rem;"></div>
-                    <input type="text" class="form-input block-caption-input" placeholder="Optional video caption...">
-                `;
-            }
-
-            container.appendChild(blockDiv);
-        }
-
-        function moveBlock(blockId, direction) {
-            const container = document.getElementById('content-blocks-container');
-            const block = document.getElementById(blockId);
-            if (!block) return;
-
-            if (direction === -1 && block.previousElementSibling) {
-                container.insertBefore(block, block.previousElementSibling);
-            } else if (direction === 1 && block.nextElementSibling) {
-                container.insertBefore(block.nextElementSibling, block);
-            }
-        }
-
-        function removeBlock(blockId) {
-            const container = document.getElementById('content-blocks-container');
-            if (container.children.length <= 1) {
-                showToast('An article requires at least one content block.', 'error');
-                return;
-            }
-            const el = document.getElementById(blockId);
-            if (el) el.remove();
-        }
-
-        function updateBlockMediaPreview(blockId, url, mediaType) {
-            const block = document.getElementById(blockId);
-            const dataInput = block.querySelector('.block-media-data');
-            const previewBox = block.querySelector('.block-preview');
-            dataInput.value = url.trim();
-
-            if (!url.trim()) {
-                previewBox.classList.add('hidden');
-                previewBox.innerHTML = '';
-                return;
-            }
-
-            previewBox.classList.remove('hidden');
-            if (mediaType === 'image') {
-                previewBox.innerHTML = `<img src="${url.trim()}" onerror="this.parentElement.classList.add('hidden')">`;
-            } else {
-                previewBox.innerHTML = renderVideoEmbed(url.trim());
-            }
-        }
-
-        function handleBlockFileUpload(event, blockId, mediaType) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const block = document.getElementById(blockId);
-                block.querySelector('.block-media-url').value = '';
-                block.querySelector('.block-media-data').value = e.target.result;
-                const previewBox = block.querySelector('.block-preview');
-                previewBox.classList.remove('hidden');
-
-                if (mediaType === 'image') {
-                    previewBox.innerHTML = `<img src="${e.target.result}">`;
-                } else {
-                    previewBox.innerHTML = `<video controls class="html5-video"><source src="${e.target.result}"></video>`;
-                }
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function handlePublishArticle(event) {
-            event.preventDefault();
-
-            const title = document.getElementById('art-title').value.trim();
-            const category = document.getElementById('art-category').value;
-            const author = document.getElementById('art-author').value.trim() || 'Editorial Team';
-            const finalCover = coverImageData || 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=80';
-
-            const blockElements = document.querySelectorAll('#content-blocks-container > div');
-            const blocks = [];
-
-            blockElements.forEach(el => {
-                const type = el.dataset.type;
-                if (type === 'text') {
-                    const text = el.querySelector('.block-text-input').value.trim();
-                    if (text) blocks.push({ type: 'text', content: text });
-                } else if (type === 'image') {
-                    const url = el.querySelector('.block-media-data').value.trim();
-                    const caption = el.querySelector('.block-caption-input').value.trim();
-                    if (url) blocks.push({ type: 'image', url, caption });
-                } else if (type === 'video') {
-                    const url = el.querySelector('.block-media-data').value.trim();
-                    const caption = el.querySelector('.block-caption-input').value.trim();
-                    if (url) blocks.push({ type: 'video', url, caption });
-                }
-            });
-
-            if (blocks.length === 0) {
-                showToast('Please add at least one text, image, or video block.', 'error');
-                return;
-            }
-
-            const formattedDate = new Date().toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            });
-
-            const newArticle = {
-                id: 'art-' + Date.now(),
-                title,
-                category,
-                author,
-                date: formattedDate,
-                coverImage: finalCover,
-                blocks
-            };
-
-            articles.unshift(newArticle);
-            saveArticles();
-            showToast('New Home & Garden article published!');
-            navigateTo('feed');
-        }
-
-        // ==================== UTILITIES ====================
-        function escapeHtml(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-
-        let toastTimer;
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toast');
-            const msgEl = document.getElementById('toast-message');
-            const iconEl = document.getElementById('toast-icon');
-
-            msgEl.textContent = message;
-            if (type === 'error') {
-                iconEl.className = 'ph-fill ph-warning-circle';
-                iconEl.style.color = '#F87171';
-            } else {
-                iconEl.className = 'ph-fill ph-check-circle';
-                iconEl.style.color = '#82B37B';
-            }
-
-            toast.classList.remove('toast-hide');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('toast-hide');
-            }, 3200);
-        }
-    </script>
-</body>
-</html>
+  </div>
+
+  <footer>
+    Verdant &amp; Hearth — Home, Living &amp; Botanical Journal
+  </footer>
+
+  <script>
+    const ADD_PASSWORD = "samarawila7$";
+    const DELETE_PASSWORD = "hukanawa";
+    const STORAGE_KEY = "verdant_hearth_articles_v2";
+
+    const DEFAULT_ARTICLES = [
+      {
+        id: "art-1",
+        title: "Designing a Sun-Drenched Indoor Fern & Monstera Corner",
+        category: "Indoor Plants",
+        author: "Clara Vance",
+        date: "May 14, 2025",
+        cover: "https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=1000&q=80",
+        blocks: [
+          {
+            type: "text",
+            content: "Transforming an empty living room corner into a lush botanical sanctuary starts with understanding indirect light. East-facing windows offer gentle morning warmth that prevents leaf scorch while encouraging steady new foliage on Monstera deliciosa and Boston ferns."
+          },
+          {
+            type: "image",
+            src: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1000&q=80",
+            caption: "Layering plants at varying heights using woven baskets and ceramic stands adds natural depth."
+          },
+          {
+            type: "text",
+            content: "Group humidity-loving tropicals close together on pebble trays filled with water. As the water evaporates, it creates a localized microclimate that keeps frond tips crisp and green year-round without requiring constant misting."
+          }
+        ]
+      },
+      {
+        id: "art-2",
+        title: "Raised Cedar Vegetable Beds: Layout, Soil Mix & Companion Planting",
+        category: "Garden Design",
+        author: "Julian Mercer",
+        date: "May 10, 2025",
+        cover: "https://images.unsplash.com/photo-1592419044706-39796d40f98c?auto=format&fit=crop&w=1000&q=80",
+        blocks: [
+          {
+            type: "text",
+            content: "Cedar raised beds warm up faster in spring, drain excess rainwater cleanly, and naturally resist rot without chemical treatments. Keep bed widths at four feet maximum so you can reach the center easily from either side without compacting the soil."
+          },
+          {
+            type: "text",
+            content: "Fill your beds with a balanced 'Mel's Mix' ratio: one-third composted manure and worm castings, one-third coconut coir or peat moss for moisture retention, and one-third coarse vermiculite for aeration. Tuck marigolds and sweet basil along the borders of tomato rows to deter hornworms and aphids naturally."
+          }
+        ]
+      },
+      {
+        id: "art-3",
+        title: "Restoring Vintage Terracotta Pots with a Natural Limewash Patina",
+        category: "DIY Decor",
+        author: "Elena Rostova",
+        date: "May 4, 2025",
+        cover: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=1000&q=80",
+        blocks: [
+          {
+            type: "text",
+            content: "New clay planters often look overly bright orange out of the box. You can achieve an authentic aged European conservatory finish in under an hour using garden lime, water, and a stiff-bristled chip brush."
+          },
+          {
+            type: "image",
+            src: "https://images.unsplash.com/photo-1459156212016-c812468e2115?auto=format&fit=crop&w=1000&q=80",
+            caption: "Soft chalky textures highlight the architectural silhouettes of succulents and olive trees."
+          },
+          {
+            type: "text",
+            content: "Scrub the dry terracotta lightly with coarse sandpaper, brush on a thin slurry of hydrated garden lime and water, and wipe back the high spots with a damp rag while still tacky. Once dry, the mineral finish weathers gracefully alongside your plants."
+          }
+        ]
+      },
+      {
+        id: "art-4",
+        title: "Creating a Winding Gravel & Flagstone Courtyard Pathway",
+        category: "Landscaping",
+        author: "Marcus Thorne",
+        date: "April 28, 2025",
+        cover: "https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1000&q=80",
+        blocks: [
+          {
+            type: "text",
+            content: "A gently curving walkway makes even a compact backyard feel expansive by slowing down the eye. Lay out your path first using a flexible garden hose so you can test the flow around existing trees and seating areas before lifting a single shovel of turf."
+          },
+          {
+            type: "text",
+            content: "Excavate four inches deep, install steel or stone edging, lay permeable landscape fabric, and compact two inches of crushed stone base. Set broad flat flagstones slightly proud of the surface, then sweep decomposed granite or pea gravel into the joints and plant creeping thyme between the gaps."
+          }
+        ]
+      },
+      {
+        id: "art-5",
+        title: "Warm Minimalist Kitchen Styling with Natural Oak & Linen",
+        category: "DIY Decor",
+        author: "Clara Vance",
+        date: "April 21, 2025",
+        cover: "
