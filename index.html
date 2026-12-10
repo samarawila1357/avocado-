@@ -847,4 +847,501 @@
         category: "DIY Decor",
         author: "Clara Vance",
         date: "April 21, 2025",
-        cover: "
+        cover: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80",
+        blocks: [
+          {
+            type: "text",
+            content: "Replacing upper cabinetry along one wall with thick white-oak floating shelves immediately opens up a narrow kitchen. Keep everyday stoneware bowls, olive oil cruets, and a small potted rosemary plant within arm's reach."
+          },
+          {
+            type: "text",
+            content: "Soften hard stone countertops by swapping synthetic dish towels for heavy washed Belgian linen and placing a vintage runner rug in muted earth tones along the sink zone."
+          }
+        ]
+      },
+      {
+        id: "art-6",
+        title: "Pollinator-Friendly Perennial Borders That Bloom Through Autumn",
+        category: "Garden Design",
+        author: "Julian Mercer",
+        date: "April 15, 2025",
+        cover: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1000&q=80",
+        blocks: [
+          {
+            type: "text",
+            content: "To keep bees, butterflies, and hummingbirds visiting from early spring until first frost, plan your perennial border in overlapping waves of bloom rather than planting single-season displays."
+          },
+          {
+            type: "text",
+            content: "Anchor the back of the border with tall Joe-Pye weed and coneflowers, weave salvia and lavender through the mid-section, and edge the front with low-growing catmint and sedum 'Autumn Joy' whose seed heads provide winter structure."
+          }
+        ]
+      },
+      {
+        id: "art-7",
+        title: "Low-Light Houseplants That Thrive in North-Facing Rooms",
+        category: "Indoor Plants",
+        author: "Elena Rostova",
+        date: "April 8, 2025",
+        cover: "https://images.unsplash.com/photo-1512428813834-c702c7702b78?auto=format&fit=crop&w=1000&q=80",
+        blocks: [
+          {
+            type: "text",
+            content: "Dim hallways and north-facing bedrooms don't have to stay bare. Cast iron plants (Aspidistra), ZZ plants, and snake plants evolved beneath dense forest canopies and tolerate low light effortlessly."
+          },
+          {
+            type: "text",
+            content: "The golden rule for low-light care is restraint with your watering can: because photosynthesis slows down in shade, soil stays damp far longer. Always allow the top two-thirds of the potting mix to dry completely before watering thoroughly."
+          }
+        ]
+      }
+    ];
+
+    let articles = [];
+    let activeCategory = "All";
+    let pendingAction = null; // { type: 'add' } or { type: 'delete', id: '...' }
+    let editorBlocks = [];
+    let uploadedCoverDataUrl = "";
+
+    // Initialize App
+    function init() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          articles = JSON.parse(saved);
+        } catch (e) {
+          articles = [...DEFAULT_ARTICLES];
+        }
+      } else {
+        articles = [...DEFAULT_ARTICLES];
+        saveArticles();
+      }
+      renderArticles();
+    }
+
+    function saveArticles() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
+      } catch (e) {
+        alert("Storage limit reached in browser! Try using image/video URLs instead of large local video uploads.");
+      }
+    }
+
+    // Navigation Views
+    function showHomeView() {
+      document.getElementById("homeView").classList.remove("hidden");
+      document.getElementById("readerView").classList.add("hidden");
+      document.getElementById("editorView").classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderArticles();
+    }
+
+    function openArticleReader(id) {
+      const article = articles.find(a => a.id === id);
+      if (!article) return;
+
+      const reader = document.getElementById("readerView");
+      let blocksHtml = "";
+
+      article.blocks.forEach(block => {
+        if (block.type === "text") {
+          blocksHtml += `<div class="article-block"><p>${escapeHtml(block.content)}</p></div>`;
+        } else if (block.type === "image" && block.src) {
+          blocksHtml += `
+            <div class="article-block">
+              <img src="${escapeAttr(block.src)}" alt="${escapeAttr(block.caption || article.title)}" />
+              ${block.caption ? `<div class="media-caption">${escapeHtml(block.caption)}</div>` : ""}
+            </div>
+          `;
+        } else if (block.type === "video" && block.src) {
+          blocksHtml += `
+            <div class="article-block">
+              ${renderVideoEmbed(block.src)}
+              ${block.caption ? `<div class="media-caption">${escapeHtml(block.caption)}</div>` : ""}
+            </div>
+          `;
+        }
+      });
+
+      reader.innerHTML = `
+        <div class="reader-container">
+          <div class="reader-top-bar">
+            <button class="btn btn-outline btn-sm" onclick="showHomeView()">&larr; Back to Articles</button>
+            <button class="btn btn-danger btn-sm" onclick="requestDeleteArticle('${article.id}')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+              Delete Article
+            </button>
+          </div>
+          <span class="badge">${escapeHtml(article.category)}</span>
+          <h1 class="reader-title">${escapeHtml(article.title)}</h1>
+          <div class="reader-byline">Written by <strong>${escapeHtml(article.author)}</strong> &bull; ${escapeHtml(article.date)}</div>
+          ${article.cover ? `<img class="reader-cover" src="${escapeAttr(article.cover)}" alt="${escapeAttr(article.title)}" />` : ""}
+          ${blocksHtml}
+        </div>
+      `;
+
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("editorView").classList.add("hidden");
+      reader.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openAddArticlePage() {
+      document.getElementById("articleForm").reset();
+      uploadedCoverDataUrl = "";
+      document.getElementById("coverPreviewBox").classList.add("hidden");
+      document.getElementById("coverPreviewBox").innerHTML = "";
+      editorBlocks = [
+        { id: Date.now(), type: "text", content: "", src: "", caption: "" }
+      ];
+      renderEditorBlocks();
+
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("readerView").classList.add("hidden");
+      document.getElementById("editorView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Category & Feed Rendering
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      renderArticles();
+    }
+
+    function renderArticles() {
+      const grid = document.getElementById("articlesGrid");
+      const empty = document.getElementById("emptyState");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = articles.filter(art => {
+        const matchesCat = activeCategory === "All" || art.category === activeCategory;
+        const firstText = (art.blocks.find(b => b.type === "text")?.content || "").toLowerCase();
+        const matchesQuery =
+          !query ||
+          art.title.toLowerCase().includes(query) ||
+          art.author.toLowerCase().includes(query) ||
+          firstText.includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map(art => {
+        const firstTextBlock = art.blocks.find(b => b.type === "text");
+        const excerpt = firstTextBlock ? firstTextBlock.content : "Click to view photos, videos, and full guide.";
+        const fallbackCover = "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80";
+
+        return `
+          <article class="card">
+            <img class="card-cover" src="${escapeAttr(art.cover || fallbackCover)}" alt="${escapeAttr(art.title)}" onclick="openArticleReader('${art.id}')" />
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge">${escapeHtml(art.category)}</span>
+                <span>${escapeHtml(art.date)}</span>
+              </div>
+              <h3 class="card-title" onclick="openArticleReader('${art.id}')">${escapeHtml(art.title)}</h3>
+              <p class="card-excerpt">${escapeHtml(excerpt)}</p>
+              <div class="card-footer">
+                <span class="author-name">By ${escapeHtml(art.author)}</span>
+                <div style="display:flex; gap:0.4rem;">
+                  <button class="btn btn-outline btn-sm" onclick="openArticleReader('${art.id}')">Read</button>
+                  <button class="btn btn-danger btn-sm" title="Delete Article" onclick="requestDeleteArticle('${art.id}')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="3 6 5 6 21 6"/>
+                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                    </svg>
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Password Protection Flow
+    function requestAddArticle() {
+      pendingAction = { type: "add" };
+      document.getElementById("modalTitle").textContent = "Add New Article";
+      document.getElementById("modalDesc").textContent = "Enter the editorial password to access the article creation page.";
+      document.getElementById("modalConfirmBtn").textContent = "Open Editor";
+      document.getElementById("modalConfirmBtn").className = "btn btn-primary";
+      openPasswordModal();
+    }
+
+    function requestDeleteArticle(id) {
+      pendingAction = { type: "delete", id };
+      document.getElementById("modalTitle").textContent = "Delete Article";
+      document.getElementById("modalDesc").textContent = "Enter the deletion password to permanently remove this article.";
+      document.getElementById("modalConfirmBtn").textContent = "Delete Permanently";
+      document.getElementById("modalConfirmBtn").className = "btn btn-danger";
+      openPasswordModal();
+    }
+
+    function openPasswordModal() {
+      const input = document.getElementById("passwordInput");
+      input.value = "";
+      document.getElementById("passwordError").textContent = "";
+      document.getElementById("passwordModal").classList.add("open");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closePasswordModal() {
+      document.getElementById("passwordModal").classList.remove("open");
+      pendingAction = null;
+    }
+
+    function submitPassword(e) {
+      e.preventDefault();
+      const entered = document.getElementById("passwordInput").value;
+      const errEl = document.getElementById("passwordError");
+
+      if (!pendingAction) return;
+
+      if (pendingAction.type === "add") {
+        if (entered === ADD_PASSWORD) {
+          closePasswordModal();
+          openAddArticlePage();
+        } else {
+          errEl.textContent = "Incorrect password for adding an article.";
+        }
+      } else if (pendingAction.type === "delete") {
+        if (entered === DELETE_PASSWORD) {
+          const targetId = pendingAction.id;
+          articles = articles.filter(a => a.id !== targetId);
+          saveArticles();
+          closePasswordModal();
+          showHomeView();
+        } else {
+          errEl.textContent = "Incorrect password for deleting this article.";
+        }
+      }
+    }
+
+    // Editor Block Management (Text, Images, Videos)
+    function previewCoverUrl(url) {
+      uploadedCoverDataUrl = "";
+      const box = document.getElementById("coverPreviewBox");
+      if (url.trim()) {
+        box.innerHTML = `<img src="${escapeAttr(url.trim())}" alt="Cover preview" />`;
+        box.classList.remove("hidden");
+      } else {
+        box.classList.add("hidden");
+      }
+    }
+
+    function handleCoverUpload(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        uploadedCoverDataUrl = ev.target.result;
+        document.getElementById("artCoverUrl").value = "";
+        const box = document.getElementById("coverPreviewBox");
+        box.innerHTML = `<img src="${uploadedCoverDataUrl}" alt="Cover preview" />`;
+        box.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addEditorBlock(type) {
+      editorBlocks.push({
+        id: Date.now() + Math.random(),
+        type,
+        content: "",
+        src: "",
+        caption: ""
+      });
+      renderEditorBlocks();
+    }
+
+    function removeEditorBlock(index) {
+      editorBlocks.splice(index, 1);
+      renderEditorBlocks();
+    }
+
+    function moveEditorBlock(index, dir) {
+      const target = index + dir;
+      if (target < 0 || target >= editorBlocks.length) return;
+      const temp = editorBlocks[index];
+      editorBlocks[index] = editorBlocks[target];
+      editorBlocks[target] = temp;
+      renderEditorBlocks();
+    }
+
+    function updateBlockField(index, field, value) {
+      editorBlocks[index][field] = value;
+    }
+
+    function handleBlockMediaUpload(index, input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        editorBlocks[index].src = ev.target.result;
+        renderEditorBlocks();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderEditorBlocks() {
+      const container = document.getElementById("blocksContainer");
+      if (editorBlocks.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">No sections added yet. Use the buttons above to add text, images, or videos.</p>`;
+        return;
+      }
+
+      container.innerHTML = editorBlocks.map((block, idx) => {
+        let bodyHtml = "";
+
+        if (block.type === "text") {
+          bodyHtml = `
+            <textarea class="form-control" placeholder="Write your paragraph here..." oninput="updateBlockField(${idx}, 'content', this.value)" required>${escapeHtml(block.content)}</textarea>
+          `;
+        } else if (block.type === "image") {
+          bodyHtml = `
+            <div class="form-grid" style="margin-bottom:0.65rem;">
+              <input type="url" class="form-control" placeholder="Paste image URL (https://...)" value="${block.src.startsWith('data:') ? '' : escapeAttr(block.src)}" oninput="updateBlockField(${idx}, 'src', this.value); renderEditorBlocksPreview(${idx});" />
+              <input type="file" class="form-control" accept="image/*" onchange="handleBlockMediaUpload(${idx}, this)" />
+            </div>
+            <input type="text" class="form-control" placeholder="Optional photo caption..." value="${escapeAttr(block.caption)}" oninput="updateBlockField(${idx}, 'caption', this.value)" />
+            <div id="block-prev-${idx}" class="media-preview ${block.src ? '' : 'hidden'}">
+              ${block.src ? `<img src="${escapeAttr(block.src)}" alt="Preview" />` : ""}
+            </div>
+          `;
+        } else if (block.type === "video") {
+          bodyHtml = `
+            <div class="form-grid" style="margin-bottom:0.65rem;">
+              <input type="url" class="form-control" placeholder="YouTube URL or direct .mp4 link" value="${block.src.startsWith('data:') ? '' : escapeAttr(block.src)}" oninput="updateBlockField(${idx}, 'src', this.value)" />
+              <input type="file" class="form-control" accept="video/*" onchange="handleBlockMediaUpload(${idx}, this)" />
+            </div>
+            <input type="text" class="form-control" placeholder="Optional video caption..." value="${escapeAttr(block.caption)}" oninput="updateBlockField(${idx}, 'caption', this.value)" />
+            ${block.src ? `<div style="font-size:0.82rem; color:var(--primary); margin-top:0.4rem;">Video attached & ready to publish.</div>` : ""}
+          `;
+        }
+
+        return `
+          <div class="content-block-item">
+            <div class="block-item-header">
+              <span class="block-type-label">Section ${idx + 1}: ${block.type}</span>
+              <div class="block-controls">
+                <button type="button" class="btn btn-outline btn-sm" onclick="moveEditorBlock(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>&uarr;</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="moveEditorBlock(${idx}, 1)" ${idx === editorBlocks.length - 1 ? "disabled" : ""}>&darr;</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="removeEditorBlock(${idx})">Remove</button>
+              </div>
+            </div>
+            ${bodyHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderEditorBlocksPreview(idx) {
+      const prev = document.getElementById(`block-prev-${idx}`);
+      const src = editorBlocks[idx].src.trim();
+      if (prev) {
+        if (src) {
+          prev.innerHTML = `<img src="${escapeAttr(src)}" alt="Preview" />`;
+          prev.classList.remove("hidden");
+        } else {
+          prev.classList.add("hidden");
+        }
+      }
+    }
+
+    function publishArticle(e) {
+      e.preventDefault();
+      const title = document.getElementById("artTitle").value.trim();
+      const category = document.getElementById("artCategory").value;
+      const author = document.getElementById("artAuthor").value.trim();
+      const coverUrl = document.getElementById("artCoverUrl").value.trim();
+      const cover = uploadedCoverDataUrl || coverUrl;
+
+      const cleanBlocks = editorBlocks.filter(b => {
+        if (b.type === "text") return b.content.trim().length > 0;
+        return b.src.trim().length > 0;
+      });
+
+      if (cleanBlocks.length === 0) {
+        alert("Please add at least one text paragraph, image, or video before publishing.");
+        return;
+      }
+
+      const today = new Date().toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+
+      const newArticle = {
+        id: "art-" + Date.now(),
+        title,
+        category,
+        author,
+        date: today,
+        cover,
+        blocks: cleanBlocks
+      };
+
+      articles.unshift(newArticle);
+      saveArticles();
+      showHomeView();
+    }
+
+    // Video Embed Helper (YouTube, Vimeo, Direct MP4/DataURL)
+    function renderVideoEmbed(url) {
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch && ytMatch[1]) {
+        return `
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/${ytMatch[1]}" allowfullscreen loading="lazy"></iframe>
+          </div>
+        `;
+      }
+      const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+      if (vimeoMatch && vimeoMatch[1]) {
+        return `
+          <div class="video-wrapper">
+            <iframe src="https://player.vimeo.com/video/${vimeoMatch[1]}" allowfullscreen loading="lazy"></iframe>
+          </div>
+        `;
+      }
+      return `
+        <div class="video-wrapper">
+          <video controls src="${escapeAttr(url)}"></video>
+        </div>
+      `;
+    }
+
+    // Security Escaping Helpers
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    // Start
+    init();
+  </script>
+</body>
+</html>
