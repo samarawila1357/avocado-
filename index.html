@@ -72,30 +72,30 @@
   <!-- Sticky Navigation Header -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
         <!-- Brand Logo -->
         <a href="#" onclick="resetFilters(event)" class="flex items-center gap-2.5 group shrink-0">
           <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-forest-800 text-white flex items-center justify-center shadow-sm group-hover:bg-forest-700 transition">
             <i data-lucide="leaf" class="w-5 h-5"></i>
           </div>
           <div>
-            <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-forest-900 block leading-none">Verdant & Hearth</span>
+            <span class="font-serif text-lg sm:text-2xl font-bold tracking-tight text-forest-900 block leading-none">Verdant & Hearth</span>
             <span class="text-[10px] uppercase tracking-[0.2em] text-stone-400 font-medium hidden sm:block mt-0.5">Home & Garden Journal</span>
           </div>
         </a>
 
         <!-- Desktop Category Navigation -->
-        <nav id="category-nav" class="hidden lg:flex items-center gap-1 bg-sand-100/80 p-1 rounded-xl border border-sand-200/70">
-          <button data-category="All" class="cat-btn active px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white text-forest-900 shadow-xs transition">All</button>
-          <button data-category="Indoor Plants" class="cat-btn px-3.5 py-1.5 rounded-lg text-sm font-medium text-stone-600 hover:text-forest-900 transition">Indoor Plants</button>
-          <button data-category="Landscaping" class="cat-btn px-3.5 py-1.5 rounded-lg text-sm font-medium text-stone-600 hover:text-forest-900 transition">Landscaping</button>
-          <button data-category="DIY & Decor" class="cat-btn px-3.5 py-1.5 rounded-lg text-sm font-medium text-stone-600 hover:text-forest-900 transition">DIY & Decor</button>
-          <button data-category="Seasonal Care" class="cat-btn px-3.5 py-1.5 rounded-lg text-sm font-medium text-stone-600 hover:text-forest-900 transition">Seasonal Care</button>
+        <nav id="category-nav" class="hidden xl:flex items-center gap-1 bg-sand-100/80 p-1 rounded-xl border border-sand-200/70">
+          <button data-category="All" class="cat-btn active px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-forest-900 shadow-xs transition cursor-pointer">All</button>
+          <button data-category="Indoor Plants" class="cat-btn px-3 py-1.5 rounded-lg text-sm font-medium text-stone-600 hover:text-forest-900 transition cursor-pointer">Indoor Plants</button>
+          <button data-category="Landscaping" class="cat-btn px-3 py-1.5 rounded-lg text-sm font-medium text-stone-600 hover:text-forest-900 transition cursor-pointer">Landscaping</button>
+          <button data-category="DIY & Decor" class="cat-btn px-3 py-1.5 rounded-lg text-sm font-medium text-stone-600 hover:text-forest-900 transition cursor-pointer">DIY & Decor</button>
+          <button data-category="Seasonal Care" class="cat-btn px-3 py-1.5 rounded-lg text-sm font-medium text-stone-600 hover:text-forest-900 transition cursor-pointer">Seasonal Care</button>
         </nav>
 
-        <!-- Search & Add New Article Action -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <div class="relative hidden sm:block w-48 md:w-64">
+        <!-- Search & Password-Protected Publisher Actions -->
+        <div class="flex items-center gap-2">
+          <div class="relative hidden md:block w-44 lg:w-56">
             <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             <input
               id="search-input"
@@ -105,21 +105,31 @@
             />
           </div>
 
+          <!-- Quick Trigger: Generate 1,000 AI Articles (Password Protected) -->
+          <button
+            id="open-bulk-ai-btn"
+            title="AI Bulk Generator: Create 1,000 Articles in One Click"
+            class="flex items-center gap-1.5 bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.98] text-white px-3 sm:px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer shrink-0"
+          >
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">AI 1,000</span>
+          </button>
+
           <!-- Add New Article Icon Button (Password Protected) -->
           <button
             id="open-add-btn"
-            title="Publish New Article or Bulk AI Generate"
-            class="flex items-center gap-2 bg-forest-800 hover:bg-forest-700 active:scale-[0.98] text-white px-3.5 sm:px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition cursor-pointer"
+            title="Publish New Article"
+            class="flex items-center gap-1.5 bg-forest-800 hover:bg-forest-700 active:scale-[0.98] text-white px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer shrink-0"
           >
             <i data-lucide="plus-circle" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-            <span class="hidden md:inline">New Article</span>
+            <span class="hidden sm:inline">New Article</span>
           </button>
         </div>
       </div>
 
-      <!-- Mobile Search & Category Strip -->
-      <div class="lg:hidden pb-3 space-y-2.5">
-        <div class="relative sm:hidden">
+      <!-- Mobile & Tablet Search + Category Strip -->
+      <div class="xl:hidden pb-3 space-y-2.5">
+        <div class="relative md:hidden">
           <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           <input
             id="mobile-search-input"
@@ -128,12 +138,12 @@
             class="w-full pl-9 pr-3 py-2 text-sm bg-sand-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest-500/30 focus:border-forest-500"
           />
         </div>
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <button data-category="All" class="cat-btn active shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-800 text-white">All</button>
-          <button data-category="Indoor Plants" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-stone-700">Indoor Plants</button>
-          <button data-category="Landscaping" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-stone-700">Landscaping</button>
-          <button data-category="DIY & Decor" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-stone-700">DIY & Decor</button>
-          <button data-category="Seasonal Care" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-stone-700">Seasonal Care</button>
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <button data-category="All" class="cat-btn active shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-800 text-white cursor-pointer">All</button>
+          <button data-category="Indoor Plants" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-stone-700 cursor-pointer">Indoor Plants</button>
+          <button data-category="Landscaping" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-stone-700 cursor-pointer">Landscaping</button>
+          <button data-category="DIY & Decor" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-stone-700 cursor-pointer">DIY & Decor</button>
+          <button data-category="Seasonal Care" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-stone-700 cursor-pointer">Seasonal Care</button>
         </div>
       </div>
     </div>
@@ -144,7 +154,6 @@
     <!-- Featured Hero Article -->
     <section id="featured-section" class="mb-12">
       <div id="hero-container" class="bg-white rounded-3xl overflow-hidden border border-stone-200/80 shadow-sm">
-        <!-- Populated dynamically -->
         <div class="p-12 text-center text-stone-400 animate-pulse">Loading editorial stories...</div>
       </div>
     </section>
@@ -173,13 +182,13 @@
           <!-- Article cards & native in-feed ads injected here -->
         </div>
 
-        <!-- Pagination Controls (for handling 1,000+ articles smoothly) -->
+        <!-- Pagination Controls (for smoothly browsing 1,000+ articles) -->
         <div id="pagination-bar" class="mt-10 flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-stone-200/80 shadow-xs hidden">
-          <button id="prev-page-btn" class="px-4 py-2 rounded-xl text-sm font-semibold border border-stone-200 text-stone-700 hover:bg-sand-50 disabled:opacity-40 disabled:pointer-events-none transition">
+          <button id="prev-page-btn" class="px-4 py-2 rounded-xl text-sm font-semibold border border-stone-200 text-stone-700 hover:bg-sand-50 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
             Previous
           </button>
           <span id="page-indicator" class="text-sm font-medium text-stone-600">Page 1 of 1</span>
-          <button id="next-page-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-forest-800 text-white hover:bg-forest-700 disabled:opacity-40 disabled:pointer-events-none transition">
+          <button id="next-page-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-forest-800 text-white hover:bg-forest-700 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
             Next Page
           </button>
         </div>
@@ -237,12 +246,12 @@
         <div class="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-xs">
           <h3 class="font-serif text-lg font-bold text-stone-900 mb-3">Browse by Topic</h3>
           <div class="flex flex-wrap gap-2">
-            <button onclick="selectCategory('Indoor Plants')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-forest-100 text-stone-700 hover:text-forest-900 text-xs font-medium transition">Monstera & Ficus</button>
-            <button onclick="selectCategory('Landscaping')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-forest-100 text-stone-700 hover:text-forest-900 text-xs font-medium transition">Cottage Borders</button>
-            <button onclick="selectCategory('DIY & Decor')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-forest-100 text-stone-700 hover:text-forest-900 text-xs font-medium transition">Limewash Walls</button>
-            <button onclick="selectCategory('Seasonal Care')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-forest-100 text-stone-700 hover:text-forest-900 text-xs font-medium transition">Composting</button>
-            <button onclick="selectCategory('Landscaping')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-forest-100 text-stone-700 hover:text-forest-900 text-xs font-medium transition">Pollinator Meadows</button>
-            <button onclick="selectCategory('DIY & Decor')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-forest-100 text-stone-700 hover:text-forest-900 text-xs font-medium transition">Terracotta Styling</button>
+            <button onclick="selectCategory('Indoor Plants')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-forest-100 text-stone-700 hover:text-forest-900 text-xs font-medium transition cursor-pointer">Monstera & Ficus</button>
+            <button onclick="selectCategory('Landscaping')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-forest-100 text-stone-700 hover:text-forest-900 text-xs font-medium transition cursor-pointer">Cottage Borders</button>
+            <button onclick="selectCategory('DIY & Decor')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-forest-100 text-stone-700 hover:text-forest-900 text-xs font-medium transition cursor-pointer">Limewash Walls</button>
+            <button onclick="selectCategory('Seasonal Care')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-forest-100 text-stone-700 hover:text-forest-900 text-xs font-medium transition cursor-pointer">Composting</button>
+            <button onclick="selectCategory('Landscaping')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-forest-100 text-stone-700 hover:text-forest-900 text-xs font-medium transition cursor-pointer">Pollinator Meadows</button>
+            <button onclick="selectCategory('DIY & Decor')" class="px-3 py-1.5 rounded-xl bg-sand-100 hover:bg-forest-100 text-stone-700 hover:text-forest-900 text-xs font-medium transition cursor-pointer">Terracotta Styling</button>
           </div>
         </div>
       </aside>
@@ -263,7 +272,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-forest-950 bg-stone-900 text-stone-300 mt-16 border-t border-stone-800">
+  <footer class="bg-stone-900 text-stone-300 mt-16 border-t border-stone-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-stone-800">
         <div>
@@ -271,11 +280,11 @@
           <p class="text-xs text-stone-400 mt-1">Celebrating slow living, botanical craft, and thoughtful home design.</p>
         </div>
         <div class="flex flex-wrap gap-4 text-xs font-medium">
-          <button onclick="selectCategory('All')" class="hover:text-white transition">All Articles</button>
-          <button onclick="selectCategory('Indoor Plants')" class="hover:text-white transition">Indoor Plants</button>
-          <button onclick="selectCategory('Landscaping')" class="hover:text-white transition">Landscaping</button>
-          <button onclick="selectCategory('DIY & Decor')" class="hover:text-white transition">DIY & Decor</button>
-          <button onclick="selectCategory('Seasonal Care')" class="hover:text-white transition">Seasonal Care</button>
+          <button onclick="selectCategory('All')" class="hover:text-white transition cursor-pointer">All Articles</button>
+          <button onclick="selectCategory('Indoor Plants')" class="hover:text-white transition cursor-pointer">Indoor Plants</button>
+          <button onclick="selectCategory('Landscaping')" class="hover:text-white transition cursor-pointer">Landscaping</button>
+          <button onclick="selectCategory('DIY & Decor')" class="hover:text-white transition cursor-pointer">DIY & Decor</button>
+          <button onclick="selectCategory('Seasonal Care')" class="hover:text-white transition cursor-pointer">Seasonal Care</button>
         </div>
       </div>
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-2">
@@ -286,7 +295,7 @@
   </footer>
 
   <!-- ========================================================= -->
-  <!-- MODAL 1: FULL ARTICLE READER MODAL                        -->
+  <!-- MODAL 1: FULL ARTICLE READER MODAL (WITH 3 AD SPACES)     -->
   <!-- ========================================================= -->
   <div id="reader-modal" class="fixed inset-0 z-50 hidden bg-stone-950/70 backdrop-blur-xs overflow-y-auto p-4 sm:p-6">
     <div class="min-h-full flex items-center justify-center">
@@ -326,7 +335,7 @@
             <img id="reader-image" src="" alt="" class="w-full h-full object-cover" />
           </div>
 
-          <!-- Top-of-Article Ad Placement -->
+          <!-- IN-ARTICLE AD SLOT 1: TOP-OF-ARTICLE BANNER -->
           <div id="reader-top-ad" class="my-6 bg-sand-50 border border-dashed border-stone-300 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div class="flex items-center gap-3.5">
               <div class="w-11 h-11 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center shrink-0">
@@ -335,7 +344,7 @@
               <div>
                 <span class="text-[10px] uppercase tracking-widest text-stone-400 font-semibold block">Advertisement</span>
                 <p class="font-serif text-base font-bold text-stone-900">Organic Soil & Botanical Nutrient Blends</p>
-                <p class="text-xs text-stone-500">Ready for Google AdSense or custom banner scripts (728x90 / Responsive).</p>
+                <p class="text-xs text-stone-500">Top-of-article responsive display slot (728x90 / Banner).</p>
               </div>
             </div>
             <button onclick="openToast('Top article sponsor link opened!')" class="px-4 py-2 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-xs font-semibold shrink-0 transition cursor-pointer">
@@ -348,7 +357,7 @@
             <iframe id="reader-video-frame" class="w-full h-full" src="" title="Article Video" frameborder="0" allowfullscreen></iframe>
           </div>
 
-          <!-- Body Paragraphs (Mid-Article Ad injected automatically between paragraphs) -->
+          <!-- Body Paragraphs (IN-ARTICLE AD SLOT 2 injected automatically after paragraph 2) -->
           <div id="reader-body" class="prose prose-stone max-w-none space-y-4 text-stone-700 leading-relaxed text-base sm:text-lg"></div>
 
           <!-- Optional External Reference Link -->
@@ -359,7 +368,7 @@
             </a>
           </div>
 
-          <!-- Bottom-of-Article Ad Placement -->
+          <!-- IN-ARTICLE AD SLOT 3: BOTTOM-OF-ARTICLE BANNER -->
           <div id="reader-bottom-ad" class="mt-8 bg-white border border-dashed border-stone-300 rounded-2xl p-5 sm:p-6 text-center shadow-xs">
             <span class="text-[10px] uppercase tracking-widest text-stone-400 font-semibold block mb-1.5">Advertisement</span>
             <h4 class="font-serif text-lg sm:text-xl font-bold text-forest-900 mb-1">Heirloom Garden Tools & Greenhouse Essentials</h4>
@@ -369,6 +378,280 @@
             <button onclick="openToast('Bottom article sponsor link opened!')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold transition cursor-pointer">
               <span>Explore Collection</span>
               <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: PASSWORD VERIFICATION MODAL                      -->
+  <!-- ========================================================= -->
+  <div id="password-modal" class="fixed inset-0 z-50 hidden bg-stone-950/70 backdrop-blur-xs overflow-y-auto p-4">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-white w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl border border-stone-200">
+        <div class="flex items-start justify-between gap-4 mb-5">
+          <div id="pw-icon-badge" class="w-11 h-11 rounded-2xl bg-forest-50 text-forest-800 flex items-center justify-center">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+          </div>
+          <button onclick="closeModal('password-modal')" class="p-2 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <h3 id="pw-modal-title" class="font-serif text-2xl font-bold text-stone-900 mb-1.5">Publisher Verification</h3>
+        <p id="pw-modal-desc" class="text-xs sm:text-sm text-stone-500 mb-5 leading-relaxed">
+          Enter your editorial password to continue.
+        </p>
+
+        <form id="password-form" class="space-y-4">
+          <div>
+            <label for="pw-input" class="block text-xs font-semibold text-stone-700 mb-1.5">Access Password</label>
+            <input
+              id="pw-input"
+              type="password"
+              required
+              placeholder="Enter password..."
+              class="w-full px-4 py-3 text-sm bg-sand-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest-500/30 focus:border-forest-500"
+            />
+            <p id="pw-error-msg" class="hidden text-xs text-red-600 font-medium mt-2">
+              Incorrect password. Please try again.
+            </p>
+          </div>
+
+          <div class="flex items-center justify-end gap-2.5 pt-2">
+            <button
+              type="button"
+              onclick="closeModal('password-modal')"
+              class="px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100 transition cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              id="pw-submit-btn"
+              type="submit"
+              class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-forest-800 hover:bg-forest-700 text-white transition cursor-pointer"
+            >
+              Verify & Continue
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: EDITORIAL PUBLISHING STUDIO & 1,000 AI GENERATOR -->
+  <!-- ========================================================= -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-stone-950/70 backdrop-blur-xs overflow-y-auto p-4 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-stone-200 my-8">
+        <!-- Studio Header -->
+        <div class="px-6 py-5 bg-forest-900 text-white flex items-center justify-between">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-forest-200 font-semibold block">Verified Editorial Studio</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold">Publish & AI Bulk Generator</h3>
+          </div>
+          <button onclick="closeModal('admin-modal')" class="p-2 rounded-xl text-forest-200 hover:text-white hover:bg-white/10 transition cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Studio Mode Tabs -->
+        <div class="p-4 sm:p-6 pb-0">
+          <div class="grid grid-cols-2 gap-2 p-1.5 bg-sand-100 rounded-2xl border border-sand-200">
+            <button
+              id="tab-single-btn"
+              type="button"
+              onclick="switchAdminTab('single')"
+              class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white text-forest-900 shadow-xs flex items-center justify-center gap-2 transition cursor-pointer"
+            >
+              <i data-lucide="pen-tool" class="w-4 h-4"></i>
+              <span>Write Single Article</span>
+            </button>
+            <button
+              id="tab-bulk-btn"
+              type="button"
+              onclick="switchAdminTab('bulk')"
+              class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 hover:text-forest-900 flex items-center justify-center gap-2 transition cursor-pointer"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4 text-terracotta-500"></i>
+              <span>Generate 1,000 AI Articles</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB A: SINGLE ARTICLE FORM -->
+        <form id="single-article-form" class="p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Article Title *</label>
+              <input
+                id="art-title"
+                type="text"
+                required
+                placeholder="e.g., How to Propagate Variegated Monstera Cuttings"
+                class="w-full px-3.5 py-2.5 text-sm bg-sand-50 border border-stone-200 rounded-xl focus:outline-none focus:border-forest-500"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Category *</label>
+              <select id="art-category" class="w-full px-3.5 py-2.5 text-sm bg-sand-50 border border-stone-200 rounded-xl focus:outline-none focus:border-forest-500">
+                <option value="Indoor Plants">Indoor Plants</option>
+                <option value="Landscaping">Landscaping</option>
+                <option value="DIY & Decor">DIY & Decor</option>
+                <option value="Seasonal Care">Seasonal Care</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Author Name</label>
+              <input
+                id="art-author"
+                type="text"
+                value="Clara Vance"
+                class="w-full px-3.5 py-2.5 text-sm bg-sand-50 border border-stone-200 rounded-xl focus:outline-none focus:border-forest-500"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Estimated Read Time</label>
+              <input
+                id="art-readtime"
+                type="text"
+                value="4 min read"
+                placeholder="e.g., 5 min read"
+                class="w-full px-3.5 py-2.5 text-sm bg-sand-50 border border-stone-200 rounded-xl focus:outline-none focus:border-forest-500"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Cover Image URL (Optional)</label>
+              <input
+                id="art-image"
+                type="url"
+                placeholder="https://images.unsplash.com/..."
+                class="w-full px-3.5 py-2.5 text-sm bg-sand-50 border border-stone-200 rounded-xl focus:outline-none focus:border-forest-500"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">YouTube Video Link (Optional)</label>
+              <input
+                id="art-video"
+                type="url"
+                placeholder="https://www.youtube.com/watch?v=..."
+                class="w-full px-3.5 py-2.5 text-sm bg-sand-50 border border-stone-200 rounded-xl focus:outline-none focus:border-forest-500"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">External Reference Link (Optional)</label>
+              <input
+                id="art-link"
+                type="url"
+                placeholder="https://..."
+                class="w-full px-3.5 py-2.5 text-sm bg-sand-50 border border-stone-200 rounded-xl focus:outline-none focus:border-forest-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-semibold text-stone-700">Article Content *</label>
+              <button
+                type="button"
+                id="ai-draft-single-btn"
+                class="text-xs font-semibold text-terracotta-600 hover:text-terracotta-500 inline-flex items-center gap-1 cursor-pointer"
+              >
+                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                <span>AI Draft Helper</span>
+              </button>
+            </div>
+            <textarea
+              id="art-content"
+              rows="6"
+              required
+              placeholder="Write your Home & Garden article paragraphs here (separate paragraphs with a blank line)..."
+              class="w-full px-3.5 py-2.5 text-sm bg-sand-50 border border-stone-200 rounded-xl focus:outline-none focus:border-forest-500 leading-relaxed"
+            ></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button type="button" onclick="closeModal('admin-modal')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100 transition cursor-pointer">
+              Cancel
+            </button>
+            <button id="publish-single-btn" type="submit" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-forest-800 hover:bg-forest-700 text-white shadow-sm transition cursor-pointer">
+              Publish to Live Site
+            </button>
+          </div>
+        </form>
+
+        <!-- TAB B: ONE-CLICK 1,000 AI ARTICLES GENERATOR -->
+        <div id="bulk-generator-panel" class="hidden p-6 space-y-5">
+          <div class="bg-forest-50 border border-forest-200 rounded-2xl p-5">
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-forest-800 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-serif text-lg font-bold text-forest-950">One-Click 1,000 AI Article Engine</h4>
+                <p class="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">
+                  Instantly generates <strong>1,000 unique, rich, multi-paragraph Home & Garden articles</strong> across Indoor Plants, Landscaping, DIY & Decor, and Seasonal Care, and saves them directly to the shared cloud database so every new visitor on any device sees them immediately.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Number of Articles to Create</label>
+              <input
+                id="bulk-count-input"
+                type="number"
+                min="1"
+                max="1000"
+                value="1000"
+                class="w-full px-3.5 py-2.5 text-sm font-semibold bg-sand-50 border border-stone-200 rounded-xl focus:outline-none focus:border-forest-500"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Editorial Focus</label>
+              <select id="bulk-focus-select" class="w-full px-3.5 py-2.5 text-sm bg-sand-50 border border-stone-200 rounded-xl focus:outline-none focus:border-forest-500">
+                <option value="Balanced">All Categories (Balanced Mix)</option>
+                <option value="Indoor Plants">Indoor Plants Focus</option>
+                <option value="Landscaping">Landscaping Focus</option>
+                <option value="DIY & Decor">DIY & Decor Focus</option>
+                <option value="Seasonal Care">Seasonal Care Focus</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Progress Indicator -->
+          <div id="bulk-progress-box" class="hidden bg-sand-100 rounded-2xl p-4 border border-sand-200 space-y-2">
+            <div class="flex items-center justify-between text-xs font-semibold text-forest-900">
+              <span id="bulk-progress-label">Generating & syncing articles...</span>
+              <span id="bulk-progress-pct">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+              <div id="bulk-progress-bar" class="h-full bg-forest-700 transition-all duration-200" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button type="button" onclick="closeModal('admin-modal')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100 transition cursor-pointer">
+              Close
+            </button>
+            <button
+              id="start-bulk-btn"
+              type="button"
+              onclick="runBulkAIGenerator()"
+              class="px-6 py-3 rounded-xl text-sm font-semibold bg-terracotta-500 hover:bg-terracotta-600 text-white shadow-sm inline-flex items-center gap-2 transition cursor-pointer"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Generate & Publish 1,000 Articles Now</span>
             </button>
           </div>
         </div>
@@ -399,7 +682,25 @@
       getDocs
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Passwords specified by user requirements
+    // =========================================================================
+    // GITHUB PAGES / STANDALONE HOSTING CONFIGURATION:
+    // If you host this HTML file on GitHub Pages outside the collaborative
+    // environment, paste your Firebase Web App config object below so all
+    // visitors across the internet share the same real-time Firestore database.
+    // =========================================================================
+    const STANDALONE_FIREBASE_CONFIG = null;
+    /* Example for GitHub Pages:
+    const STANDALONE_FIREBASE_CONFIG = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+    */
+
+    // Required Passwords
     const ADD_ARTICLE_PASSWORD = "samarawila7$";
     const DELETE_ARTICLE_PASSWORD = "hutta";
 
@@ -431,8 +732,8 @@
     let currentPage = 1;
     const PAGE_SIZE = 12;
 
-    // Password flow state
-    let pendingAuthAction = null; // { type: 'add' } or { type: 'delete', articleId: string }
+    // Password & Modal flow state
+    let pendingAuthAction = null; // { type: 'add' } | { type: 'bulk' } | { type: 'delete', articleId: string }
     let activeReaderArticleId = null;
 
     // Initialize Firebase & Auth first (Mandatory Rule 3)
@@ -440,10 +741,9 @@
       try {
         const firebaseConfig = typeof __firebase_config !== "undefined"
           ? JSON.parse(__firebase_config)
-          : null;
+          : STANDALONE_FIREBASE_CONFIG;
 
         if (!firebaseConfig) {
-          console.warn("Firebase config not injected; running preview fallback.");
           seedLocalFallback();
           return;
         }
@@ -511,6 +811,7 @@
           title: "Designing a Sun-Drenched Conservatory Corner for Year-Round Greenery",
           category: "Indoor Plants",
           author: "Clara Vance",
+          readTime: "5 min read",
           imageUrl: GARDEN_IMAGES[0],
           videoUrl: "",
           externalLink: "",
@@ -521,6 +822,7 @@
           title: "The New Cottage Border: Perennial Combinations That Thrive on Low Water",
           category: "Landscaping",
           author: "Julian Mercer",
+          readTime: "6 min read",
           imageUrl: GARDEN_IMAGES[1],
           videoUrl: "",
           externalLink: "",
@@ -531,6 +833,7 @@
           title: "Limewash & Raw Linen: Bringing Warm Mediterranean Texture to Living Rooms",
           category: "DIY & Decor",
           author: "Elena Rostova",
+          readTime: "4 min read",
           imageUrl: GARDEN_IMAGES[3],
           videoUrl: "",
           externalLink: "",
@@ -541,6 +844,7 @@
           title: "Autumn Soil Revival: Building Living Compost for Next Spring's Harvest",
           category: "Seasonal Care",
           author: "Arthur Pendelton",
+          readTime: "5 min read",
           imageUrl: GARDEN_IMAGES[2],
           videoUrl: "",
           externalLink: "",
@@ -564,9 +868,20 @@
           title: "Designing a Sun-Drenched Conservatory Corner for Year-Round Greenery",
           category: "Indoor Plants",
           author: "Clara Vance",
+          readTime: "5 min read",
           imageUrl: GARDEN_IMAGES[0],
           createdAt: Date.now(),
-          content: "Transforming an underused window alcove into a thriving botanical sanctuary begins with understanding light direction.\n\nLayer plants at varying heights using unglazed terracotta pedestals and woven seagrass baskets."
+          content: "Transforming an underused window alcove into a thriving botanical sanctuary begins with understanding light direction. South- and east-facing windows offer gentle morning rays ideal for variegated Monsteras, Olive trees, and trailing String of Pearls.\n\nLayer plants at varying heights using unglazed terracotta pedestals and woven seagrass baskets. Unglazed clay allows roots to breathe while developing a rich, aged patina over time.\n\nMaintain ambient humidity around 55% by grouping tropical specimens together on pebble trays filled with rainwater, ensuring lush foliage even through dry winter months."
+        },
+        {
+          id: "local-2",
+          title: "The New Cottage Border: Perennial Combinations That Thrive on Low Water",
+          category: "Landscaping",
+          author: "Julian Mercer",
+          readTime: "6 min read",
+          imageUrl: GARDEN_IMAGES[1],
+          createdAt: Date.now() - 3600000,
+          content: "Modern cottage landscaping blends romantic abundance with ecological resilience. By pairing drought-tolerant structural perennials such as Salvia, Lavender, and Echinacea with feathery ornamental grasses, borders stay vibrant from early spring through late autumn.\n\nPrepare beds deeply with three inches of leaf mold and crushed granite grit to improve drainage."
         }
       ];
       renderPage();
@@ -617,7 +932,7 @@
           <div class="p-10 sm:p-14 text-center">
             <p class="font-serif text-2xl font-bold text-stone-800 mb-2">No matching articles found</p>
             <p class="text-sm text-stone-500 mb-5">Try adjusting your search or category filter, or publish a new story.</p>
-            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-forest-800 text-white text-sm font-semibold">Reset Filters</button>
+            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-forest-800 text-white text-sm font-semibold cursor-pointer">Reset Filters</button>
           </div>
         `;
         document.getElementById("articles-grid").innerHTML = "";
@@ -775,13 +1090,22 @@
     }
 
     // =========================================================
-    // PASSWORD-PROTECTED ADD & DELETE WORKFLOWS
+    // PASSWORD-PROTECTED ADD, BULK AI & DELETE WORKFLOWS
     // =========================================================
     document.getElementById("open-add-btn").addEventListener("click", () => {
       pendingAuthAction = { type: "add" };
       openPasswordPrompt(
         "Editorial Studio Access",
         "Enter the publisher password to add new articles or run the 1,000-article AI generator.",
+        "forest"
+      );
+    });
+
+    document.getElementById("open-bulk-ai-btn").addEventListener("click", () => {
+      pendingAuthAction = { type: "bulk" };
+      openPasswordPrompt(
+        "1,000 AI Articles Generator",
+        "Enter the publisher password to unlock the one-click 1,000 AI article generator.",
         "forest"
       );
     });
@@ -832,6 +1156,15 @@
       if (pendingAuthAction.type === "add") {
         if (entered === ADD_ARTICLE_PASSWORD) {
           closeModal("password-modal");
+          switchAdminTab("single");
+          document.getElementById("admin-modal").classList.remove("hidden");
+        } else {
+          err.classList.remove("hidden");
+        }
+      } else if (pendingAuthAction.type === "bulk") {
+        if (entered === ADD_ARTICLE_PASSWORD) {
+          closeModal("password-modal");
+          switchAdminTab("bulk");
           document.getElementById("admin-modal").classList.remove("hidden");
         } else {
           err.classList.remove("hidden");
@@ -895,6 +1228,7 @@
         const title = document.getElementById("art-title").value.trim();
         const category = document.getElementById("art-category").value;
         const author = document.getElementById("art-author").value.trim() || "Clara Vance";
+        const readTime = document.getElementById("art-readtime").value.trim() || "4 min read";
         const imageUrl = document.getElementById("art-image").value.trim() || GARDEN_IMAGES[Math.floor(Math.random() * GARDEN_IMAGES.length)];
         const videoUrl = document.getElementById("art-video").value.trim();
         const externalLink = document.getElementById("art-link").value.trim();
@@ -904,6 +1238,7 @@
           title,
           category,
           author,
+          readTime,
           imageUrl,
           videoUrl,
           externalLink,
@@ -920,6 +1255,7 @@
 
         document.getElementById("single-article-form").reset();
         document.getElementById("art-author").value = "Clara Vance";
+        document.getElementById("art-readtime").value = "4 min read";
         closeModal("admin-modal");
         openToast("New article published and live for all visitors!");
       } catch (err) {
@@ -1004,6 +1340,7 @@
 
       const author = AI_AUTHORS[index % AI_AUTHORS.length];
       const imageUrl = GARDEN_IMAGES[index % GARDEN_IMAGES.length];
+      const readMins = 4 + (index % 4);
 
       const content = [
         `Bringing intentional craftsmanship to ${subject.toLowerCase()} elevates both the visual calm and ecological vitality of your home. Whether you are working with a compact city balcony, a sunlit parlor, or an expansive backyard plot, success starts with observing microclimate patterns and natural textures.`,
@@ -1016,6 +1353,7 @@
         title,
         category,
         author,
+        readTime: `${readMins} min read`,
         imageUrl,
         videoUrl: "",
         externalLink: "",
@@ -1045,7 +1383,6 @@
       progressBox.classList.remove("hidden");
 
       try {
-        // Firestore writeBatch supports up to 500 writes per batch; use 250 per batch for fast, rock-solid commits
         const BATCH_SIZE = 250;
         let createdCount = 0;
 
@@ -1071,11 +1408,9 @@
             progressPct.textContent = `${pct}%`;
             progressLabel.textContent = `Published ${createdCount.toLocaleString()} of ${totalToGenerate.toLocaleString()} articles...`;
 
-            // Yield to browser UI thread smoothly
             await new Promise((r) => setTimeout(r, 40));
           }
         } else {
-          // Local preview fallback
           for (let i = 0; i < totalToGenerate; i++) {
             const articleData = buildCombinatorialArticle(i, focusCategory);
             allArticles.unshift({ id: "local-ai-" + Date.now() + "-" + i, ...articleData });
@@ -1108,7 +1443,32 @@
       if (!article) return;
 
       activeReaderArticleId = articleId;
-      // Render paragraphs cleanly with Mid-Article In-Content Ad injected after the 2nd paragraph
+      document.getElementById("reader-category").textContent = article.category || "Garden";
+      document.getElementById("reader-title").textContent = article.title || "";
+      document.getElementById("reader-author").textContent = `By ${article.author || "Editorial Staff"}`;
+      document.getElementById("reader-date").textContent = formatDate(article.createdAt);
+
+      const wordCount = (article.content || "").split(/\s+/).filter(Boolean).length;
+      const computedRead = Math.max(2, Math.ceil(wordCount / 180)) + " min read";
+      document.getElementById("reader-readtime").textContent = article.readTime || computedRead;
+
+      const imgEl = document.getElementById("reader-image");
+      imgEl.src = article.imageUrl || GARDEN_IMAGES[0];
+      imgEl.onerror = () => { imgEl.src = FALLBACK_IMG; };
+
+      // Handle Optional YouTube Video Embed
+      const videoWrap = document.getElementById("reader-video-wrapper");
+      const videoFrame = document.getElementById("reader-video-frame");
+      const embedUrl = convertToEmbedUrl(article.videoUrl);
+      if (embedUrl) {
+        videoFrame.src = embedUrl;
+        videoWrap.classList.remove("hidden");
+      } else {
+        videoFrame.src = "";
+        videoWrap.classList.add("hidden");
+      }
+
+      // Render paragraphs cleanly with Mid-Article In-Content Ad injected automatically after paragraph 2
       const bodyEl = document.getElementById("reader-body");
       const paragraphs = (article.content || "")
         .split(/\n+/)
@@ -1123,7 +1483,7 @@
             <div>
               <span class="text-[10px] uppercase tracking-widest text-stone-400 font-semibold block">Advertisement</span>
               <h4 class="font-serif text-base sm:text-lg font-bold text-forest-950">Architectural Planters & Patio Lighting</h4>
-              <p class="text-xs text-stone-600">In-content responsive ad slot (336x280 / Native Display).</p>
+              <p class="text-xs text-stone-600">Mid-article responsive ad slot (336x280 / Native Display).</p>
             </div>
           </div>
           <button onclick="openToast('In-article sponsor link opened!')" class="px-4 py-2 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-xs font-semibold shrink-0 transition cursor-pointer">
@@ -1189,12 +1549,12 @@
         const isMatch = btn.dataset.category === cat;
         if (btn.closest("nav")) {
           btn.className = isMatch
-            ? "cat-btn active px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white text-forest-900 shadow-xs transition"
-            : "cat-btn px-3.5 py-1.5 rounded-lg text-sm font-medium text-stone-600 hover:text-forest-900 transition";
+            ? "cat-btn active px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-forest-900 shadow-xs transition cursor-pointer"
+            : "cat-btn px-3 py-1.5 rounded-lg text-sm font-medium text-stone-600 hover:text-forest-900 transition cursor-pointer";
         } else {
           btn.className = isMatch
-            ? "cat-btn active shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-800 text-white"
-            : "cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-stone-700";
+            ? "cat-btn active shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest-800 text-white cursor-pointer"
+            : "cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-100 text-stone-700 cursor-pointer";
         }
       });
       renderPage();
